@@ -43,21 +43,6 @@ h1 .or{color:var(--accent)}
 .step{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--accent)}
 .card h2{margin:2px 0 0;font-size:19px;font-weight:900}
 .hint{margin:4px 0 0;font-size:13.5px;line-height:1.65;color:var(--dim)}
-.slot{position:relative;margin:14px 16px 0;aspect-ratio:4/3;border-radius:10px;background:var(--slot);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.slot img{width:100%;height:100%;object-fit:cover;display:block}
-.corner{position:absolute;width:20px;height:20px;border:0 solid var(--accent);z-index:2;pointer-events:none}
-.c-tl{left:8px;top:8px;border-left-width:2px;border-top-width:2px}
-.c-tr{right:8px;top:8px;border-right-width:2px;border-top-width:2px}
-.c-bl{left:8px;bottom:8px;border-left-width:2px;border-bottom-width:2px}
-.c-br{right:8px;bottom:8px;border-right-width:2px;border-bottom-width:2px}
-.clear-btn{position:absolute;right:8px;top:8px;z-index:3;width:38px;height:38px;min-height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:18px;line-height:1}
-.guide{color:var(--dim);padding:0 24px;width:100%;display:flex;justify-content:center}
-.guide svg{width:100%;max-width:300px;height:auto}
-.face-guide{display:flex;align-items:flex-end;gap:6px}
-.face-guide figure{margin:0;text-align:center}
-.face-guide svg{width:118px}
-.face-guide figcaption{font-size:12px;font-weight:700}
-.face-guide .or{padding-bottom:26px;font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--accent)}
 .btn-row{display:flex;gap:8px;padding:14px 16px 16px}
 .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid transparent;padding:12px 10px;font-weight:900;font-size:15px}
 .btn-primary{background:var(--accent);color:var(--on-accent)}
@@ -65,25 +50,11 @@ h1 .or{color:var(--accent)}
 .btn:disabled{opacity:.45;cursor:default}
 .big-btn{width:100%;margin-top:16px;border:0;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);padding:16px;font-size:17px;font-weight:900}
 .big-btn:disabled{opacity:.4}
-.q{margin-top:18px}
 .q:first-child{margin-top:4px}
-.q h3{margin:0;font-size:15px;font-weight:900}
-.q p{margin:3px 0 0;font-size:12.5px;color:var(--dim);line-height:1.6}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{min-height:42px;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.chip .glyph{font-family:ui-monospace,Menlo,monospace;font-size:12px;opacity:.85}
 .text-input{width:100%;margin-top:10px;border:1px solid var(--border);background:var(--surface2);border-radius:10px;padding:12px;font-size:16px;outline:none}
 .text-input:focus{border-color:var(--accent)}
-.ocr-status{margin-top:8px;font-size:13px;color:var(--dim);line-height:1.6}
-.ocr-status b{color:var(--mint)}
 .result-name{font-size:30px;font-weight:900;line-height:1.3;margin:4px 0 0}
 .result-sub{margin:4px 0 0;font-size:13.5px;font-weight:700;color:var(--dim)}
-.conf-row{display:flex;align-items:center;gap:12px;margin-top:14px}
-.conf-row .lbl{font-size:13px;font-weight:700;color:var(--dim)}
-.conf-bar{flex:1;height:10px;border-radius:999px;background:var(--slot);overflow:hidden}
-.conf-fill{height:100%;border-radius:999px;transition:width .5s ease}
-.conf-num{font-family:ui-monospace,Menlo,monospace;font-size:19px;font-weight:900}
 .summary{margin:12px 0 0;font-size:14px;line-height:1.75}
 dl.rows{margin:10px 0 0}
 dl.rows>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-top:1px solid var(--border)}
@@ -100,39 +71,19 @@ dd.num{font-family:ui-monospace,Menlo,monospace;font-weight:700}
 .cand .years{font-size:12.5px;color:var(--dim);font-weight:700;margin-left:8px}
 .cand .score{font-family:ui-monospace,Menlo,monospace;font-weight:900}
 .cand .reasons{display:block;margin-top:4px;font-size:13px;color:var(--dim);line-height:1.6}
-.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.photos figure{margin:0}
-.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);display:block}
-.photos figcaption{margin-top:5px;text-align:center;font-size:12px;font-weight:700;color:var(--dim)}
 .section-title{margin:34px 0 0;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
 .section-title svg{color:var(--accent)}
 .search-row{display:flex;gap:8px;margin-top:12px}
 .search-row .text-input{margin-top:0;flex:1;min-width:0}
 .search-row .btn{flex:0 0 auto}
 .hist-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px}
-.hist-item img{width:74px;height:54px;object-fit:cover;border-radius:8px;flex-shrink:0}
-.hist-item .noimg{width:74px;height:54px;border-radius:8px;background:var(--slot);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--dim)}
 .hist-item .t{font-weight:900}
 .hist-item .s{font-size:12.5px;color:var(--dim);margin-top:2px}
 .small{font-size:12.5px;color:var(--dim);line-height:1.7}
 .hidden{display:none!important}
-.scan-wrap{position:relative}
-.scanline{position:absolute;left:0;right:0;height:2px;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:scan 1.6s ease-in-out infinite alternate}
 @keyframes scan{from{top:6%}to{top:92%}}
 @media (prefers-reduced-motion:reduce){.scanline{animation:none;top:50%}.conf-fill{transition:none}}
 footer{margin-top:40px}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.quick button{border:1px solid var(--border);background:var(--surface2);border-radius:12px;padding:12px 10px;font-weight:900;font-size:14.5px;line-height:1.45;text-align:left}
-.quick button span{display:block;font-size:12px;font-weight:700;color:var(--dim);margin-top:2px}
-.quick button:active{border-color:var(--accent)}
-.guide-tips{margin:10px 0 0;padding-left:1.25em;font-size:13px;line-height:1.75;color:var(--dim)}
-.guide-tips b{color:var(--text)}
-.suggest{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.suggest button{min-height:40px;border:1px dashed var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:7px 13px;font-weight:900;font-family:ui-monospace,Menlo,monospace}
-.recovery{margin-top:12px;border:1px solid var(--amber);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7}
-.recovery b{color:var(--amber)}
-.recovery .btn-row{padding:10px 0 0;flex-wrap:wrap}
-.recovery .btn{flex:1 1 140px;font-size:14px;padding:10px 8px}
 .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .sticky-bar .inner{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center}
 .sticky-bar .count{font-size:12.5px;font-weight:700;color:var(--dim);white-space:nowrap}
@@ -144,7 +95,7 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
 .cam-head p{margin:4px 0 0;font-size:13px;line-height:1.6;color:#cfd8e0}
 .cam-close{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid #556;background:#1a222b;color:#fff;font-size:20px}
 .cam-stage{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
-.cam-stage video,.cam-stage img.preview{width:100%;height:100%;object-fit:cover;display:block}
+.cam-stage video{width:100%;height:100%;object-fit:cover;display:block}
 .cam-overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center}
 .cam-frame{position:relative;width:92%;height:72%;border:2px solid rgba(255,255,255,.85);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
 .cam-frame .badge-box{position:absolute;right:5%;bottom:9%;width:34%;height:20%;border:2px dashed #ffb648;border-radius:8px}
@@ -225,10 +176,6 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
 .scan-overlay canvas.matrix{position:absolute;inset:0;width:100%;height:100%;opacity:.30;pointer-events:none}
 .scan-inner{position:relative;z-index:2;display:flex;flex-direction:column;min-height:0;flex:1}
 .scan-title{font-family:ui-monospace,Menlo,monospace;color:#5cffb1;font-size:15px;font-weight:700;letter-spacing:.22em}
-.scan-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.scan-thumbs figure{margin:0;border:1px solid #1d7a4d;background:#04140b;padding:6px}
-.scan-thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:saturate(.85)}
-.scan-thumbs figcaption{margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:700;color:#5cffb1;text-align:center}
 .scan-angle{display:flex;gap:8px;margin-top:10px}
 .scan-angle button{flex:1;border:1px solid #1d7a4d;background:rgba(4,20,11,.85);color:#8fd8b2;border-radius:9px;padding:9px 6px;font-weight:800;font-size:13px}
 .scan-angle button[aria-pressed="true"]{background:rgba(47,213,152,.22);color:#5cffb1;border-color:#2fd598}
@@ -252,8 +199,6 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
 .session-row .remain{font-size:17px}
 .session-bar{height:10px}
 .lock-wrap{padding-top:4px}
-.session-thumbs{padding-top:6px}
-.session-thumbs img{width:44px;height:32px}
 .session-log{min-height:40px;margin-top:5px;font-size:12px;line-height:1.55}
 .cam-status{padding-top:4px}
 .cam-controls{gap:7px;padding-top:6px}
@@ -269,18 +214,12 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
 @media (max-height:760px){
   .cam-head p{display:none}
   .cam-stage{height:29dvh;min-height:170px}
-  .session-thumbs{display:none}
   .session-log{min-height:20px;max-height:20px;overflow:hidden}
   .cam-actions .sub{padding:8px 6px}
   .cam-finish{padding:10px}
 }
 @media (max-width:420px){.btn-row .btn{font-size:13.5px;padding:11px 5px}.quick{grid-template-columns:1fr 1fr}}
 
-.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
-.photo-grid figure{margin:0;position:relative}
-.photo-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--border)}
-.photo-grid figcaption{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--dim);text-align:center;line-height:1.4}
-.photo-grid .clear-btn{width:34px;height:34px;min-height:34px}
 .ai-status{margin-top:10px;font-size:13px;line-height:1.65;color:var(--dim)}
 .ai-status b{color:var(--mint)}
 .ai-panel{border-color:var(--mint)}
@@ -294,17 +233,23 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
 .session-log{margin:8px 16px 0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.65;color:#3fe08f;min-height:62px}
 .session-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .session-log div:last-child{color:#a9ffd2}
-.session-thumbs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 0}
-.session-thumbs img{width:54px;height:40px;object-fit:cover;border:1px solid #1d7a4d;border-radius:5px}
 .cam-finish{width:100%;border:1px solid #2fd598;background:#0a5c34;color:#eafff3;border-radius:12px;padding:15px 10px;font-size:16.5px;font-weight:900}
 .cam-finish:disabled{opacity:.38}
 .cam-cancel-session{width:100%;border:1px solid #8a4a52;background:transparent;color:#ffb3ba;border-radius:12px;padding:11px 10px;font-size:14px;font-weight:800}
-.scan-thumbs{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
-.result-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:16px}
-.result-photos figure{margin:0}
-.result-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
-.result-photos figcaption{margin-top:4px;text-align:center;font-size:11.5px;font-weight:700;color:var(--dim)}
 
+
+.capture-count{display:flex;align-items:baseline;gap:12px;margin-top:14px;border:1px solid #1d7a4d;background:#04140b;border-radius:12px;padding:14px 16px;color:#5cffb1}
+.capture-count .num{font-family:ui-monospace,Menlo,monospace;font-size:38px;font-weight:900;line-height:1;color:#eafff3;text-shadow:0 0 14px rgba(47,213,152,.7)}
+.capture-count .lbl{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:.18em}
+.capture-count .sub{margin-left:auto;font-size:12.5px;color:#9fe8c3;text-align:right;line-height:1.5}
+.ai-log{margin-top:10px;border:1px solid var(--border);background:var(--surface2);border-radius:10px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.7;color:var(--dim);white-space:pre-wrap;word-break:break-word}
+.ai-log:empty{display:none}
+.agree-badge{display:inline-block;margin-top:10px;border:1px solid var(--mint);color:var(--mint);border-radius:999px;padding:5px 12px;font-weight:900;font-size:13px}
+.agree-badge.none{border-color:var(--amber);color:var(--amber)}
+@media (max-width:560px){.ai-grid{grid-template-columns:1fr}}
+.agree-mark{color:var(--mint);font-weight:900;white-space:nowrap}
+.warn-panel{border-color:var(--amber)}
+.hist-item .noimg{width:74px;height:54px;border-radius:8px;background:#04140b;border:1px solid #1d7a4d;color:#5cffb1;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:.1em}
 </style>
 </head>
 <body>
@@ -315,141 +260,48 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
       CAR SCAN — LINK
     </p>
     <h1>スキャナーで<br>車種を当てる</h1>
-    <p class="lede">スキャナーを起動すると30秒のセッションが始まります。その間に車の周りをゆっくり回って、顔・側面・ケツなど色々な角度を映すほど、集まったフレームで精度が上がります。途中で「スキャン終了して結果を見る」を押してもOK。角度の決まりはありません。アルバム／標準カメラなら1枚から判定でき、別の角度を足すとさらに絞れます。収録<span class="db-count"></span>車種の中から候補とスペックを表示します（西麻布〜六本木・麻布十番・広尾周辺で見かけやすい車を中心に収録）。</p>
+    <p class="lede">スキャナーを起動すると30秒のセッションが始まります。その間に車の周りをゆっくり回って、顔・側面・ケツなど色々な角度を映すほど、集まったフレームで精度が上がります。途中で「スキャン終了して結果を見る」を押してもOK。角度の決まりはありません。アルバム／標準カメラなら1枚から判定でき、別の角度を足すとさらに絞れます。判定は内部で2つのAIの答えを突き合わせ、<b>両方の上位候補に出ていた車種を最も可能性が高い</b>として出します。撮影した写真・フレームは画面に表示せず、内部処理だけに使います。収録<span class="db-count"></span>車種の中から候補とスペックを表示します。</p>
     <div class="notice">
-      <b>無料AI搭載・課金なし:</b> 写真のAI照合は無料のブラウザ内AIモデル（MobileCLIP、CLIP系）で行い、外部AI API・APIキーは使いません。車両検出・AI照合・バッジOCR・特徴判定はすべてこのスマホ／ブラウザの中で行い、<b>写真はどこにも送信されません</b>。初回だけAIモデル（約66MB）をダウンロードし、ブラウザキャッシュで2回目以降は速くなります。読み込みに失敗・オフライン・低速のときは、従来の特徴判定へ自動で切り替えてその旨を表示します。対応は収録済みの<span class="db-count"></span>車種のみで、候補順位には西麻布周辺での見かけやすさも少しだけ反映します（バッジ文字などの強い証拠が優先されます）。<b>履歴は保存されません</b>（このページを閉じると消えます）。
+      <b>無料AI×2系統・課金なし:</b> 判定は無料のブラウザ内AI（メインはMobileCLIP）で行い、内部でもう1系統のCLIP系AIと突き合わせて、一致した車種を優先する1つのランキングに統合します。外部AI API・APIキーは使いません。車両検出・AI照合はすべてこのスマホ／ブラウザの中で行い、<b>写真はどこにも送信されず、画面にも表示されません</b>。初回だけAIモデル2系統（合計約90MB）をダウンロードし、ブラウザキャッシュで2回目以降は速くなります。片方のAIだけ読み込めなかった場合は、その旨を表示して残り1系統の結果を出します。両方とも使えない場合はエラーと再試行案内を表示します。対応は収録済みの<span class="db-count"></span>車種のみです。<b>履歴は保存されません</b>（このページを閉じると消えます）。
     </div>
   </header>
 
   <section class="scanner-launch" aria-label="専用スキャナー">
     <span class="sl-kicker">VEHICLE SCANNER</span>
     <h2>30秒スキャンセッション</h2>
-    <p>起動から30秒間、車を中央付近に映しながら周りをゆっくり回ってください。緑のホログラム枠が車を追従し、良いフレームを自動で集めます。30秒たつか「スキャン終了して結果を見る」を押すと、集まったフレームでAI照合・OCR・特徴判定をまとめて実行します。</p>
+    <p>起動から30秒間、車を中央付近に映しながら周りをゆっくり回ってください。緑のホログラム枠が車を追従し、良いフレームを自動で集めます。30秒たつか「スキャン終了して結果を見る」を押すと、集まったフレームをAIで照合し、内部の別AIと一致した車種を優先した1つのランキングで結果を出します。撮影フレーム自体は表示しません。</p>
     <p class="embed-notice hidden" id="embed-notice" role="note"></p>
     <button type="button" id="scanner-launch">▶ スキャナー起動（30秒セッション）</button>
   </section>
 
   <p id="alert" class="alert hidden" role="alert"></p>
 
-  <section class="card" aria-label="駐車場クイック判定">
-    <div class="pad">
-      <span class="step">QUICK</span>
-      <h2>駐車場クイック判定</h2>
-      <p class="hint">時間が無い／バッジが読めないとき用。近いものを1タップすると、その特徴で候補をすぐ出します。あとから特徴を足して絞り込めます。</p>
-      <div class="quick">
-        <button type="button" data-preset="nissan-kei">日産の軽っぽい<span>デイズ／ルークス／サクラ候補</span></button>
-        <button type="button" data-preset="hiace">ハイエースっぽい箱型バン<span>トヨタ・スライドドア・大型</span></button>
-        <button type="button" data-preset="kei">軽自動車（黄色ナンバー）<span>メーカー不明でも候補を出す</span></button>
-        <button type="button" data-preset="minivan">スライドドアのミニバン<span>アルファード系など</span></button>
-      </div>
-    </div>
-  </section>
 
   <div id="scan-area">
-    <!-- PHOTO -->
-    <section class="card" aria-label="写真">
+    <section class="card" aria-label="保持中のフレーム">
       <div class="pad" style="padding-bottom:0">
-        <span class="step">PHOTO</span>
-        <h2>写真（1枚から判定できます）</h2>
-        <p class="hint">角度は問いません。アルバム／標準カメラの1枚でも判定でき、別の角度を追加するとAI照合の材料が増えて精度が上がります。スキャナーの30秒セッションで集めたフレームもここに入ります。</p>
-        <ul class="guide-tips">
-          <li><b>エンブレム・バッジが大きく写る写真</b>が1枚あると強いです。バッジは1.5〜3mくらいまで寄ると読み取りやすくなります。</li>
-          <li>逆光・斜めでも大丈夫です。複数枚あると、AIが角度の違いを吸収して照合します。</li>
-        </ul>
-        <div class="photo-grid" id="photo-grid"></div>
-        <p class="ai-status" id="photo-empty">まだ写真がありません。スキャナー、標準カメラ、アルバムのどれかで1枚入れてください（特徴だけでも候補は出せます）。</p>
+        <span class="step">CAPTURED FRAMES</span>
+        <h2>保持中のフレーム（写真は表示しません）</h2>
+        <p class="hint">角度は問いません。スキャナーの30秒セッション、標準カメラ、アルバムのどれでも取り込めます。取り込んだ写真・フレームはプレビュー表示せず、枚数だけを表示してAI照合に使います。別の角度を足すほど材料が増えて精度が上がります。</p>
+        <div class="capture-count" aria-live="polite">
+          <span class="num" id="photo-count-num">0</span>
+          <span class="lbl">FRAMES<br>CAPTURED</span>
+          <span class="sub">内部処理のみ<br>画面には表示されません</span>
+        </div>
+        <p class="ai-status" id="photo-empty">まだフレームがありません。スキャナー、標準カメラ、アルバムのどれかで1枚入れてください。</p>
         <p class="ai-status" id="ai-status" aria-live="polite"></p>
+        <div class="ai-log" id="ai-log" aria-live="polite"></div>
       </div>
       <div class="btn-row" style="flex-wrap:wrap">
         <button type="button" class="btn btn-primary" id="photo-scanner-btn" style="flex:1 1 150px">30秒スキャン</button>
         <button type="button" class="btn btn-sub" id="photo-native-btn" style="flex:1 1 110px">標準カメラ</button>
         <button type="button" class="btn btn-sub" id="photo-album-btn" style="flex:1 1 110px">アルバム（複数可）</button>
-        <button type="button" class="btn btn-sub hidden" id="photo-clear-btn" style="flex:1 1 110px">写真を全部消す</button>
+        <button type="button" class="btn btn-sub hidden" id="photo-clear-btn" style="flex:1 1 110px">フレームを全部消す</button>
       </div>
     </section>
 
-    <!-- STEP 3 features -->
-    <section class="card">
-      <div class="pad">
-        <span class="step">FEATURES（任意）</span>
-        <h2>特徴を選ぶ</h2>
-        <p class="hint">写真を見ながら当てはまるものをタップ。分からない項目は飛ばしてOKです。決め手は<b>エンブレム＋ボディタイプ＋スライドドア／ナンバーの色</b>の3つ。もう一度タップで解除できます。</p>
-
-        <div class="q">
-          <h3>主に見えている面（任意）</h3>
-          <div class="chips" id="chips-angle"></div>
-        </div>
-
-        <div class="q">
-          <h3>エンブレム（メーカーのマーク）</h3>
-          <p>前面グリルやケツの中央にあるマークの形から。</p>
-          <div class="chips" id="chips-maker"></div>
-        </div>
-
-        <div class="q">
-          <h3>バッジ文字（車名）</h3>
-          <p>ケツや側面に付いている車名の文字。写真を入れると自動読み取りを試みますが、読めないことも多いので、手入力・修正が確実です。</p>
-          <input id="badge-input" class="text-input" type="text" placeholder="例: DAYZ / ROOX / HIACE / ALPHARD / G63" autocomplete="off">
-          <div class="suggest" id="ocr-suggest" aria-label="読み取り候補"></div>
-          <p class="ocr-status" id="ocr-status" aria-live="polite"></p>
-          <div class="recovery hidden" id="ocr-recovery">
-            <b>バッジが読めなくても候補は出せます。</b>見えている文字を手入力するか、エンブレム＋ボディタイプ＋スライドドア／ナンバーの色だけ選んで候補を見てください。
-            <div class="btn-row">
-              <button type="button" class="btn btn-sub" id="rec-manual">バッジを手入力</button>
-              <button type="button" class="btn btn-sub" id="rec-features">特徴だけで候補を見る</button>
-              <button type="button" class="btn btn-sub" id="rec-nissan-kei">日産の軽の候補</button>
-              <button type="button" class="btn btn-sub" id="rec-retake">近くで撮り直す</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="q">
-          <h3>ボディタイプ</h3>
-          <div class="chips" id="chips-body"></div>
-        </div>
-
-        <div class="q">
-          <h3>ナンバープレートの色</h3>
-          <p>黄色なら軽自動車、白なら普通車。バッジが読めないときの強い手がかりです。</p>
-          <div class="chips" id="chips-plate"></div>
-        </div>
-
-        <div class="q">
-          <h3>後ろのドアはスライド式？</h3>
-          <p>横にスライドして開くドア（レールが見える）かどうか。ルークス／N-BOX／ハイエース／ミニバン系の決め手になります。</p>
-          <div class="chips" id="chips-slide"></div>
-        </div>
-
-        <div class="q">
-          <h3>ドアの枚数</h3>
-          <div class="chips" id="chips-doors"></div>
-        </div>
-
-        <div class="q">
-          <h3>車体の大きさ（全長の感じ）</h3>
-          <p>軽・小型は約4.2m以下、大型は約4.8m以上。ハイエースと小さいバンの区別などに効きます。</p>
-          <div class="chips" id="chips-size"></div>
-        </div>
-
-        <div class="q" id="q-light">
-          <h3 id="light-title">ライトの形</h3>
-          <div class="chips" id="chips-light"></div>
-        </div>
-
-        <div class="q" id="q-grille">
-          <h3>グリル（前面の網・飾り）</h3>
-          <div class="chips" id="chips-grille"></div>
-        </div>
-
-        <div class="q">
-          <h3>側面シルエット</h3>
-          <div class="chips" id="chips-silhouette"></div>
-        </div>
-      </div>
-    </section>
-
-    <button type="button" class="big-btn" id="identify-btn">写真・特徴で車種を特定する（AI照合）</button>
-    <p class="small" style="margin-top:10px;text-align:center">写真1枚だけでも、特徴だけでも判定できます。両方あるとAI照合＋バッジOCR＋特徴判定を統合します。</p>
+    <button type="button" class="big-btn" id="identify-btn">AIで照合する</button>
+    <p class="small" style="margin-top:10px;text-align:center">メインAIのランキングに、内部の別AIとの一致を反映して並べ替えます。両方の上位10位以内に出た車種が最も可能性が高い候補です。類似度は確率ではありません。</p>
   </div>
 
   <!-- Result -->
@@ -476,13 +328,13 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
   <div id="history"></div>
 
   <footer>
-    <p class="small">スペックは各車種の代表グレードの目安で、年式・グレード・仕様変更で変わります。購入や整備の判断にはメーカー公式情報を確認してください。判定はブラウザ内AI（MobileCLIP）の類似度＋バッジOCR＋特徴照合による推定で、似た車種では外れることがあります。AIの類似度は確率ではありません。</p>
+    <p class="small">スペックは各車種の代表グレードの目安で、年式・グレード・仕様変更で変わります。購入や整備の判断にはメーカー公式情報を確認してください。判定はブラウザ内AI（メインはMobileCLIP、内部で別系統と突き合わせ）の順位の一致による推定で、似た車種では外れることがあります。AIの類似度は確率ではありません。</p>
   </footer>
 
   <div class="sticky-bar" id="sticky-bar">
     <div class="inner">
-      <span class="count" id="feature-count">写真 0枚・特徴 0件</span>
-      <button type="button" id="sticky-identify">候補を見る</button>
+      <span class="count" id="feature-count">保持フレーム 0</span>
+      <button type="button" id="sticky-identify">AIで照合する</button>
     </div>
   </div>
 
@@ -497,7 +349,6 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
     </div>
     <div class="cam-stage" id="cam-stage">
       <video id="cam-video" autoplay playsinline muted></video>
-      <img id="cam-preview" class="preview hidden" alt="捉えた写真">
       <div class="search-frame" id="search-frame"><span id="search-label">車両を探索中 — 中央に車を入れて</span></div>
       <div class="holo-box hidden" id="holo-box">
         <span class="hb-corner hb-tl"></span><span class="hb-corner hb-tr"></span>
@@ -509,14 +360,13 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
       <div class="scan-overlay hidden" id="scan-overlay">
         <canvas class="matrix" id="matrix-canvas" aria-hidden="true"></canvas>
         <div class="scan-inner">
-          <p class="scan-title" style="margin:0">SCANNING — レジストリ照合中</p>
-          <div class="scan-thumbs" id="scan-thumbs"></div>
+          <p class="scan-title" style="margin:0">SCANNING — AI照合中</p>
           <p class="cam-status" id="scan-frame-count" style="padding:8px 0 0"></p>
           <div class="scan-bar-wrap">
             <div class="scan-bar-row"><span>SCAN</span><span class="pct" id="scan-pct">0%</span></div>
             <div class="scan-bar"><div class="scan-bar-fill" id="scan-bar-fill"></div></div>
             <div class="scan-log" id="scan-log" aria-live="polite"></div>
-            <button type="button" class="scan-cancel" id="scan-cancel">照合をやめて特徴選択へ</button>
+            <button type="button" class="scan-cancel" id="scan-cancel">照合をやめて戻る</button>
           </div>
         </div>
       </div>
@@ -529,7 +379,6 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
       <div class="lock-row"><span>TARGET LOCK</span><span id="lock-pct">0%</span></div>
       <div class="lock-bar"><div class="lock-fill" id="lock-fill"></div></div>
     </div>
-    <div class="session-thumbs" id="session-thumbs" aria-label="保持したフレーム"></div>
     <div class="session-log" id="session-log" aria-live="polite"></div>
     <p class="cam-status" id="cam-status" aria-live="polite"></p>
     <div class="cam-error hidden" id="cam-error" role="alert">
@@ -566,7 +415,6 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
   <input type="file" accept="image/*" id="file-album" class="hidden" multiple aria-label="アルバムから選ぶ（複数可）">
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" async></script>
 <script>
 "use strict";
 /* ================= 車種データベース（代表グレードの目安） =================
@@ -981,61 +829,11 @@ var CARS=[
   return {maker:r[0],model:r[1],years:r[2],body:r[3],doors:r[4],lightF:r[5],lightR:r[6],grille:r[7],sil:r[8],badge:r[9],dim:r[10],engine:r[11],power:r[12],drive:r[13],seats:r[14],price:r[15],note:r[16]};
 });
 
-/* 西麻布〜六本木・麻布十番・広尾周辺で見かけやすさ（0〜3）。
-   候補順位の微調整だけに使い、バッジ・エンブレム等の強い証拠は上書きしない。 */
-var AZABU_PRIOR={
- "トヨタ アルファード":3,"トヨタ ヴェルファイア":3,"トヨタ JPNタクシー":3,"トヨタ ランドクルーザー300":3,
- "トヨタ プリウス":2,"トヨタ ハリアー":2,"トヨタ クラウン":2,"トヨタ ノア":2,"トヨタ ヴォクシー":2,
- "トヨタ ランドクルーザー250":2,"トヨタ シエンタ":2,"トヨタ ヤリスクロス":2,
- "レクサス RX":3,"レクサス NX":3,"レクサス LX":3,"レクサス LS":2,"レクサス UX":2,"レクサス LBX":2,"レクサス ES":2,"レクサス IS":1,
- "メルセデス・ベンツ Gクラス":3,"メルセデス・ベンツ GLC":3,"メルセデス・ベンツ Cクラス":2,
- "メルセデス・ベンツ Eクラス":2,"メルセデス・ベンツ Sクラス":2,"メルセデス・ベンツ Aクラス":2,"メルセデス・ベンツ Vクラス":2,
- "BMW 3シリーズ":2,"BMW X5":2,"BMW X3":2,"BMW 5シリーズ":2,"BMW X1":2,
- "アウディ Q5":2,"アウディ A3":2,"アウディ Q3":2,"アウディ A4":1,
- "ポルシェ 911":2,"ポルシェ カイエン":3,"ポルシェ マカン":3,"ポルシェ タイカン":2,
- "ランドローバー レンジローバー":3,"ランドローバー ディフェンダー":3,"ランドローバー レンジローバー イヴォーク":2,
- "テスラ モデル3":2,"テスラ モデルY":3,"テスラ モデルX":1,
- "ボルボ XC60":2,"ボルボ XC40":2,"フォルクスワーゲン ゴルフ":2,"MINI クーパー":2,
- "トヨタ ハイエース":3,"トヨタ プロボックス":2,"トヨタ ライズ":2,"トヨタ ルーミー":2,"トヨタ カムリ":2,"レクサス LM":3,
- "日産 デイズ":1,"日産 ルークス":1,"日産 サクラ":1,"日産 エルグランド":2,"日産 アリア":2,"ホンダ N-BOX":1,
- "メルセデス・ベンツ GLB":2,"メルセデス・ベンツ CLA":2,"BMW X7":2,"アウディ Q7":2,"ポルシェ パナメーラ":2,
- "ランドローバー ディスカバリー":2,"ランドローバー レンジローバー ヴェラール":2,"マセラティ グレカーレ":2,
- "ランボルギーニ ウルス":2,"ロールス・ロイス カリナン":1,"フェラーリ ローマ":1,
- "ジープ ラングラー":2,"ベントレー ベンテイガ":1,"プジョー 208":1,"フィアット 500":1,
- "トヨタ クラウンスポーツ":2,"メルセデス・ベンツ GLS":2,"メルセデス・ベンツ EQE":2,"メルセデス・ベンツ EQS":2,
- "BMW X6":2,"BMW 7シリーズ":2,"アウディ Q8":2,"アウディ Q4 e-tron":2,
- "ランドローバー レンジローバースポーツ":3,"ジャガー F-PACE":2,"ベントレー コンチネンタルGT":2,
- "ロールス・ロイス ゴースト":2,"アストンマーティン DBX":2,"マセラティ レヴァンテ":2,
- "キャデラック エスカレード":2,"ジープ グランドチェロキー":2,"ヒョンデ IONIQ 6":1,"BYD シール":1
-};
-CARS.forEach(function(car){
-  var k=car.maker+" "+car.model;
-  car.prior=(k in AZABU_PRIOR)?AZABU_PRIOR[k]:(car.body==="kei"?0:1);
-});
-
-var MAKERS=[
- ["トヨタ","楕円の中に楕円"],["ホンダ","四角い枠に H"],["日産","丸に横バー"],["マツダ","翼・カモメ形"],
- ["スバル","楕円に6つの星"],["スズキ","S の字"],["ダイハツ","D の字"],["三菱","赤い3つの菱形"],
- ["レクサス","楕円に L"],["テスラ","T の字"],["フォルクスワーゲン","丸に VW"],["BMW","丸に青白の扇"],
- ["メルセデス・ベンツ","三つ星（スリーポインテッド）"],["アウディ","4つの輪"],["MINI","MINI の文字"],
- ["フィアット","丸に FIAT"],["ジープ","Jeep の文字"],["ポルシェ","盾の紋章"],
- ["ランドローバー","楕円に LAND ROVER"],["ボルボ","丸に矢印（♂の記号）"],["プジョー","ライオン"],["ベントレー","翼に B"],
- ["ルノー","ひし形"],["アルファロメオ","丸い紋章"],["マセラティ","三叉の槍"],["ランボルギーニ","盾に猛牛"],
- ["フェラーリ","盾に跳ね馬"],["ロールス・ロイス","RR の文字"],["ヒョンデ","楕円に斜めの H"],["BYD","BYD の文字"],
- ["シトロエン","山形2つ（ダブルシェブロン）"],["フォード","楕円に Ford"],["シボレー","十字（ボウタイ）"],["いすゞ","ISUZU の文字"],
- ["ジャガー","ジャガーの顔／跳ねるジャガー"],["アストンマーティン","翼のバッジ"],["マクラーレン","McLaren の文字とスウッシュ"],
- ["ロータス","丸い LOTUS バッジ"],["DS","DS の文字"],["アバルト","盾にサソリ"],["ポールスター","Polestar の星型マーク"],
- ["キャデラック","盾の紋章"],["ダッジ","DODGE の文字"],["キア","KIA の文字"]
-];
 var BODY_LABEL={kei:"軽自動車",compact:"コンパクト／ハッチバック",sedan:"セダン",coupe:"クーペ",sports:"スポーツカー",suv:"SUV／クロカン",minivan:"ミニバン",wagon:"ワゴン",open:"オープン",van:"バン／箱型商用",pickup:"ピックアップ"};
-var LIGHT_LABEL={sharp:"横長でシャープ",round:"丸い",vertical:"縦長",bar:"横一文字",cshape:"コの字型",slim:"細長い"};
-var GRILLE_LABEL={big:"大きい・目立つ",small:"小さい・細い",bar:"横バーが目立つ",none:"ほぼ無い（EV風）"};
-var SIL_LABEL={longnose:"ボンネットが長い",shortnose:"ボンネットが短い",boxy:"角ばった箱型",sleek:"流線型",tall:"背が高い"};
 
 /* ================= 状態 ================= */
-var state={photos:[],angle:null,maker:null,body:null,doors:null,light:null,grille:null,sil:null,plate:null,slide:null,size:null};
+var state={photos:[]};
 var sessionHistory=[];
-var lastOcrPromise=null;
 
 document.querySelectorAll(".db-count").forEach(function(el){el.textContent=CARS.length;});
 
@@ -1043,58 +841,27 @@ function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function showAlert(msg){var a=$("alert");if(msg){a.textContent=msg;a.classList.remove("hidden");}else{a.classList.add("hidden");}}
 
-/* ================= 特徴チップ ================= */
-function buildChips(elId,items,key,onChange){
-  var el=$(elId);
-  items.forEach(function(item){
-    var b=document.createElement("button");
-    b.type="button";b.className="chip";b.setAttribute("aria-pressed","false");b.dataset.value=String(item.value);
-    b.innerHTML=esc(item.label)+(item.sub?' <span class="glyph">'+esc(item.sub)+"</span>":"");
-    b.addEventListener("click",function(){
-      var was=state[key]===item.value;
-      state[key]=was?null:item.value;
-      Array.prototype.forEach.call(el.children,function(c){c.setAttribute("aria-pressed","false");});
-      if(!was)b.setAttribute("aria-pressed","true");
-      updateFeatureCount();
-      if(onChange)onChange();
-    });
-    el.appendChild(b);
-  });
+function updatePhotoCount(){
+  var n=state.photos.length;
+  var el=$("feature-count");
+  if(el)el.textContent="保持フレーム "+n;
+  var sticky=$("sticky-identify");
+  if(sticky)sticky.textContent=n?("AIで照合する（"+n+"フレーム）"):"フレームを入れてAIで照合";
+  var num=$("photo-count-num");
+  if(num)num.textContent=n;
+  var empty=$("photo-empty");
+  if(empty){
+    empty.classList.toggle("hidden",n>0);
+    if(!n)empty.textContent="まだフレームがありません。スキャナー、標準カメラ、アルバムのどれかで1枚入れてください。";
+  }
+  var clear=$("photo-clear-btn");
+  if(clear)clear.classList.toggle("hidden",n===0);
 }
-buildChips("chips-angle",[{value:"front",label:"前面"},{value:"rear",label:"ケツ（後部）"}],"angle",updateAngleUI);
-buildChips("chips-maker",MAKERS.map(function(m){return{value:m[0],label:m[0],sub:m[1]};}),"maker");
-buildChips("chips-body",Object.keys(BODY_LABEL).map(function(k){return{value:k,label:BODY_LABEL[k]};}),"body");
-buildChips("chips-doors",[{value:2,label:"2ドア"},{value:3,label:"3ドア"},{value:4,label:"4ドア"},{value:5,label:"5ドア（ハッチ／スライド）"}],"doors");
-buildChips("chips-light",Object.keys(LIGHT_LABEL).map(function(k){return{value:k,label:LIGHT_LABEL[k]};}),"light");
-buildChips("chips-grille",Object.keys(GRILLE_LABEL).map(function(k){return{value:k,label:GRILLE_LABEL[k]};}),"grille");
-buildChips("chips-silhouette",Object.keys(SIL_LABEL).map(function(k){return{value:k,label:SIL_LABEL[k]};}),"sil");
-buildChips("chips-plate",[{value:"yellow",label:"黄色（軽自動車）"},{value:"white",label:"白（普通車）"}],"plate");
-buildChips("chips-slide",[{value:"yes",label:"スライドドア"},{value:"no",label:"通常のドア（ヒンジ式）"}],"slide");
-buildChips("chips-size",[{value:"small",label:"軽・小型（〜約4.2m）"},{value:"medium",label:"中型（約4.2〜4.8m）"},{value:"large",label:"大型（約4.8m〜）"}],"size");
-
-var CHIP_GROUPS={"chips-angle":"angle","chips-maker":"maker","chips-body":"body","chips-doors":"doors","chips-light":"light","chips-grille":"grille","chips-silhouette":"sil","chips-plate":"plate","chips-slide":"slide","chips-size":"size"};
-function syncChips(){
-  Object.keys(CHIP_GROUPS).forEach(function(id){
-    var key=CHIP_GROUPS[id];
-    Array.prototype.forEach.call($(id).children,function(c){
-      c.setAttribute("aria-pressed",String(state[key])===c.dataset.value?"true":"false");
-    });
-  });
-  updateAngleUI();updateFeatureCount();
-}
-function answeredCount(){
-  return [$("badge-input").value.trim(),state.maker,state.body,state.doors,state.light,state.grille,state.sil,state.plate,state.slide,state.size].filter(Boolean).length;
-}
-function updateFeatureCount(){
-  var el=$("feature-count");if(!el)return;
-  var n=answeredCount(),pn=state.photos.length;
-  el.textContent="写真 "+pn+"枚・特徴 "+n+"件";
-  $("sticky-identify").textContent=(pn||n)?"候補を見る（写真"+pn+"枚・特徴"+n+"件）":"写真か特徴を入れて候補を見る";
-}
-
-function updateAngleUI(){
-  $("light-title").textContent=state.angle==="rear"?"テールライト（後ろのライト）の形":state.angle==="front"?"ヘッドライト（前のライト）の形":"ライトの形";
-  $("q-grille").style.display=state.angle==="rear"?"none":"";
+function aiLogLine(line){
+  var box=$("ai-log");if(!box)return;
+  var lines=box.textContent?box.textContent.split("\n"):[];
+  lines.push("> "+line);
+  box.textContent=lines.slice(-6).join("\n");
 }
 
 /* ================= 写真 ================= */
@@ -1110,95 +877,35 @@ function processFile(file){
       var ctx=canvas.getContext("2d");
       ctx.drawImage(img,0,0,canvas.width,canvas.height);
       URL.revokeObjectURL(url);
-      resolve({preview:canvas.toDataURL("image/jpeg",0.85),canvas:canvas});
+      resolve({canvas:canvas});
     };
     img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("写真を読み込めませんでした。JPEGの写真で試してください"));};
     img.src=url;
   });
 }
 
-function estimateColor(canvas){
-  try{
-    var w=canvas.width,h=canvas.height;
-    var ctx=canvas.getContext("2d");
-    var data=ctx.getImageData(Math.floor(w*0.2),Math.floor(h*0.25),Math.floor(w*0.6),Math.floor(h*0.5)).data;
-    var buckets={},best=null,bestCount=0;
-    for(var i=0;i<data.length;i+=16){
-      var r=data[i],g=data[i+1],b=data[i+2];
-      var mx=Math.max(r,g,b),mn=Math.min(r,g,b);
-      var name;
-      if(mx<45)name="黒系";
-      else if(mn>200)name="白系";
-      else if(mx-mn<28)name=mx>150?"シルバー／グレー系":"グレー系";
-      else if(r>=g&&r>=b)name=(g>b+40)?"オレンジ／イエロー系":"レッド系";
-      else if(g>=r&&g>=b)name="グリーン系";
-      else name="ブルー系";
-      buckets[name]=(buckets[name]||0)+1;
-      if(buckets[name]>bestCount){bestCount=buckets[name];best=name;}
-    }
-    return best;
-  }catch(e){return null;}
-}
-
 var photoSeq=0;
-function photoLabel(photo,i){
-  var parts=["写真"+(i+1)];
-  if(photo.source==="scan")parts.push("スキャン");
-  if(photo.angleEst)parts.push(photo.angleEst+"と推定");
-  if(photo.color)parts.push(photo.color);
-  return parts.join(" ・ ");
-}
-function renderPhotoGrid(){
-  var grid=$("photo-grid");if(!grid)return;
-  grid.innerHTML="";
-  state.photos.forEach(function(photo,i){
-    var fig=document.createElement("figure");
-    var img=document.createElement("img");
-    img.src=photo.preview;img.alt="車の写真"+(i+1)+(photo.angleEst?"（"+photo.angleEst+"と推定）":"");
-    fig.appendChild(img);
-    var btn=document.createElement("button");
-    btn.type="button";btn.className="clear-btn";btn.textContent="×";
-    btn.setAttribute("aria-label","写真"+(i+1)+"を消す");
-    btn.addEventListener("click",function(){
-      state.photos.splice(i,1);
-      renderPhotoGrid();updateFeatureCount();
-    });
-    fig.appendChild(btn);
-    var cap=document.createElement("figcaption");
-    cap.textContent=photoLabel(photo,i);
-    fig.appendChild(cap);
-    grid.appendChild(fig);
-  });
-  $("photo-empty").classList.toggle("hidden",state.photos.length>0);
-  $("photo-clear-btn").classList.toggle("hidden",state.photos.length===0);
-  if(state.photos.length){
-    $("photo-empty").textContent="";
-  }
-}
 function addPhotos(photos,opts){
   opts=opts||{};
   var added=[];
   (photos||[]).forEach(function(photo){
     if(!photo||!photo.canvas)return;
     photo.id=++photoSeq;
-    if(!photo.color)photo.color=estimateColor(photo.canvas);
+    delete photo.preview; /* 撮影写真は表示しない（内部処理のみ） */
     if(typeof photo.quality!=="number")photo.quality=0.55;
     state.photos.push(photo);
     added.push(photo);
   });
   /* 写真が増えすぎたら古いものから外す（AI照合は最大12枚を使う） */
   while(state.photos.length>24)state.photos.shift();
-  renderPhotoGrid();updateFeatureCount();
+  updatePhotoCount();
   showAlert("");
-  if(added.length&&opts.ocr!==false){
-    lastOcrPromise=runOCRMulti(added);
-  }
   return added;
 }
 function addPhoto(photo,opts){return addPhotos([photo],opts)[0]||null;}
 function clearPhotos(){
   state.photos=[];
-  renderPhotoGrid();updateFeatureCount();
+  updatePhotoCount();
 }
 $("photo-scanner-btn").addEventListener("click",function(){openScanner();});
 $("photo-native-btn").addEventListener("click",function(){$("file-cam").click();});
@@ -1218,11 +925,11 @@ $("photo-clear-btn").addEventListener("click",clearPhotos);
       var ok=photos.filter(Boolean);
       if(!ok.length){showAlert("写真を読み込めませんでした。JPEGの写真で試してください");return;}
       addPhotos(ok);
-      $("ai-status").innerHTML="写真を<b>"+ok.length+"枚</b>追加しました。1枚から判定できます。別の角度を足すと精度が上がります。下の「写真・特徴で車種を特定する（AI照合）」で判定してください。";
+      $("ai-status").innerHTML="フレームを<b>"+ok.length+"枚</b>取り込みました（写真は表示しません）。1枚から判定できます。別の角度を足すと精度が上がります。下の「AIで照合する」で判定してください。";
     });
   });
 });
-renderPhotoGrid();
+updatePhotoCount();
 
 /* ================= 専用スキャナー（30秒セッション＋車両検出＋ホログラム） =================
    起動から30秒間、ライブ映像から良いフレームを定期サンプリングして保持する。
@@ -1537,7 +1244,6 @@ function setupSession(){
   $("cam-title").textContent="SCANNING — 車の周りをゆっくり回って";
   $("cam-guide").textContent="車を中央付近に映しながら、顔・側面・ケツなど色々な角度を見せてください。角度の決まりはありません。良いフレームを自動で集めます。";
   $("cam-video").classList.remove("hidden");
-  $("cam-preview").classList.add("hidden");
   $("cam-shoot-actions").classList.remove("hidden");
   $("holo-box").classList.add("hidden");
   $("holo-box").classList.remove("locked");
@@ -1547,7 +1253,6 @@ function setupSession(){
     :"車両を探索中 — 中央に車を入れて";
   $("cam-shutter").disabled=!($("cam-video").videoWidth&&camStream);
   $("session-log").innerHTML="";
-  $("session-thumbs").innerHTML="";
   updateLockUI(0,"");
   updateSessionUI();
   sessionLog("スキャンセッション準備中 — カメラ映像が来たら"+Math.round(SCAN_SESSION_MS/1000)+"秒開始");
@@ -1584,7 +1289,7 @@ function updateSessionUI(){
 var SESSION_GUIDES=[
   "フレーム取得中 — 車の周りをゆっくり回ってください",
   "角度を変えてください — 顔・側面・ケツを映すと精度が上がります",
-  "エンブレム探索中 — 一度エンブレムやバッジに寄ってみてください",
+  "フレーム取得中 — 一度車に寄って大きく映してみてください",
   "レジストリ照合準備中 — 似た角度ばかりにならないよう回り込んでください",
   "フレーム取得中 — ライトやグリルが写る角度も有効です"
 ];
@@ -1709,7 +1414,6 @@ function maybeSampleFrame(force){
     return false; /* 似たフレームばかりにならないよう見送る */
   }
   var photo={
-    preview:canvas.toDataURL("image/jpeg",0.82),
     canvas:canvas,source:"scan",quality:Math.max(0.05,Math.min(1,quality)),
     bbox:bbox,signature:sig,capturedAt:now
   };
@@ -1721,21 +1425,11 @@ function maybeSampleFrame(force){
   }
   scanSession.frames.push(photo);
   scanSession.lastSampleAt=now;
-  renderSessionThumbs();
   updateSessionUI();
   if(scanSession.frames.length===1||scanSession.frames.length%4===0){
     sessionLog("CAPTURED "+scanSession.frames.length+" FRAMES — 角度を変えると精度が上がります");
   }
   return true;
-}
-function renderSessionThumbs(){
-  var box=$("session-thumbs");if(!box||!scanSession)return;
-  box.innerHTML="";
-  scanSession.frames.slice(-8).forEach(function(f){
-    var img=document.createElement("img");
-    img.src=f.preview;img.alt="保持したフレーム";
-    box.appendChild(img);
-  });
 }
 function finishScanSession(manual){
   if(!scanSession||scanSession.finished)return;
@@ -1759,7 +1453,7 @@ function finishScanSession(manual){
   stopSessionTimers();
   sessionLog((manual?"スキャン終了":"30秒満了")+" — "+frames.length+"フレームで照合を開始します");
   if(navigator.vibrate)try{navigator.vibrate(40);}catch(e){}
-  addPhotos(frames,{ocr:false});
+  addPhotos(frames);
   startScanAnalysis(frames.length);
 }
 function cancelScanSession(){
@@ -1907,101 +1601,87 @@ function startScanAnalysis(sessionFrameCount){
   $("scan-overlay").classList.remove("hidden");
   $("scan-log").innerHTML="";
   setScanProgress(0);
-  var thumbs=$("scan-thumbs");
-  thumbs.innerHTML="";
-  state.photos.slice(-6).forEach(function(photo,i){
-    var fig=document.createElement("figure");
-    var img=document.createElement("img");
-    img.src=photo.preview;img.alt="照合に使うフレーム"+(i+1);
-    fig.appendChild(img);
-    var cap=document.createElement("figcaption");
-    cap.textContent="FRAME — LOCKED";
-    fig.appendChild(cap);
-    thumbs.appendChild(fig);
-  });
-  $("scan-frame-count").textContent="使用フレーム: 写真"+state.photos.length+"枚"+(sessionFrameCount?"（今回のセッションで"+sessionFrameCount+"フレーム保持）":"");
+  $("scan-frame-count").textContent="使用フレーム: "+state.photos.length+"枚"+(sessionFrameCount?"（今回のセッションで"+sessionFrameCount+"フレーム保持）":"")+" — 写真は表示しません";
   startMatrix();
-  var progress=0,target=30;
+  var progress=0,target=24;
   var ticker=setInterval(function(){
     if(gen!==scanGen){clearInterval(ticker);return;}
     if(progress<target)progress=Math.min(target,progress+1.2);
     setScanProgress(progress);
   },90);
   function alive(){return gen===scanGen&&!$("cam-modal").classList.contains("hidden");}
-  var aiResult=null,aiError=null;
-  scanLog("保持フレーム"+state.photos.length+"枚を統合中…");
-  sleep(450).then(function(){
-    if(!alive())return;
-    scanLog(state.maker?"エンブレム形状を照合中…（"+state.maker+"）":"エンブレム探索中…");
-    target=42;
-    return sleep(500);
-  }).then(function(){
-    if(!alive())return;
-    scanLog("バッジ文字を読み取り中…（端末内OCR）");
-    var ocr=runOCRMulti(state.photos.slice());
-    lastOcrPromise=ocr;
-    return Promise.race([ocr,sleep(30000).then(function(){return "timeout";})]);
-  }).then(function(ocrResult){
-    if(!alive())return;
-    if(ocrResult==="timeout")scanLog("バッジ読み取りが長いため、AI照合を先に進めます");
-    else if($("badge-input").value.trim())scanLog("バッジ文字「"+$("badge-input").value.trim()+"」を検出");
-    else scanLog("バッジ文字は確定できず — AIと特徴で照合します");
-    target=58;
-    scanLog("AIモデル準備中…（無料・ブラウザ内／写真は送信しません）");
-    var aiPromise=runAIIdentification(state.photos.slice(),function(line){
-      if(alive())scanLog(line);
-    });
+  var partialResults=[];
+  scanLog("保持フレーム"+state.photos.length+"枚を統合中…（写真は表示しません）");
+  sleep(400).then(function(){
+    if(!alive())return null;
+    scanLog("AIを準備中…（無料・ブラウザ内／写真は送信しません）");
+    target=40;
+    var dualPromise=runDualAIIdentification(state.photos.slice(),function(line){
+      if(!alive())return;
+      scanLog(line);
+      if(line.indexOf("メインAI")===0&&/照合完了|準備完了/.test(line))target=Math.max(target,62);
+      if(line.indexOf("内部AI")===0&&/照合完了|準備完了/.test(line))target=Math.max(target,86);
+    },function(result){partialResults.push(result);});
     return Promise.race([
-      aiPromise.then(function(r){return {ok:true,result:r};},function(e){return {ok:false,error:e};}),
-      sleep(180000).then(function(){return {ok:false,timeout:true};})
+      dualPromise.then(function(r){return {ok:true,result:r};},function(e){return {ok:false,error:e};}),
+      sleep(300000).then(function(){return {ok:false,timeout:true};})
     ]);
-  }).then(function(aiOutcome){
-    if(!alive())return;
-    if(aiOutcome&&aiOutcome.ok){
-      aiResult=aiOutcome.result;
-      var topAi=aiResult.top[0];
-      scanLog("AI照合完了 — 最有力は "+topAi.car.maker+" "+topAi.car.model+"（類似度 "+topAi.sim.toFixed(3)+"）");
+  }).then(function(outcome){
+    if(!alive()||!outcome)return null;
+    var dual=null,dualError=null;
+    if(outcome.ok){
+      dual=outcome.result;
+    }else if(partialResults.length){
+      dual=makeDualResult(partialResults,[{key:"timeout",name:"時間切れ",
+        message:"もう片方のAIの読み込み・照合に時間がかかりすぎたため、完了した1系統の結果で出しています。"}],state.photos.length);
     }else{
-      aiError=aiOutcome&&aiOutcome.timeout
-        ?"AIモデルの読み込み・照合に時間がかかりすぎたため、特徴判定へ切り替えました（読み込みは裏で続くので、次回は速くなることがあります）。"
-        :"AIモデルを読み込めなかったため、特徴判定へ切り替えました（オフライン・通信制限・端末メモリ不足などが原因のことがあります）。";
-      scanLog("AI照合は使えませんでした — 特徴判定へフォールバックします");
+      dualError=outcome.timeout
+        ?"2つのAIとも読み込み・照合が時間内に終わりませんでした（初回は合計約90MBのダウンロードがあります）。通信できる場所で再試行してください。フレームは保持しています。"
+        :"2つのAIとも読み込めませんでした（オフライン・通信制限・端末メモリ不足などが原因のことがあります）。通信できる場所で再試行してください。フレームは保持しています。";
     }
-    target=90;
-    scanLog("レジストリ内を検索中…（収録"+CARS.length+"車種）");
-    return sleep(650);
-  }).then(function(){
-    if(!alive())return;
-    scanLog("結果を照合中…");
+    if(dual){
+      if(dual.agreed.length){
+        var a=dual.agreed[0];
+        scanLog("両AI一致 — "+a.car.maker+" "+a.car.model+" が両方の上位に出ました");
+      }else if(dual.results.length>=2){
+        scanLog("両AIの上位10位以内で一致する車種はありませんでした — 統合順位で出します");
+      }else{
+        scanLog("1系統のみで判定します（片方は読み込み失敗）");
+      }
+    }else{
+      scanLog("AI照合は使えませんでした — 再試行案内を表示します");
+    }
     target=100;
-    return sleep(550);
-  }).then(function(){
-    if(!alive())return;
+    scanLog("レジストリ内を検索中…（収録"+CARS.length+"車種）");
+    return sleep(600).then(function(){return {dual:dual,dualError:dualError};});
+  }).then(function(res){
+    if(!alive()||!res)return;
     clearInterval(ticker);
     setScanProgress(100);
     scanLog("照合完了");
-    return sleep(420);
-  }).then(function(){
-    if(!alive())return;
+    return sleep(420).then(function(){return res;});
+  }).then(function(res){
+    if(!alive()||!res)return;
     closeCamera();
-    if(aiResult||answeredCount()>0){
-      identify({aiResult:aiResult,aiError:aiError,sessionFrameCount:sessionFrameCount||0});
+    if(res.dual){
+      identify({dualResult:res.dual,sessionFrameCount:sessionFrameCount||0});
     }else{
-      showAlert("スキャンは完了しましたが、"+(aiError?aiError+" ":"")+"バッジ文字も読めず特徴も未選択のため候補を出せません。写真は保持しているので、エンブレム・ボディタイプ・ナンバーの色などを2〜3個選ぶか、通信できる場所でAI照合を再試行してください。");
+      showAlert(res.dualError);
+      $("ai-status").textContent=res.dualError;
       $("scan-area").classList.remove("hidden");
       $("sticky-bar").classList.remove("hidden");
-      renderPhotoGrid();
-      $("chips-maker").scrollIntoView({behavior:"smooth",block:"center"});
+      updatePhotoCount();
     }
   });
 }
 $("scan-cancel").addEventListener("click",function(){
+  scanGen++;
   closeCamera();
   $("scan-area").classList.remove("hidden");
   $("sticky-bar").classList.remove("hidden");
-  showAlert("照合をやめました。保持した写真は残っているので、特徴を選んで判定できます。");
-  $("chips-maker").scrollIntoView({behavior:"smooth",block:"center"});
+  showAlert("照合をやめました。保持したフレームは残っているので、「AIで照合する」で再開できます。");
 });
+
 $("scanner-launch").addEventListener("click",function(){openScanner();});
 
 /* ---- 手動操作・フォールバック ---- */
@@ -2090,16 +1770,31 @@ $("cam-fallback-album").addEventListener("click",function(){
 });
 window.addEventListener("pagehide",stopCamera);
 
-/* ================= 無料ブラウザ内AI（MobileCLIP / CLIP系ゼロショット照合） =================
+/* ================= 無料ブラウザ内AI×2系統（ゼロショット照合） =================
    外部AI API・APIキー・課金は使わない。Transformers.js（CDN）で
-   Xenova/mobileclip_s0（vision fp16 + text q8、初回約66MB）を遅延読み込みし、
+   メイン: Xenova/mobileclip_s0（vision fp16 + text q8、初回約66MB）と
+   内部: onnx-community/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M-ONNX
+         （CLIP ViT系・結合モデル q8、初回約24MB）を遅延読み込みし、
    写真と収録400車種の英語ラベルを端末内で照合する。写真は外部送信しない。
-   モデルはブラウザキャッシュ（Transformers.js標準）で2回目以降速くなる。 */
-var AI_MODEL_ID="Xenova/mobileclip_s0";
+   モデルはブラウザキャッシュ（Transformers.js標準）で2回目以降速くなり、
+   ラベル埋め込みもブラウザキャッシュに保存して再計算を省く。
+   判定はこの2系統の順位統合のみ。両方の上位10位以内に出た車種を最優先にする。 */
 var AI_LIB_URL="https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js";
 var AI_MAX_PHOTOS=12;
-var aiState={status:"idle",promise:null,lib:null,tokenizer:null,processor:null,
-  textModel:null,visionModel:null,textEmbeds:null,textDim:0,labels:null,lastProgressPct:-1};
+var AI_AGREE_TOP=10;
+var AI_MODELS=[
+  {key:"ai1",name:"メインAI",short:"MobileCLIP",id:"Xenova/mobileclip_s0",
+   kind:"split",sizeLabel:"約66MB",weight:1},
+  {key:"ai2",name:"内部AI",short:"TinyCLIP（CLIP ViT系）",
+   id:"onnx-community/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M-ONNX",
+   kind:"combined",sizeLabel:"約24MB",weight:0.85}
+];
+var aiLibPromise=null;
+var aiStates={};
+AI_MODELS.forEach(function(def){
+  aiStates[def.key]={status:"idle",promise:null,tokenizer:null,processor:null,
+    textModel:null,visionModel:null,model:null,textEmbeds:null,textDim:0,lastProgressPct:-1};
+});
 var MAKER_EN={
   "トヨタ":"Toyota","ホンダ":"Honda","日産":"Nissan","マツダ":"Mazda","スバル":"Subaru",
   "スズキ":"Suzuki","ダイハツ":"Daihatsu","三菱":"Mitsubishi","レクサス":"Lexus","テスラ":"Tesla",
@@ -2161,26 +1856,41 @@ function carEnglishName(car){
 function carAiLabel(car){
   return "a photo of a "+carEnglishName(car)+", a "+(BODY_EN[car.body]||"car");
 }
-var AI_ANGLE_PROMPTS=[
-  {label:"側面",prompt:"a side profile view of a car"},
-  {label:"前面",prompt:"a front view of a car showing the grille and headlights"},
-  {label:"後部",prompt:"a rear view of a car showing the taillights"},
-  {label:"斜め",prompt:"a three-quarter diagonal view of a car"}
-];
-function aiAllLabels(){
-  return CARS.map(carAiLabel).concat(AI_ANGLE_PROMPTS.map(function(a){return a.prompt;}));
-}
 function normalizeVectorInPlace(arr,offset,dim){
   var sum=0,i;
   for(i=0;i<dim;i++)sum+=arr[offset+i]*arr[offset+i];
   var norm=Math.sqrt(sum)||1;
   for(i=0;i<dim;i++)arr[offset+i]/=norm;
 }
-function loadAI(onLog){
-  if(aiState.status==="ready")return Promise.resolve(aiState);
-  if(aiState.promise)return aiState.promise;
-  aiState.status="loading";
-  aiState.lastProgressPct=-1;
+function loadTransformers(onLog){
+  if(aiLibPromise)return aiLibPromise;
+  if(onLog)onLog("AIライブラリ読み込み中…（Transformers.js）");
+  aiLibPromise=import(AI_LIB_URL).then(function(lib){
+    if(lib.env){
+      lib.env.allowLocalModels=false;
+      if(lib.env.backends&&lib.env.backends.onnx&&lib.env.backends.onnx.wasm){
+        try{
+          lib.env.backends.onnx.wasm.numThreads=window.crossOriginIsolated
+            ?Math.min(4,navigator.hardwareConcurrency||2):1;
+        }catch(e){}
+      }
+    }
+    return lib;
+  }).catch(function(err){aiLibPromise=null;throw err;});
+  return aiLibPromise;
+}
+function textInputsOf(tokenizer,texts){
+  var inputs=tokenizer(texts,{padding:"max_length",truncation:true});
+  var out={input_ids:inputs.input_ids};
+  if(inputs.attention_mask)out.attention_mask=inputs.attention_mask;
+  return out;
+}
+function loadAIModel(def,onLog){
+  var st=aiStates[def.key];
+  if(st.status==="ready")return Promise.resolve(st);
+  if(st.promise)return st.promise;
+  st.status="loading";
+  st.lastProgressPct=-1;
   var progressFiles={};
   function progressCallback(info){
     if(!info||!onLog)return;
@@ -2192,69 +1902,84 @@ function loadAI(onLog){
       });
       if(total>0){
         var pct=Math.floor(loaded/total*100);
-        if(pct>=aiState.lastProgressPct+10||pct>=100){
-          aiState.lastProgressPct=pct;
-          onLog("AIモデル読み込み中… "+pct+"%（初回のみ・次回はキャッシュ）");
+        if(pct>=st.lastProgressPct+10||pct>=100){
+          st.lastProgressPct=pct;
+          onLog(def.name+" モデル読み込み中… "+pct+"%（初回"+def.sizeLabel+"・次回はキャッシュ）");
         }
       }
     }
   }
-  aiState.promise=(async function(){
-    if(onLog)onLog("AIライブラリ読み込み中…（Transformers.js）");
-    var lib=await import(AI_LIB_URL);
-    aiState.lib=lib;
-    if(lib.env){
-      lib.env.allowLocalModels=false;
-      if(lib.env.backends&&lib.env.backends.onnx&&lib.env.backends.onnx.wasm){
-        try{
-          lib.env.backends.onnx.wasm.numThreads=window.crossOriginIsolated
-            ?Math.min(4,navigator.hardwareConcurrency||2):1;
-        }catch(e){}
-      }
+  st.promise=(async function(){
+    var lib=await loadTransformers(onLog);
+    st.lib=lib;
+    if(onLog)onLog(def.name+" モデル読み込み中…（初回"+def.sizeLabel+"）");
+    if(def.kind==="split"){
+      var parts=await Promise.all([
+        lib.AutoTokenizer.from_pretrained(def.id,{progress_callback:progressCallback}),
+        lib.AutoProcessor.from_pretrained(def.id,{progress_callback:progressCallback}),
+        lib.CLIPTextModelWithProjection.from_pretrained(def.id,{dtype:"q8",progress_callback:progressCallback}),
+        lib.CLIPVisionModelWithProjection.from_pretrained(def.id,{dtype:"fp16",progress_callback:progressCallback})
+      ]);
+      st.tokenizer=parts[0];st.processor=parts[1];st.textModel=parts[2];st.visionModel=parts[3];
+    }else{
+      /* 結合モデル: text_embeds / image_embeds を直接取り出す。
+         ラベル計算時はダミー画像1枚、画像計算時はダミー文1件を添える
+         （テキストと画像のバッチ数が違っても埋め込みは正しく返る）。 */
+      var parts2=await Promise.all([
+        lib.AutoTokenizer.from_pretrained(def.id,{progress_callback:progressCallback}),
+        lib.AutoProcessor.from_pretrained(def.id,{progress_callback:progressCallback}),
+        lib.CLIPModel.from_pretrained(def.id,{dtype:"q8",progress_callback:progressCallback})
+      ]);
+      st.tokenizer=parts2[0];st.processor=parts2[1];st.model=parts2[2];
+      var gray=new Uint8ClampedArray(224*224*3);
+      for(var gi=0;gi<gray.length;gi++)gray[gi]=128;
+      var dummyImage=new lib.RawImage(gray,224,224,3);
+      var dummyPix=await st.processor(dummyImage);
+      st.dummyPixelValues=dummyPix.pixel_values;
+      st.dummyTextInputs=textInputsOf(st.tokenizer,["a photo of a car"]);
     }
-    if(onLog)onLog("AIモデル読み込み中…（MobileCLIP・初回約66MB）");
-    var parts=await Promise.all([
-      lib.AutoTokenizer.from_pretrained(AI_MODEL_ID,{progress_callback:progressCallback}),
-      lib.AutoProcessor.from_pretrained(AI_MODEL_ID,{progress_callback:progressCallback}),
-      lib.CLIPTextModelWithProjection.from_pretrained(AI_MODEL_ID,{dtype:"q8",progress_callback:progressCallback}),
-      lib.CLIPVisionModelWithProjection.from_pretrained(AI_MODEL_ID,{dtype:"fp16",progress_callback:progressCallback})
-    ]);
-    aiState.tokenizer=parts[0];aiState.processor=parts[1];
-    aiState.textModel=parts[2];aiState.visionModel=parts[3];
-    if(onLog)onLog("収録"+CARS.length+"車種のラベルをAIに登録中…");
-    var labels=aiAllLabels();
-    aiState.labels=labels;
-    /* テキスト埋め込みはラベル内容のハッシュをキーにブラウザキャッシュへ保存し、
-       2回目以降は400ラベル分の計算を省く（写真・個人データは保存しない） */
+    if(onLog)onLog(def.name+" 収録"+CARS.length+"車種のラベルを登録中…");
+    var labels=CARS.map(carAiLabel);
     var labelHash=0,labelText=labels.join("\n");
     for(var hi=0;hi<labelText.length;hi++)labelHash=((labelHash*31)+labelText.charCodeAt(hi))>>>0;
-    var embedCacheKey="https://car-scan.local/ai-embeddings/"+AI_MODEL_ID+"/"+labels.length+"-"+labelHash.toString(16)+".bin";
-    var dim=512,embeds=null;
+    var embedCacheKey="https://car-scan.local/ai-embeddings/"+def.id+"/"+labels.length+"-"+labelHash.toString(16)+".bin";
+    var dim=0,embeds=null;
     try{
       if(window.caches){
         var cache=await caches.open("car-scan-ai-embeddings-v1");
         var cached=await cache.match(embedCacheKey);
         if(cached){
           var buf=await cached.arrayBuffer();
-          if(buf.byteLength===labels.length*dim*4){
+          var cachedDim=buf.byteLength/(labels.length*4);
+          if(cachedDim===Math.floor(cachedDim)&&cachedDim>=64&&cachedDim<=2048){
+            dim=cachedDim;
             embeds=new Float32Array(buf);
-            if(onLog)onLog("AIラベル埋め込みをキャッシュから読み込みました（"+labels.length+"件）");
+            if(onLog)onLog(def.name+" ラベル埋め込みをキャッシュから読み込みました（"+labels.length+"件）");
           }
         }
       }
-    }catch(e){embeds=null;}
+    }catch(e){embeds=null;dim=0;}
     if(!embeds){
-      embeds=new Float32Array(labels.length*dim);
       for(var start=0;start<labels.length;start+=25){
         var chunk=labels.slice(start,start+25);
-        var inputs=aiState.tokenizer(chunk,{padding:"max_length",truncation:true});
-        var out=await aiState.textModel(inputs);
+        var inputs=textInputsOf(st.tokenizer,chunk);
+        var out;
+        if(def.kind==="split"){
+          out=await st.textModel(inputs);
+        }else{
+          var combined={pixel_values:st.dummyPixelValues};
+          Object.keys(inputs).forEach(function(k){combined[k]=inputs[k];});
+          out=await st.model(combined);
+        }
         var tensor=out.text_embeds;
-        dim=tensor.dims[1];
-        if(embeds.length!==labels.length*dim)embeds=new Float32Array(labels.length*dim);
+        if(!tensor||!tensor.dims||tensor.dims.length!==2)throw new Error(def.name+": text_embeds missing");
+        if(!dim){
+          dim=tensor.dims[1];
+          embeds=new Float32Array(labels.length*dim);
+        }
         embeds.set(tensor.data,start*dim);
         for(var r=0;r<chunk.length;r++)normalizeVectorInPlace(embeds,(start+r)*dim,dim);
-        if(onLog&&(start%100===0))onLog("AIラベル登録中… "+Math.min(labels.length,start+25)+" / "+labels.length);
+        if(onLog&&(start%100===0))onLog(def.name+" ラベル登録中… "+Math.min(labels.length,start+25)+" / "+labels.length);
       }
       try{
         if(window.caches){
@@ -2263,17 +1988,17 @@ function loadAI(onLog){
         }
       }catch(e){/* キャッシュできなくても照合は続ける */}
     }
-    aiState.textEmbeds=embeds;
-    aiState.textDim=dim;
-    aiState.status="ready";
-    if(onLog)onLog("AIモデル準備完了 — 照合を開始します");
-    return aiState;
+    st.textEmbeds=embeds;
+    st.textDim=dim;
+    st.status="ready";
+    if(onLog)onLog(def.name+" 準備完了 — 照合を開始します");
+    return st;
   })().catch(function(err){
-    aiState.status="failed";
-    aiState.promise=null; /* 次回再試行できるようにする */
+    st.status="failed";
+    st.promise=null; /* 次回再試行できるようにする */
     throw err;
   });
-  return aiState.promise;
+  return st.promise;
 }
 function aiCropCanvas(photo){
   var src=photo.canvas;
@@ -2300,357 +2025,127 @@ function selectAiPhotos(photos){
   }
   return picked;
 }
-/* 写真（複数可）を400車種ラベルと照合し、車種ごとの平均類似度を返す */
-async function runAIIdentification(photos,onLog){
-  if(!photos||!photos.length)throw new Error("no photos");
-  await loadAI(onLog);
+/* 1系統分の照合: 写真（複数可）を400車種ラベルと比べ、平均類似度と順位を返す */
+async function runSingleAI(def,photos,onLog){
+  var st=await loadAIModel(def,onLog);
   var used=selectAiPhotos(photos);
-  var dim=aiState.textDim;
+  var dim=st.textDim;
   var simSum=new Float64Array(CARS.length);
   var weightSum=0;
   for(var p=0;p<used.length;p++){
     var photo=used[p];
-    if(onLog)onLog("AI照合中… フレーム "+(p+1)+" / "+used.length);
-    var image=aiState.lib.RawImage.fromCanvas(aiCropCanvas(photo));
-    var inputs=await aiState.processor(image);
-    var out=await aiState.visionModel(inputs);
-    var vec=Float32Array.from(out.image_embeds.data);
+    if(onLog)onLog(def.name+" 照合中… フレーム "+(p+1)+" / "+used.length);
+    var image=st.lib.RawImage.fromCanvas(aiCropCanvas(photo));
+    var inputs=await st.processor(image);
+    var out;
+    if(def.kind==="split"){
+      out=await st.visionModel(inputs);
+    }else{
+      var combined={pixel_values:inputs.pixel_values};
+      Object.keys(st.dummyTextInputs).forEach(function(k){combined[k]=st.dummyTextInputs[k];});
+      out=await st.model(combined);
+    }
+    if(!out.image_embeds)throw new Error(def.name+": image_embeds missing");
+    var vec=Float32Array.from(out.image_embeds.data.slice(0,dim));
     normalizeVectorInPlace(vec,0,dim);
     var weight=0.65+0.7*Math.max(0,Math.min(1,photo.quality||0.55));
     weightSum+=weight;
     for(var c=0;c<CARS.length;c++){
       var dot=0,base=c*dim;
-      for(var d=0;d<dim;d++)dot+=vec[d]*aiState.textEmbeds[base+d];
+      for(var d=0;d<dim;d++)dot+=vec[d]*st.textEmbeds[base+d];
       simSum[c]+=dot*weight;
     }
-    /* 角度推定（必須条件にはしない・表示用） */
-    var angleSims=AI_ANGLE_PROMPTS.map(function(a,ai){
-      var dot2=0,base2=(CARS.length+ai)*dim;
-      for(var d2=0;d2<dim;d2++)dot2+=vec[d2]*aiState.textEmbeds[base2+d2];
-      return {label:a.label,sim:dot2};
-    }).sort(function(x,y){return y.sim-x.sim;});
-    if(angleSims[0].sim-angleSims[1].sim>0.008)photo.angleEst=angleSims[0].label;
   }
   var sims=Array.prototype.map.call(simSum,function(v){return v/Math.max(0.0001,weightSum);});
   var order=sims.map(function(sim,i){return {idx:i,sim:sim};})
     .sort(function(a,b){return b.sim-a.sim;});
-  var rankByIdx={},sortedSims=order.map(function(o){return o.sim;});
+  var rankByIdx={};
   order.forEach(function(o,i){rankByIdx[o.idx]=i+1;});
-  var median=sortedSims[Math.floor(sortedSims.length/2)];
-  var points=sims.map(function(sim){
-    return Math.max(-8,Math.min(34,(sim-median)*260));
-  });
-  renderPhotoGrid();
-  return {
-    model:"MobileCLIP（CLIP系・ブラウザ内）",
-    framesUsed:used.length,
-    photosTotal:photos.length,
-    sims:sims,points:points,rankByIdx:rankByIdx,median:median,
-    top:order.slice(0,5).map(function(o){
-      return {car:CARS[o.idx],idx:o.idx,sim:o.sim,rank:rankByIdx[o.idx],points:points[o.idx]};
+  var result={
+    key:def.key,name:def.name,short:def.short,modelId:def.id,weight:def.weight,
+    framesUsed:used.length,photosTotal:photos.length,
+    sims:sims,rankByIdx:rankByIdx,
+    top:order.slice(0,AI_AGREE_TOP).map(function(o){
+      return {car:CARS[o.idx],idx:o.idx,sim:o.sim,rank:rankByIdx[o.idx]};
     })
   };
+  if(onLog)onLog(def.name+" 照合完了");
+  return result;
 }
-
-/* ================= OCR（バッジ文字の自動読み取り） ================= */
-var ocrRunId=0,ocrWorkerPromise=null;
-function normalizeBadge(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");}
-function editDistance(a,b){
-  var m=a.length,n=b.length;
-  if(Math.abs(m-n)>2)return 99;
-  var prev=[],cur=[],i,j;
-  for(j=0;j<=n;j++)prev[j]=j;
-  for(i=1;i<=m;i++){
-    cur[0]=i;
-    for(j=1;j<=n;j++){
-      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
-    }
-    var t=prev;prev=cur;cur=t;
-  }
-  return prev[n];
-}
-/* 写真の前処理: 切り出し＋拡大＋コントラスト伸長／二値化（通常・反転） */
-function makeOcrVariant(src,fx0,fy0,fx1,fy1,mode){
-  var sw=src.width,sh=src.height;
-  var x0=Math.floor(sw*fx0),y0=Math.floor(sh*fy0);
-  var cw=Math.max(8,Math.floor(sw*(fx1-fx0))),ch=Math.max(8,Math.floor(sh*(fy1-fy0)));
-  var targetW=1600;
-  var scale=targetW/cw;
-  var canvas=document.createElement("canvas");
-  canvas.width=targetW;canvas.height=Math.max(8,Math.round(ch*scale));
-  var ctx=canvas.getContext("2d");
-  ctx.imageSmoothingEnabled=true;
-  ctx.drawImage(src,x0,y0,cw,ch,0,0,canvas.width,canvas.height);
-  try{
-    var img=ctx.getImageData(0,0,canvas.width,canvas.height);
-    var d=img.data,i,g;
-    var hist=new Array(256).fill(0),total=0;
-    for(i=0;i<d.length;i+=4){
-      g=Math.round(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]);
-      d[i]=g;hist[g]++;total++;
-    }
-    var lo=0,hi=255,acc=0;
-    for(i=0;i<256;i++){acc+=hist[i];if(acc>total*0.02){lo=i;break;}}
-    acc=0;
-    for(i=255;i>=0;i--){acc+=hist[i];if(acc>total*0.02){hi=i;break;}}
-    if(hi<=lo){lo=0;hi=255;}
-    var threshold=128;
-    if(mode==="threshold"||mode==="invert"){
-      /* Otsu法で二値化のしきい値を決める */
-      var sum=0;for(i=0;i<256;i++)sum+=i*hist[i];
-      var sumB=0,wB=0,maxVar=-1;
-      for(i=0;i<256;i++){
-        wB+=hist[i];if(!wB)continue;
-        var wF=total-wB;if(!wF)break;
-        sumB+=i*hist[i];
-        var mB=sumB/wB,mF=(sum-sumB)/wF;
-        var between=wB*wF*(mB-mF)*(mB-mF);
-        if(between>maxVar){maxVar=between;threshold=i;}
-      }
-    }
-    for(i=0;i<d.length;i+=4){
-      g=d[i];
-      var v;
-      if(mode==="threshold")v=g>threshold?255:0;
-      else if(mode==="invert")v=g>threshold?0:255;
-      else v=Math.max(0,Math.min(255,Math.round((g-lo)*255/(hi-lo))));
-      d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
-    }
-    ctx.putImageData(img,0,0);
-  }catch(e){/* 前処理に失敗しても元の切り出しでOCRする */}
-  return canvas;
-}
-function getOcrWorker(){
-  if(ocrWorkerPromise)return ocrWorkerPromise;
-  if(typeof Tesseract==="undefined"||!Tesseract.createWorker)return Promise.reject(new Error("no worker"));
-  ocrWorkerPromise=Tesseract.createWorker("eng").then(function(worker){
-    return worker.setParameters({
-      tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- ",
-      tessedit_pageseg_mode:"11"
-    }).then(function(){return worker;},function(){return worker;});
-  }).catch(function(e){ocrWorkerPromise=null;throw e;});
-  return ocrWorkerPromise;
-}
-function ocrRecognize(canvas){
-  return getOcrWorker().then(function(worker){return worker.recognize(canvas);})
-    .catch(function(){return Tesseract.recognize(canvas,"eng");});
-}
-function confusionNormalize(x){return x.replace(/0/g,"O").replace(/1/g,"I").replace(/2/g,"Z").replace(/5/g,"S").replace(/8/g,"B");}
-function matchBadgeTokens(text){
-  var tokens=(String(text).toUpperCase().match(/[A-Z0-9][A-Z0-9\-]{1,}/g)||[]);
-  var best={};
-  tokens.forEach(function(tok){
-    var nt=normalizeBadge(tok);
-    if(nt.length<2)return;
-    CARS.forEach(function(car){
-      car.badge.forEach(function(b){
-        var nb=normalizeBadge(b),score=0;
-        var ct=confusionNormalize(nt),cb=confusionNormalize(nb);
-        if(nt===nb)score=100;
-        else if(ct===cb)score=94;
-        else if(nb.length>=4&&(nt.indexOf(nb)!==-1||ct.indexOf(cb)!==-1))score=88;
-        else if(nt.length>=4&&(nb.indexOf(nt)!==-1||cb.indexOf(ct)!==-1))score=80;
-        else if(nb.length>=4&&nt.length>=4){
-          var dist=Math.min(editDistance(nt,nb),editDistance(ct,cb));
-          if(dist===1)score=72;
-          else if(dist===2&&nb.length>=7)score=62;
-        }
-        if(score&&(!best[b]||best[b].score<score))best[b]={badge:b,score:score,car:car};
-      });
-    });
+/* 2系統の順位統合:
+   - 各AIの順位を RRF（重み付き 1/(60+順位)）で足し合わせる
+   - 両方の上位10位以内に出た車種（一致）には一致ボーナスを付け、最優先に並べる
+   類似度そのものは系統ごとに尺度が違うため、統合には順位だけを使う。 */
+function combineAIRankings(results){
+  if(!results||!results.length)return [];
+  var idxSet={};
+  results.forEach(function(r){
+    Object.keys(r.rankByIdx).forEach(function(k){idxSet[k]=1;});
   });
-  return Object.keys(best).map(function(k){return best[k];})
-    .sort(function(a,b){return b.score-a.score;});
-}
-function showOcrSuggestions(matches,rawTokens){
-  var box=$("ocr-suggest");box.innerHTML="";
-  var seen={},items=[];
-  matches.slice(0,6).forEach(function(m){if(!seen[m.badge]){seen[m.badge]=1;items.push(m.badge);}});
-  if(!items.length&&rawTokens){
-    rawTokens.slice(0,6).forEach(function(t){if(!seen[t]&&t.length>=3){seen[t]=1;items.push(t);}});
-  }
-  items.forEach(function(label){
-    var b=document.createElement("button");
-    b.type="button";b.textContent=label;
-    b.setAttribute("aria-label","バッジ文字に "+label+" を入れる");
-    b.addEventListener("click",function(){
-      $("badge-input").value=label;
-      $("ocr-status").innerHTML="バッジ文字に「<b>"+esc(label)+"</b>」を入れました。違っていたら修正してください。";
-      $("ocr-recovery").classList.add("hidden");
-      updateFeatureCount();
+  var entries=Object.keys(idxSet).map(function(k){
+    var idx=Number(k);
+    var perAI=results.map(function(r){
+      return {key:r.key,name:r.name,rank:r.rankByIdx[idx]||null,
+        sim:(r.sims&&typeof r.sims[idx]==="number")?r.sims[idx]:null};
     });
-    box.appendChild(b);
-  });
-  return items.length;
-}
-function finishOcr(allText,status,resolveOcr){
-  var matches=matchBadgeTokens(allText);
-  var rawTokens=(allText.toUpperCase().match(/[A-Z0-9][A-Z0-9\-]{2,}/g)||[])
-    .filter(function(t,i,a){return a.indexOf(t)===i;});
-  if(matches.length){
-    var top=matches[0];
-    showOcrSuggestions(matches,rawTokens);
-    if(top.score>=88&&!$("badge-input").value.trim()){
-      $("badge-input").value=top.badge;
-      updateFeatureCount();
+    var score=0;
+    results.forEach(function(r,i){
+      var rank=perAI[i].rank;
+      if(rank)score+=(r.weight||1)/(60+rank);
+    });
+    var ranks=perAI.map(function(x){return x.rank;}).filter(Boolean);
+    var agreed=results.length>=2&&ranks.length===results.length&&
+      ranks.every(function(rank){return rank<=AI_AGREE_TOP;});
+    if(agreed){
+      score+=ranks.every(function(rank){return rank<=5;})?0.004:0.0025;
     }
-    status.innerHTML="写真から「<b>"+esc(top.badge)+"</b>」らしい文字を読み取りました（"+esc(top.car.maker)+" "+esc(top.car.model)+"のバッジ候補）。違っていたら入力欄で修正するか、下の候補から選び直してください。";
-    $("ocr-recovery").classList.add("hidden");
-  }else{
-    var shown=showOcrSuggestions([],rawTokens);
-    status.textContent=shown
-      ?"車名らしい文字は確定できませんでした。読み取れた文字を下に出したので、近いものがあればタップ、無ければ手入力か特徴だけで候補を見てください。"
-      :"バッジ文字は自動で読み取れませんでした（小さい・斜め・逆光だと苦手です）。失敗で終わりではありません。下の方法で候補まで進めます。";
-    $("ocr-recovery").classList.remove("hidden");
-  }
-  resolveOcr(true);
+    return {car:CARS[idx],idx:idx,score:score,agreed:agreed,perAI:perAI,
+      bestRank:ranks.length?Math.min.apply(null,ranks):999,
+      worstRank:ranks.length?Math.max.apply(null,ranks):999};
+  });
+  entries.sort(function(a,b){
+    if(a.agreed!==b.agreed)return a.agreed?-1:1;
+    if(b.score!==a.score)return b.score-a.score;
+    if(a.worstRank!==b.worstRank)return a.worstRank-b.worstRank;
+    return a.bestRank-b.bestRank;
+  });
+  return entries;
 }
-/* 複数フレーム／写真からバッジを読む。1枚なら6方式、複数なら品質の良い最大4枚×2方式 */
-function runOCRMulti(photos){
-  var status=$("ocr-status");
-  var runId=++ocrRunId;
-  var resolveOcr=null;
-  var ocrDone=new Promise(function(res){resolveOcr=res;});
-  if(!photos||!photos.length){resolveOcr(false);return ocrDone;}
-  $("ocr-recovery").classList.add("hidden");
-  if(typeof Tesseract==="undefined"){
-    status.textContent="自動読み取りの準備がまだできていないか、読み込めませんでした。バッジ文字は手入力するか、特徴だけで候補を見てください。";
-    $("ocr-recovery").classList.remove("hidden");
-    resolveOcr(false);
-    return ocrDone;
-  }
-  var targets=photos.slice().sort(function(a,b){return (b.quality||0)-(a.quality||0);}).slice(0,4);
-  var jobs=[];
-  if(photos.length===1){
-    [[0.05,0.35,0.95,1.0,"contrast"],[0.10,0.45,0.90,0.98,"threshold"],
-     [0.10,0.45,0.90,0.98,"invert"],[0,0.15,1,0.90,"contrast"],
-     [0,0,1,1,"threshold"],[0.15,0.30,0.85,0.85,"contrast"]]
-     .forEach(function(v){jobs.push({photo:photos[0],variant:v});});
-  }else{
-    targets.forEach(function(photo){
-      jobs.push({photo:photo,variant:[0.05,0.35,0.95,1.0,"contrast"]});
-      jobs.push({photo:photo,variant:[0.10,0.45,0.90,0.98,"threshold"]});
-    });
-  }
-  var allText="",idx=0;
-  status.textContent="写真"+photos.length+"枚からバッジ文字を読み取っています…（端末内OCR）";
-  function step(){
-    if(runId!==ocrRunId){resolveOcr(false);return;}
-    if(idx>=jobs.length){finishOcr(allText,status,resolveOcr);return;}
-    var job=jobs[idx++];
-    status.textContent="バッジ文字を読み取り中…（"+idx+" / "+jobs.length+"方式目）";
-    var canvas;
-    try{canvas=makeOcrVariant(job.photo.canvas,job.variant[0],job.variant[1],job.variant[2],job.variant[3],job.variant[4]);}
-    catch(e){step();return;}
-    ocrRecognize(canvas).then(function(res){
-      if(runId!==ocrRunId){resolveOcr(false);return;}
-      allText+=" "+((res&&res.data&&res.data.text)||"");
-      var matches=matchBadgeTokens(allText);
-      if(matches.length&&matches[0].score>=100){finishOcr(allText,status,resolveOcr);return;}
-      step();
-    }).catch(function(){
-      if(runId!==ocrRunId){resolveOcr(false);return;}
-      step();
-    });
-  }
-  step();
-  return ocrDone;
+function makeDualResult(results,errors,photosTotal){
+  var ranked=combineAIRankings(results);
+  return {
+    results:results,errors:errors||[],
+    ranked:ranked.slice(0,10),
+    agreed:ranked.filter(function(e){return e.agreed;}),
+    framesUsed:results.reduce(function(m,r){return Math.max(m,r.framesUsed||0);},0),
+    photosTotal:photosTotal||0
+  };
 }
-function runOCR(photo){return runOCRMulti([photo]);}
-
-/* ================= 照合 ================= */
-/* 特徴の補助判定: スライドドア／ナンバー色／大きさ／表記ゆれ */
-var SLIDE_MODELS={"トヨタ アルファード":1,"トヨタ ヴェルファイア":1,"トヨタ ノア":1,"トヨタ ヴォクシー":1,"トヨタ シエンタ":1,"トヨタ JPNタクシー":1,"トヨタ ハイエース":1,"トヨタ ルーミー":1,"トヨタ タウンエース":1,
-"ホンダ フリード":1,"ホンダ ステップワゴン":1,"ホンダ N-BOX":1,"ホンダ N-VAN":1,"ホンダ オデッセイ":1,
-"日産 セレナ":1,"日産 ルークス":1,"日産 エルグランド":1,"日産 キャラバン":1,
-"スズキ スペーシア":1,"スズキ ソリオ":1,"スズキ エブリイ":1,"スズキ ワゴンR スマイル":1,
-"ダイハツ タント":1,"ダイハツ ムーヴ キャンバス":1,"ダイハツ ムーヴ":1,"ダイハツ トール":1,"ダイハツ アトレー":1,"ダイハツ ハイゼット カーゴ":1,
-"三菱 デリカD:5":1,"三菱 デリカミニ":1,"スバル シフォン":1,"マツダ フレアワゴン":1,
-"レクサス LM":1,"メルセデス・ベンツ Vクラス":1,"ルノー カングー":1,"シトロエン ベルランゴ":1,
-"トヨタ エスティマ":1,"トヨタ ポルテ":1,"トヨタ レジアスエース":1,"トヨタ グランエース":1,
-"ホンダ エリシオン":1,"ホンダ バモス":1,"日産 NV200バネット":1,"マツダ プレマシー":1,"マツダ ビアンテ":1,
-"スズキ エブリイワゴン":1,"スズキ ランディ":1,"三菱 デリカバン":1,"フォルクスワーゲン シャラン":1};
-var BODY_ALT={"トヨタ ハイエース":["van","minivan"],"トヨタ タウンエース":["van","minivan"],"日産 キャラバン":["van","minivan"],
-"ルノー カングー":["van","minivan"],"シトロエン ベルランゴ":["van","minivan"],
-"ホンダ N-VAN":["kei","van"],"スズキ エブリイ":["kei","van"],"ダイハツ アトレー":["kei","van"],"ダイハツ ハイゼット カーゴ":["kei","van"],
-"スズキ ジムニー":["suv","kei"],"トヨタ プロボックス":["wagon","van"]};
-var DOOR_ALT={"トヨタ ハイエース":[4,5],"日産 キャラバン":[4,5],"トヨタ タウンエース":[4,5],"BMW 4シリーズ":[2,4]};
-var SIZE_ALT={"トヨタ ハイエース":["medium","large"],"日産 キャラバン":["medium","large"],"メルセデス・ベンツ Gクラス":["medium","large"]};
-function carKey(car){return car.maker+" "+car.model;}
-function carPlate(car){return (car.body==="kei"||carKey(car)==="スズキ ジムニー")?"yellow":"white";}
-function carSlide(car){return !!SLIDE_MODELS[carKey(car)];}
-function carSize(car){
-  if(carKey(car)==="トヨタ ハイエース"||carKey(car)==="日産 キャラバン")return "large";
-  var m=String(car.dim).replace(/,/g,"").match(/(\d{4})/);
-  if(!m){
-    if(car.body==="kei"||car.body==="compact")return "small";
-    if(car.body==="minivan"||car.body==="van"||car.body==="pickup")return "large";
-    return "medium";
+/* 2系統を順に実行する。片方が失敗しても、残り1系統の結果で返す。
+   両方失敗したときだけ例外を投げる（旧方式へのフォールバックはしない）。 */
+async function runDualAIIdentification(photos,onLog,onPartial){
+  if(!photos||!photos.length)throw new Error("no photos");
+  var results=[],errors=[];
+  for(var i=0;i<AI_MODELS.length;i++){
+    var def=AI_MODELS[i];
+    try{
+      var result=await runSingleAI(def,photos,onLog);
+      results.push(result);
+      if(onPartial)onPartial(result);
+    }catch(err){
+      errors.push({key:def.key,name:def.name,
+        message:"片方のAIモデルを読み込めませんでした"});
+      if(onLog)onLog(def.name+" は使えませんでした — "+(results.length||i<AI_MODELS.length-1?"もう片方のAIで判定します":"再試行案内を表示します"));
+    }
   }
-  var len=Number(m[1]);
-  return len<=4250?"small":len>=4800?"large":"medium";
-}
-var SIZE_LABEL={small:"軽・小型",medium:"中型",large:"大型"};
-function scoreCar(car,badgeText){
-  var score=0,maxScore=0,reasons=[],misses=[];
-  function add(points,matched,label){
-    maxScore+=points;
-    if(matched){score+=points;reasons.push(label);}
-    else misses.push(label);
+  if(!results.length){
+    var e=new Error("both AI models failed");
+    e.aiErrors=errors;
+    throw e;
   }
-  function addPartial(awarded,points,label){
-    maxScore+=points;
-    if(awarded>0){score+=awarded;reasons.push(label);}
-    else misses.push(label);
-  }
-  if(badgeText){
-    var nb=normalizeBadge(badgeText),best=0;
-    car.badge.forEach(function(b){
-      var x=normalizeBadge(b);
-      if(nb===x)best=Math.max(best,50);
-      else if(x.length>=4&&nb.indexOf(x)!==-1)best=Math.max(best,42);
-      else if(nb.length>=4&&x.indexOf(nb)!==-1)best=Math.max(best,36);
-      else if(x.length>=4&&nb.length>=4&&editDistance(nb,x)===1)best=Math.max(best,30);
-    });
-    addPartial(best,50,"バッジ文字「"+badgeText+"」"+(best>0&&best<50?"（部分・近似一致）":""));
-  }
-  if(state.maker)add(25,car.maker===state.maker,"エンブレム（"+state.maker+"）");
-  if(state.body){
-    var bodies=BODY_ALT[carKey(car)]||[car.body];
-    add(14,bodies.indexOf(state.body)!==-1,"ボディタイプ（"+BODY_LABEL[state.body]+"）");
-  }
-  if(state.plate)add(8,carPlate(car)===state.plate,"ナンバーの色（"+(state.plate==="yellow"?"黄色＝軽":"白＝普通車")+"）");
-  if(state.slide)add(10,carSlide(car)===(state.slide==="yes"),state.slide==="yes"?"スライドドア":"通常のドア（ヒンジ式）");
-  if(state.doors){
-    var doors=DOOR_ALT[carKey(car)]||[car.doors];
-    add(7,doors.indexOf(state.doors)!==-1,"ドア数（"+state.doors+"ドア）");
-  }
-  if(state.size){
-    var sizes=SIZE_ALT[carKey(car)]||[carSize(car)];
-    add(8,sizes.indexOf(state.size)!==-1,"大きさ（"+SIZE_LABEL[state.size]+"）");
-  }
-  if(state.light){
-    var carLight=state.angle==="rear"?car.lightR:state.angle==="front"?car.lightF:null;
-    if(carLight)add(12,carLight===state.light,(state.angle==="rear"?"テールライト":"ヘッドライト")+"の形（"+LIGHT_LABEL[state.light]+"）");
-    else add(12,car.lightF===state.light||car.lightR===state.light,"ライトの形（"+LIGHT_LABEL[state.light]+"）");
-  }
-  if(state.grille&&state.angle!=="rear")add(9,car.grille===state.grille,"グリル（"+GRILLE_LABEL[state.grille]+"）");
-  if(state.sil)add(9,car.sil===state.sil,"側面シルエット（"+SIL_LABEL[state.sil]+"）");
-  return {car:car,score:score,maxScore:maxScore,reasons:reasons,misses:misses,sortScore:score+(car.prior||0)*2};
+  return makeDualResult(results,errors,photos.length);
 }
 
-function confidenceOf(entry,second){
-  var score=(typeof entry.combinedScore==="number")?entry.combinedScore:entry.score;
-  var maxScore=(typeof entry.combinedMax==="number")?entry.combinedMax:entry.maxScore;
-  var secondScore=second?((typeof second.combinedScore==="number")?second.combinedScore:second.score):0;
-  if(maxScore===0)return 0;
-  var ratio=Math.max(0,Math.min(1,score/maxScore));
-  var evidence=Math.min(1,maxScore/90); /* 根拠の量が少ないと上限を下げる */
-  var margin=second?Math.max(0,Math.min(1,(score-secondScore)/25)):1;
-  var conf=Math.round(95*ratio*(0.35+0.65*evidence)*(0.55+0.45*margin));
-  return Math.max(0,Math.min(95,conf));
-}
-function confColor(c){return c>=70?"var(--mint)":c>=45?"var(--amber)":"var(--tail)";}
 
 function specHTML(car){
   var rows=[
@@ -2671,221 +2166,148 @@ function specHTML(car){
 
 var lastResult=null;
 var identifyBusy=false;
+/* 表示する候補: 両AI一致が5件以上あれば一致した車種だけ、
+   足りなければ一致を先頭に、片方だけの車種を下に補って5件出す */
+function displayRanked(dual){
+  var agreed=dual.ranked.filter(function(e){return e.agreed;});
+  if(agreed.length>=5)return agreed.slice(0,5);
+  return dual.ranked.slice(0,5);
+}
 async function identify(opts){
   opts=opts||{};
   if(identifyBusy)return;
-  var badgeText=$("badge-input").value.trim();
-  var hasFeatures=answeredCount()>0;
-  var hasPhotos=state.photos.length>0;
-  if(!hasFeatures&&!hasPhotos&&!opts.aiResult){
-    showAlert("写真を1枚入れるか、特徴を最低1つ選ぶか、バッジ文字を入れてください。上の「駐車場クイック判定」なら1タップで候補が出ます。");
+  if(!state.photos.length&&!opts.dualResult){
+    showAlert("フレームを1枚入れてください。30秒スキャン、標準カメラ、アルバムのどれでも判定できます。");
     window.scrollTo({top:0,behavior:"smooth"});
     return;
   }
   showAlert("");
-  var aiResult=opts.aiResult||null;
-  var aiError=opts.aiError||null;
-  var useAI=hasPhotos&&opts.useAI!==false&&!aiResult&&!aiError;
-  if(useAI){
+  var dual=opts.dualResult||null;
+  if(!dual){
     identifyBusy=true;
     var btn=$("identify-btn"),sticky=$("sticky-identify");
     var oldBtn=btn.textContent;
     btn.disabled=true;sticky.disabled=true;
     btn.textContent="AI照合中…（初回はモデル読み込み）";
-    $("ai-status").textContent="AI照合を開始します。初回はモデル（約66MB）の読み込みに時間がかかります。写真は送信されません。";
+    $("ai-log").textContent="";
+    $("ai-status").textContent="AI照合を開始します。初回はモデル2系統（合計約90MB）の読み込みに時間がかかります。写真は送信されず、画面にも表示されません。";
+    var partialResults=[];
     try{
-      var aiPromise=runAIIdentification(state.photos.slice(),function(line){
+      var dualPromise=runDualAIIdentification(state.photos.slice(),function(line){
         $("ai-status").textContent=line;
-      });
+        aiLogLine(line);
+      },function(result){partialResults.push(result);});
       var outcome=await Promise.race([
-        aiPromise.then(function(r){return {ok:true,result:r};},function(e){return {ok:false,error:e};}),
-        sleep(180000).then(function(){return {ok:false,timeout:true};})
+        dualPromise.then(function(r){return {ok:true,result:r};},function(e){return {ok:false,error:e};}),
+        sleep(300000).then(function(){return {ok:false,timeout:true};})
       ]);
       if(outcome.ok){
-        aiResult=outcome.result;
-        $("ai-status").innerHTML="AI照合完了（<b>"+aiResult.framesUsed+"フレーム</b>使用）。最有力は "+esc(aiResult.top[0].car.maker+" "+aiResult.top[0].car.model)+" です。";
+        dual=outcome.result;
+      }else if(partialResults.length){
+        dual=makeDualResult(partialResults,[{key:"timeout",name:"時間切れ",
+          message:"もう片方のAIの読み込み・照合に時間がかかりすぎたため、完了した1系統の結果で出しています。"}],state.photos.length);
       }else{
-        aiError=outcome.timeout
-          ?"AIモデルの読み込み・照合に時間がかかりすぎたため、特徴判定へ切り替えました（読み込みは裏で続くので、次回は速くなることがあります）。"
-          :"AIモデルを読み込めなかったため、特徴判定へ切り替えました（オフライン・通信制限・端末メモリ不足などが原因のことがあります）。";
-        $("ai-status").textContent=aiError;
+        var msg=outcome.timeout
+          ?"2つのAIとも読み込み・照合が時間内に終わりませんでした（初回は合計約90MBのダウンロードがあります）。通信できる場所で「AIで照合する」を押して再試行してください。フレームは保持しています。"
+          :"2つのAIとも読み込めませんでした（オフライン・通信制限・端末メモリ不足などが原因のことがあります）。通信できる場所で「AIで照合する」を押して再試行してください。フレームは保持しています。";
+        $("ai-status").textContent=msg;
+        showAlert(msg);
+        return;
       }
+      $("ai-status").innerHTML="照合完了（<b>"+dual.framesUsed+"フレーム</b>使用）。最有力は "+esc(dual.ranked[0].car.maker+" "+dual.ranked[0].car.model)+(dual.ranked[0].agreed?"（両AI一致）":"")+" です。";
     }finally{
       identifyBusy=false;
       btn.disabled=false;sticky.disabled=false;
       btn.textContent=oldBtn;
     }
-    if(!aiResult&&!hasFeatures){
-      showAlert(aiError+" 特徴を2〜3個選ぶと候補を出せます。写真は保持しています。");
-      $("chips-maker").scrollIntoView({behavior:"smooth",block:"center"});
-      return;
-    }
   }
-  var ranked=CARS.map(function(car,idx){
-    var entry=scoreCar(car,badgeText);
-    entry.idx=idx;
-    if(aiResult){
-      entry.aiSim=aiResult.sims[idx];
-      entry.aiRank=aiResult.rankByIdx[idx];
-      entry.aiPoints=aiResult.points[idx];
-      entry.combinedScore=entry.score+entry.aiPoints;
-      entry.combinedMax=entry.maxScore+34;
-      entry.sortScore=entry.sortScore+entry.aiPoints;
-    }else{
-      entry.aiSim=null;entry.aiRank=null;entry.aiPoints=0;
-      entry.combinedScore=entry.score;
-      entry.combinedMax=entry.maxScore;
-    }
-    return entry;
-  }).sort(function(a,b){return (b.sortScore-a.sortScore)||(b.combinedScore-a.combinedScore);});
-  var top=ranked[0],second=ranked[1];
-  var conf=confidenceOf(top,second);
-  var identified=top.combinedScore>=30&&conf>=45&&(top.combinedScore-second.combinedScore)>=6;
-  lastResult={ranked:ranked.slice(0,5),conf:conf,identified:identified,selected:0,badgeText:badgeText,
-    aiResult:aiResult,aiError:aiError,photoCount:state.photos.length,
-    sessionFrameCount:opts.sessionFrameCount||0};
+  lastResult={dual:dual,ranked:displayRanked(dual),selected:0,
+    photoCount:state.photos.length,sessionFrameCount:opts.sessionFrameCount||0};
   renderResult();
-  var firstPhoto=state.photos[0];
+  var top=lastResult.ranked[0];
   sessionHistory.unshift({
-    title:identified?top.car.maker+" "+top.car.model:"特定できず（候補: "+top.car.maker+" "+top.car.model+"）",
-    sub:((firstPhoto&&firstPhoto.color)||"")+" ・ 写真"+state.photos.length+"枚 ・ 判定の目安 "+conf+"%"+(aiResult?" ・ AI照合あり":""),
-    thumb:firstPhoto?firstPhoto.preview:null,
-    result:JSON.parse(JSON.stringify({conf:conf,identified:identified,badgeText:badgeText,
-      aiError:aiError,photoCount:state.photos.length,sessionFrameCount:opts.sessionFrameCount||0,
-      aiTop:aiResult?aiResult.top.map(function(t){return {idx:t.idx,sim:t.sim,rank:t.rank,points:t.points};}):null,
-      aiFramesUsed:aiResult?aiResult.framesUsed:0})),
-    rankedIdx:ranked.slice(0,5).map(function(e){return {idx:e.idx,score:e.score,maxScore:e.maxScore,
-      reasons:e.reasons,misses:e.misses,aiSim:e.aiSim,aiRank:e.aiRank,aiPoints:e.aiPoints,
-      combinedScore:e.combinedScore,combinedMax:e.combinedMax,sortScore:e.sortScore};})
+    title:top.car.maker+" "+top.car.model+(top.agreed?"（両AI一致）":""),
+    sub:"フレーム"+state.photos.length+"枚 ・ "+(dual.results.length>=2?"AI照合（一致を反映）":"AI照合（1系統のみ）"),
+    dual:serializeDual(dual),
+    photoCount:state.photos.length,
+    sessionFrameCount:opts.sessionFrameCount||0
   });
   renderHistory();
   $("result-area").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
-function groupSummary(){
-  var parts=[];
-  if(state.maker)parts.push(state.maker);
-  if(state.body)parts.push(BODY_LABEL[state.body]);
-  else if(state.plate==="yellow")parts.push("軽自動車");
-  if(state.slide==="yes")parts.push("スライドドア");
-  return parts.length?parts.join("の")+"候補":null;
+function serializeDual(dual){
+  return {
+    results:dual.results.map(function(r){
+      return {key:r.key,name:r.name,short:r.short,weight:r.weight,framesUsed:r.framesUsed,
+        top:r.top.map(function(t){return {idx:t.idx,sim:t.sim,rank:t.rank};})};
+    }),
+    errors:dual.errors,
+    ranked:dual.ranked.map(function(e){
+      return {idx:e.idx,score:e.score,agreed:e.agreed,bestRank:e.bestRank,worstRank:e.worstRank,
+        perAI:e.perAI};
+    }),
+    framesUsed:dual.framesUsed,photosTotal:dual.photosTotal
+  };
 }
-function nextChecks(ranked){
-  var top=ranked.slice(0,3),checks=[];
-  function differs(fn){
-    var vals={};
-    top.forEach(function(e){vals[String(fn(e.car))]=1;});
-    return Object.keys(vals).length>1;
-  }
-  if(!$("badge-input").value.trim()){
-    checks.push("ケツのバッジ文字を1.5〜3mまで寄って撮る／読めた文字を手入力する（候補のバッジ: "+top.map(function(e){return e.car.badge[0];}).join(" / ")+"）");
-  }
-  if(!state.maker&&differs(function(c){return c.maker;}))checks.push("エンブレムの形を選ぶ（前面グリルかケツ中央のマーク）");
-  if(!state.slide&&differs(carSlide))checks.push("後ろのドアがスライド式かどうかを見る（候補で分かれています）");
-  if(!state.plate&&differs(carPlate))checks.push("ナンバープレートの色を見る（黄色＝軽／白＝普通車）");
-  if(!state.light&&differs(function(c){return state.angle==="rear"?c.lightR:c.lightF;}))checks.push((state.angle==="rear"?"テールライト":"ヘッドライト")+"の形を選ぶ");
-  if(state.angle!=="rear"&&!state.grille&&differs(function(c){return c.grille;}))checks.push("前面グリルの大きさ・形を選ぶ（前面写真があると有効）");
-  if(!state.size&&differs(carSize))checks.push("車体の大きさ（全長の感じ）を選ぶ");
-  if(!state.body)checks.push("ボディタイプを選ぶ（軽／ミニバン／SUV／バンなど）");
-  if(!checks.length)checks.push("別の角度を追加（30秒スキャン／写真追加）すると、AI照合の材料が増えて確かめられます");
-  return checks.slice(0,4);
-}
-function fmtPoints(x){
-  var v=Math.round(x*10)/10;
-  return (v>0?"+":"")+v;
-}
-function aiPanelHTML(r){
-  if(r.aiResult){
-    var items=r.aiResult.top.map(function(t){
-      return "<li><b>"+esc(t.car.maker+" "+t.car.model)+"</b> — 類似度 <span class=\"sim\">"+t.sim.toFixed(3)+"</span>（AI内"+t.rank+"位・寄与 "+fmtPoints(t.points)+"点）</li>";
-    }).join("");
-    return '<section class="card ai-panel"><div class="pad">'+
-      '<span class="step">AI照合（無料・ブラウザ内）</span>'+
-      '<p class="summary">'+esc(r.aiResult.model)+'で、写真'+r.photoCount+'枚のうち<b>'+r.aiResult.framesUsed+'フレーム</b>を収録'+CARS.length+'車種の英語ラベルと照合しました。フレームが多い・角度が多様なほど材料が増えます。類似度はコサイン類似度で、確率ではありません。</p>'+
-      '<ol class="ai-top">'+items+"</ol>"+
-      "</div></section>";
-  }
-  if(r.aiError){
-    return '<section class="card"><div class="pad">'+
-      '<span class="step">AI照合</span>'+
-      '<p class="summary">'+esc(r.aiError)+'下の候補はバッジOCR・特徴判定・西麻布の事前確率によるものです。通信できる場所で再判定するとAI照合を再試行します。</p>'+
-      "</div></section>";
-  }
-  if(r.photoCount>0){
-    return '<section class="card"><div class="pad">'+
-      '<span class="step">AI照合</span>'+
-      '<p class="summary">今回はAI照合を使わず、バッジOCR・特徴判定で候補を出しています。「写真・特徴で車種を特定する（AI照合）」で再判定するとAIも使います。</p>'+
-      "</div></section>";
-  }
-  return "";
+function restoreDual(data){
+  var dual={
+    results:data.results.map(function(r){
+      return {key:r.key,name:r.name,short:r.short,weight:r.weight,framesUsed:r.framesUsed,
+        top:r.top.map(function(t){return {car:CARS[t.idx],idx:t.idx,sim:t.sim,rank:t.rank};})};
+    }),
+    errors:data.errors||[],
+    ranked:data.ranked.map(function(e){
+      return {car:CARS[e.idx],idx:e.idx,score:e.score,agreed:e.agreed,
+        bestRank:e.bestRank,worstRank:e.worstRank,perAI:e.perAI};
+    }),
+    framesUsed:data.framesUsed,photosTotal:data.photosTotal
+  };
+  dual.agreed=dual.ranked.filter(function(e){return e.agreed;});
+  return dual;
 }
 function renderResult(){
   var r=lastResult;if(!r)return;
+  var dual=r.dual;
   var top=r.ranked[r.selected];
   var car=top.car;
-  var photos="";
-  if(state.photos.length){
-    photos='<div class="result-photos">'+state.photos.slice(0,8).map(function(photo,i){
-      return '<figure><img src="'+photo.preview+'" alt="車の写真'+(i+1)+'"><figcaption>'+esc(photoLabel(photo,i))+"</figcaption></figure>";
-    }).join("")+"</div>"+
-    (state.photos.length>8?'<p class="small" style="margin-top:6px">ほか'+(state.photos.length-8)+'枚（合計'+state.photos.length+'枚を保持）</p>':"")+
-    (r.sessionFrameCount?'<p class="small" style="margin-top:6px">今回の30秒セッションで保持したフレーム: '+r.sessionFrameCount+'枚</p>':"");
-  }
-  var frameNote=r.photoCount?("写真"+r.photoCount+"枚"+(r.aiResult?"（AI使用"+r.aiResult.framesUsed+"フレーム）":"")+"を材料に、"):"";
-  var head;
-  if(r.identified&&r.selected===0){
-    head='<section class="card"><div class="pad">'+
-      '<span class="step">判定結果</span>'+
-      '<h2 class="result-name">'+esc(car.maker)+" "+esc(car.model)+"</h2>"+
-      '<p class="result-sub">'+esc(car.years)+" ・ "+esc(BODY_LABEL[car.body])+"</p>"+
-      '<div class="conf-row"><span class="lbl">総合判定の目安</span><div class="conf-bar"><div class="conf-fill" style="width:'+r.conf+"%;background:"+confColor(r.conf)+'"></div></div><span class="conf-num" style="color:'+confColor(r.conf)+'">'+r.conf+"%</span></div>"+
-      '<p class="summary">'+frameNote+'特徴の一致 <b>'+top.reasons.length+"件</b>"+(r.aiResult?"とAI照合":"")+"を統合した推定です。似た車種・年式違いでは外れることがあります。</p>"+
-      '<p class="summary"><b>もっと確かめるなら</b></p><ul class="next-checks">'+nextChecks(r.ranked).slice(0,2).map(function(c){return "<li>"+esc(c)+"</li>";}).join("")+"</ul>"+
-      "</div></section>";
-  }else if(r.selected===0){
-    head='<section class="card"><div class="pad">'+
-      '<span class="step">判定結果</span>'+
-      '<h2 class="result-name">'+esc(groupSummary()||"候補を絞りました")+'</h2>'+
-      '<p class="summary">断定まではできませんが、最有力は <b>'+esc(car.maker)+" "+esc(car.model)+'</b> です。'+frameNote+'下の候補はAI照合・特徴が近い順で、根拠も出しています。別の角度を追加するか、特徴を1〜2個足すと絞り込めます。</p>'+
-      '<p class="summary"><b>次に撮る／見ると絞れるポイント</b></p><ul class="next-checks">'+nextChecks(r.ranked).map(function(c){return "<li>"+esc(c)+"</li>";}).join("")+"</ul>"+
-      '<div class="conf-row"><span class="lbl">最有力候補の目安</span><div class="conf-bar"><div class="conf-fill" style="width:'+r.conf+"%;background:"+confColor(r.conf)+'"></div></div><span class="conf-num" style="color:'+confColor(r.conf)+'">'+r.conf+"%</span></div>"+
-      "</div></section>";
-  }else{
-    head='<section class="card"><div class="pad">'+
-      '<span class="step">候補の詳細</span>'+
-      '<h2 class="result-name">'+esc(car.maker)+" "+esc(car.model)+"</h2>"+
-      '<p class="result-sub">'+esc(car.years)+" ・ "+esc(BODY_LABEL[car.body])+"</p>"+
+  var bothOK=dual.results.length>=2;
+  var badge;
+  if(top.agreed)badge='<span class="agree-badge">◆ 両AI一致 — 両方の上位に出た車種です</span>';
+  else if(bothOK&&dual.agreed.length)badge='<span class="agree-badge none">両AI一致ではありません（一致した車種が上位にあります）</span>';
+  else if(bothOK)badge='<span class="agree-badge none">両AIの上位で一致する車種はありませんでした</span>';
+  else badge='<span class="agree-badge none">片方のAIだけで判定しています</span>';
+  var warn="";
+  if(dual.errors&&dual.errors.length){
+    warn='<section class="card warn-panel"><div class="pad">'+
+      '<span class="step">注意</span>'+
+      '<p class="summary">'+esc(dual.errors.map(function(e){return e.message;}).join(" "))+
+      '下のランキングは使えたAIの結果です。通信できる場所で「もう一度AIで照合する」を押すと再試行できます。</p>'+
       "</div></section>";
   }
+  var head='<section class="card"><div class="pad">'+
+    '<span class="step">'+(r.selected===0?"判定結果":"候補の詳細")+'</span>'+
+    '<h2 class="result-name">'+esc(car.maker)+" "+esc(car.model)+"</h2>"+
+    '<p class="result-sub">'+esc(car.years)+" ・ "+esc(BODY_LABEL[car.body])+"</p>"+
+    badge+
+    '<p class="summary">保持フレーム'+r.photoCount+"枚のうち<b>"+dual.framesUsed+"フレーム</b>を2つのAIで照合し、両方のランキングに出ていた車種を優先して統合した順位です。似た車種・年式違いでは外れることがあります。別の角度を追加すると材料が増えて確かめられます。</p>"+
+    "</div></section>";
 
-  var aiEvidence="";
-  if(r.aiResult&&typeof top.aiSim==="number"){
-    aiEvidence="<div><dt>AI照合（"+r.aiResult.framesUsed+"フレーム平均・類似度 "+top.aiSim.toFixed(3)+"・AI内"+top.aiRank+"位）</dt><dd><span class=\"match\">寄与 "+fmtPoints(top.aiPoints)+"点</span></dd></div>";
-  }
-  var evidenceRows=aiEvidence+top.reasons.map(function(x){return "<div><dt>"+esc(x)+'</dt><dd><span class="match">一致</span></dd></div>';}).join("")+
-    top.misses.map(function(x){return "<div><dt>"+esc(x)+'</dt><dd><span class="miss">不一致</span></dd></div>';}).join("");
-  var evidence=evidenceRows?'<section class="card"><div class="pad"><span class="step">根拠（この候補との照合）</span><dl class="rows">'+evidenceRows+"</dl></div></section>":"";
-
-  var cands='<h2 class="section-title" style="margin-top:22px">候補（タップで詳細切替）</h2>'+
+  var cands='<h2 class="section-title" style="margin-top:22px">候補ランキング（タップで詳細切替）</h2>'+
+    '<p class="small" style="margin-top:6px">両方のAIの上位10位以内に出た車種を先に、どちらでも順位が高い順に並べています。</p>'+
     r.ranked.map(function(e,i){
-      var combined=(typeof e.combinedScore==="number")?e.combinedScore:e.score;
-      var combinedMax=(typeof e.combinedMax==="number")?e.combinedMax:e.maxScore;
       return '<button type="button" class="cand" data-cand="'+i+'" aria-pressed="'+(i===r.selected)+'">'+
-        '<span class="top"><span class="name">'+esc(e.car.maker)+" "+esc(e.car.model)+'<span class="years">'+esc(e.car.years)+'</span></span>'+
-        '<span class="score">総合 '+Math.round(combined)+" / "+combinedMax+"点</span></span>"+
-        '<span class="meta">'+esc(BODY_LABEL[e.car.body])+" ・ "+(carPlate(e.car)==="yellow"?"黄色ナンバー":"白ナンバー")+" ・ "+(carSlide(e.car)?"スライドドア":"通常ドア")+" ・ "+SIZE_LABEL[carSize(e.car)]+" ・ バッジ: "+esc(e.car.badge[0])+"</span>"+
-        (r.aiResult&&typeof e.aiSim==="number"?'<span class="reasons">AI照合: 類似度 '+e.aiSim.toFixed(3)+"（AI内"+e.aiRank+"位・寄与 "+fmtPoints(e.aiPoints)+"点）／ 特徴 "+e.score+" / "+e.maxScore+"点</span>":"")+
-        (e.reasons.length?'<span class="reasons">一致: '+esc(e.reasons.slice(0,3).join(" / "))+(e.reasons.length>3?" ほか"+(e.reasons.length-3)+"件":"")+"</span>":"")+
-        (e.misses.length?'<span class="reasons">不一致: '+esc(e.misses.slice(0,2).join(" / "))+(e.misses.length>2?" ほか"+(e.misses.length-2)+"件":"")+"</span>":"")+
-        (e.car.prior>=3?'<span class="reasons">西麻布周辺で見かけやすい車種です</span>':"")+
+        '<span class="top"><span class="name">'+(i+1)+". "+esc(e.car.maker)+" "+esc(e.car.model)+
+        '<span class="years">'+esc(e.car.years)+'</span></span>'+
+        (e.agreed?'<span class="agree-mark">◆ 両AI一致</span>':"")+"</span>"+
+        '<span class="meta">'+esc(BODY_LABEL[e.car.body])+" ・ "+esc(e.car.engine)+" ・ "+esc(e.car.price)+"</span>"+
         "</button>";
     }).join("");
 
-  $("result-area").innerHTML=photos+head+aiPanelHTML(r)+cands+evidence+specHTML(car)+
+  $("result-area").innerHTML=head+warn+cands+specHTML(car)+
     '<div class="btn-row" style="padding:16px 0 0;flex-wrap:wrap">'+
     '<button type="button" class="btn btn-primary" id="add-angle-btn" style="flex:1 1 170px">別の角度を追加（30秒スキャン）</button>'+
     '<button type="button" class="btn btn-sub" id="add-photo-btn" style="flex:1 1 140px">写真を追加</button>'+
-    '<button type="button" class="btn btn-sub" id="back-features-btn" style="flex:1 1 140px">特徴を追加して絞る</button></div>'+
+    '<button type="button" class="btn btn-sub" id="retry-dual-btn" style="flex:1 1 170px">もう一度AIで照合する</button></div>'+
     '<button type="button" class="big-btn" id="again-btn">もう一台スキャンする</button>';
   $("result-area").classList.remove("hidden");
   $("scan-area").classList.add("hidden");
@@ -2902,84 +2324,54 @@ function renderResult(){
     $("result-area").classList.add("hidden");
     $("scan-area").classList.remove("hidden");
     $("sticky-bar").classList.remove("hidden");
+    updatePhotoCount();
   }
-  $("back-features-btn").addEventListener("click",function(){
-    backToScan();
-    $("chips-maker").scrollIntoView({behavior:"smooth",block:"center"});
-  });
   $("add-angle-btn").addEventListener("click",function(){
     backToScan();
     openScanner();
   });
   $("add-photo-btn").addEventListener("click",function(){
     backToScan();
-    $("photo-grid").scrollIntoView({behavior:"smooth",block:"center"});
+    $("photo-count-num").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  $("retry-dual-btn").addEventListener("click",function(){
+    backToScan();
+    identify();
   });
 }
-
 function resetAll(){
   lastResult=null;
-  ["angle","maker","body","doors","light","grille","sil","plate","slide","size"].forEach(function(k){state[k]=null;});
-  document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});
-  $("badge-input").value="";$("ocr-status").textContent="";$("ocr-suggest").innerHTML="";$("ocr-recovery").classList.add("hidden");ocrRunId++;
-  clearPhotos();$("ai-status").textContent="";
-  updateAngleUI();showAlert("");
+  clearPhotos();
+  $("ai-status").textContent="";
+  $("ai-log").textContent="";
+  showAlert("");
   $("result-area").classList.add("hidden");$("result-area").innerHTML="";
   $("scan-area").classList.remove("hidden");
   $("sticky-bar").classList.remove("hidden");
-  updateFeatureCount();
+  updatePhotoCount();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $("identify-btn").addEventListener("click",function(){identify();});
-
-/* ================= クイック判定・リカバリー ================= */
-var PRESETS={
-  "nissan-kei":{maker:"日産",body:"kei",plate:"yellow",doors:5,sil:"boxy"},
-  "hiace":{maker:"トヨタ",body:"van",plate:"white",slide:"yes",size:"large",sil:"boxy",angle:"rear",light:"vertical"},
-  "kei":{body:"kei",plate:"yellow",doors:5,sil:"boxy"},
-  "minivan":{body:"minivan",slide:"yes",doors:5,sil:"boxy"}
-};
-function applyPreset(name){
-  ["angle","maker","body","doors","light","grille","sil","plate","slide","size"].forEach(function(k){state[k]=null;});
-  $("badge-input").value="";
-  var preset=PRESETS[name]||{};
-  Object.keys(preset).forEach(function(k){state[k]=preset[k];});
-  syncChips();
-  identify({useAI:false});
-}
-document.querySelectorAll("[data-preset]").forEach(function(b){
-  b.addEventListener("click",function(){applyPreset(b.getAttribute("data-preset"));});
-});
 $("sticky-identify").addEventListener("click",function(){identify();});
-$("badge-input").addEventListener("input",updateFeatureCount);
-$("rec-manual").addEventListener("click",function(){
-  $("badge-input").scrollIntoView({behavior:"smooth",block:"center"});
-  setTimeout(function(){$("badge-input").focus();},350);
-});
-$("rec-features").addEventListener("click",function(){
-  if(answeredCount()>0)identify({useAI:false});
-  else $("chips-maker").scrollIntoView({behavior:"smooth",block:"center"});
-});
-$("rec-nissan-kei").addEventListener("click",function(){applyPreset("nissan-kei");});
-$("rec-retake").addEventListener("click",function(){openScanner();});
-updateFeatureCount();
+updatePhotoCount();
 
 /* ================= 車名検索 ================= */
+function normalizeSearchText(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");}
 $("search-form").addEventListener("submit",function(ev){
   ev.preventDefault();
   var q=$("search-input").value.trim();
   var box=$("search-results");
   if(!q){box.innerHTML='<p class="small" style="margin-top:10px">車名を入れてください（例: プリウス）</p>';return;}
-  var nq=normalizeBadge(q);
+  var nq=normalizeSearchText(q);
   var hits=CARS.filter(function(car){
     if((car.maker+car.model).indexOf(q)!==-1)return true;
-    return car.badge.some(function(b){return normalizeBadge(b).indexOf(nq)!==-1&&nq.length>=2;});
-  }).sort(function(a,b){return (b.prior||0)-(a.prior||0);}).slice(0,8);
+    return car.badge.some(function(b){return normalizeSearchText(b).indexOf(nq)!==-1&&nq.length>=2;});
+  }).slice(0,8);
   if(!hits.length){
-    box.innerHTML='<p class="small" style="margin-top:10px">収録車種の中に「'+esc(q)+'」は見つかりませんでした。リンク版の対応は収録済みの'+CARS.length+'車種のみです。</p>';
+    box.innerHTML='<p class="small" style="margin-top:10px">収録車種の中に「'+esc(q)+'」は見つかりませんでした。対応は収録済みの'+CARS.length+'車種のみです。</p>';
     return;
   }
-  box.innerHTML=hits.map(function(car,i){
+  box.innerHTML=hits.map(function(car){
     return '<button type="button" class="cand" data-search="'+CARS.indexOf(car)+'" aria-pressed="false">'+
       '<span class="top"><span class="name">'+esc(car.maker)+" "+esc(car.model)+'<span class="years">'+esc(car.years)+"</span></span></span>"+
       '<span class="reasons">'+esc(BODY_LABEL[car.body])+" ・ "+esc(car.engine)+" ・ "+esc(car.price)+"</span></button>";
@@ -2995,7 +2387,7 @@ $("search-form").addEventListener("submit",function(ev){
   });
 });
 
-/* ================= 今回のスキャン（保存なし） ================= */
+/* ================= 今回のスキャン（保存なし・写真表示なし） ================= */
 function renderHistory(){
   var box=$("history");
   if(!sessionHistory.length){
@@ -3004,31 +2396,21 @@ function renderHistory(){
   }
   box.innerHTML=sessionHistory.map(function(h,i){
     return '<button type="button" class="hist-item" data-hist="'+i+'">'+
-      (h.thumb?'<img src="'+h.thumb+'" alt="">':'<span class="noimg">車</span>')+
+      '<span class="noimg" aria-hidden="true">SCAN</span>'+
       '<span><span class="t">'+esc(h.title)+'</span><span class="s" style="display:block">'+esc(h.sub)+"</span></span></button>";
   }).join("");
   box.querySelectorAll("[data-hist]").forEach(function(b){
     b.addEventListener("click",function(){
       var h=sessionHistory[Number(b.getAttribute("data-hist"))];
-      lastResult={
-        ranked:h.rankedIdx.map(function(e){return{car:CARS[e.idx],idx:e.idx,score:e.score,maxScore:e.maxScore,reasons:e.reasons,misses:e.misses,
-          aiSim:(typeof e.aiSim==="number"?e.aiSim:null),aiRank:e.aiRank||null,aiPoints:e.aiPoints||0,
-          combinedScore:(typeof e.combinedScore==="number"?e.combinedScore:e.score),
-          combinedMax:(typeof e.combinedMax==="number"?e.combinedMax:e.maxScore),
-          sortScore:(typeof e.sortScore==="number"?e.sortScore:e.score)};}),
-        conf:h.result.conf,identified:h.result.identified,selected:0,badgeText:h.result.badgeText,
-        aiError:h.result.aiError||null,photoCount:h.result.photoCount||0,
-        sessionFrameCount:h.result.sessionFrameCount||0,
-        aiResult:h.result.aiTop?{model:"MobileCLIP（CLIP系・ブラウザ内）",framesUsed:h.result.aiFramesUsed||0,
-          top:h.result.aiTop.map(function(t){return {car:CARS[t.idx],idx:t.idx,sim:t.sim,rank:t.rank,points:t.points};})}:null
-      };
+      var dual=restoreDual(h.dual);
+      lastResult={dual:dual,ranked:displayRanked(dual),selected:0,
+        photoCount:h.photoCount||0,sessionFrameCount:h.sessionFrameCount||0};
       renderResult();
       $("result-area").scrollIntoView({behavior:"smooth",block:"start"});
     });
   });
 }
 renderHistory();
-updateAngleUI();
 (function(){
   if(!inIframe())return;
   var pf=detectPlatform();
@@ -3037,9 +2419,11 @@ updateAngleUI();
   notice.innerHTML="<b>埋め込み表示を検出しました。</b>この表示ではカメラ許可ダイアログが出ず、NotAllowedErrorで拒否されることがあります。スキャナーが起動しない場合は、共有リンクを"+browserName+"で直接開き直してから試してください。直接開けない間は、「標準カメラ」「アルバム」の1枚からでも判定できます。";
   notice.classList.remove("hidden");
 })();
-window.__carScan={CARS:CARS,state:state,scoreCar:scoreCar,confidenceOf:confidenceOf,carSlide:carSlide,carPlate:carPlate,carSize:carSize,matchBadgeTokens:matchBadgeTokens,
+window.__carScan={CARS:CARS,state:state,
   identify:identify,addPhotos:addPhotos,clearPhotos:clearPhotos,openScanner:openScanner,
   aiLabels:function(){return CARS.map(carAiLabel);},carEnglishName:carEnglishName,
+  AI_MODELS:AI_MODELS,combineAIRankings:combineAIRankings,makeDualResult:makeDualResult,
+  runDualAIIdentification:runDualAIIdentification,displayRanked:displayRanked,
   getScanSession:function(){return scanSession;},
   setScanSessionMs:function(ms){SCAN_SESSION_MS=Math.max(500,Number(ms)||30000);if(scanSession&&!scanSession.startedAt)scanSession.duration=SCAN_SESSION_MS;updateSessionUI();return SCAN_SESSION_MS;},
   finishScanSession:finishScanSession,cancelScanSession:cancelScanSession,maybeSampleFrame:maybeSampleFrame,
@@ -3051,14 +2435,16 @@ window.__carScan={CARS:CARS,state:state,scoreCar:scoreCar,confidenceOf:confidenc
       var c=document.createElement("canvas");c.width=640;c.height=480;
       var ctx=c.getContext("2d");ctx.fillStyle="#335";ctx.fillRect(0,0,640,480);
       ctx.fillStyle="#dde";ctx.fillRect(120,180,400,140);
-      photo.canvas=c;photo.preview=c.toDataURL("image/jpeg",0.85);
+      photo.canvas=c;
     }
+    delete photo.preview;
     photo.source="scan";photo.quality=photo.quality||0.8;
     photo.signature=frameSignature(photo.canvas);
     scanSession.frames.push(photo);
-    renderSessionThumbs();updateSessionUI();
+    updateSessionUI();
     return scanSession.frames.length;
   }};
+
 </script>
 </body>
 </html>
