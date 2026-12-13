@@ -242,7 +242,69 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
 .scan-log div:last-child{color:#a9ffd2}
 .scan-cancel{margin-top:12px;border:1px solid #1d7a4d;background:transparent;color:#8fd8b2;border-radius:10px;padding:11px;font-weight:800}
 @media (prefers-reduced-motion:reduce){.holo-box .hb-scan{animation:none;top:50%}.holo-box{transition:none}}
+
+.cam-head{padding:10px 16px 4px}
+.cam-head h2{font-size:16.5px}
+.cam-head p{font-size:12.5px;line-height:1.5}
+.detector-pill{margin-top:6px;font-size:11.5px;padding:3px 9px}
+.cam-stage{min-height:30dvh}
+.session-wrap{padding-top:6px}
+.session-row .remain{font-size:17px}
+.session-bar{height:10px}
+.lock-wrap{padding-top:4px}
+.session-thumbs{padding-top:6px}
+.session-thumbs img{width:44px;height:32px}
+.session-log{min-height:40px;margin-top:5px;font-size:12px;line-height:1.55}
+.cam-status{padding-top:4px}
+.cam-controls{gap:7px;padding-top:6px}
+.cam-finish{padding:12px 10px;font-size:15.5px}
+.cam-cancel-session{padding:9px 10px}
+.cam-actions .sub{padding:10px 6px}
+.cam-error{max-height:30dvh}
+#cam-finish-hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.cam-modal{overflow-y:auto}
+.cam-stage{flex:0 0 auto;height:28dvh;min-height:180px}
+.cam-error{flex:0 0 auto}
+@media (max-height:760px){
+  .cam-head p{display:none}
+  .cam-stage{height:29dvh;min-height:170px}
+  .session-thumbs{display:none}
+  .session-log{min-height:20px;max-height:20px;overflow:hidden}
+  .cam-actions .sub{padding:8px 6px}
+  .cam-finish{padding:10px}
+}
 @media (max-width:420px){.btn-row .btn{font-size:13.5px;padding:11px 5px}.quick{grid-template-columns:1fr 1fr}}
+
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.photo-grid figure{margin:0;position:relative}
+.photo-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--border)}
+.photo-grid figcaption{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--dim);text-align:center;line-height:1.4}
+.photo-grid .clear-btn{width:34px;height:34px;min-height:34px}
+.ai-status{margin-top:10px;font-size:13px;line-height:1.65;color:var(--dim)}
+.ai-status b{color:var(--mint)}
+.ai-panel{border-color:var(--mint)}
+.ai-panel .ai-top{margin:10px 0 0;padding-left:1.4em;font-size:14px;line-height:1.85}
+.ai-panel .ai-top .sim{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--mint)}
+.session-wrap{padding:2px 16px 0}
+.session-row{display:flex;justify-content:space-between;gap:10px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;color:#5cffb1;letter-spacing:.06em}
+.session-row .remain{font-size:20px;color:#eafff3}
+.session-bar{height:12px;margin-top:5px;border:1px solid #2fd598;border-radius:99px;background:#04140b;overflow:hidden}
+.session-fill{height:100%;width:0;background:repeating-linear-gradient(90deg,#5cffb1 0 12px,#1d9e6b 12px 15px);box-shadow:0 0 14px #2fd598;transition:width .2s linear}
+.session-log{margin:8px 16px 0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.65;color:#3fe08f;min-height:62px}
+.session-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.session-log div:last-child{color:#a9ffd2}
+.session-thumbs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 0}
+.session-thumbs img{width:54px;height:40px;object-fit:cover;border:1px solid #1d7a4d;border-radius:5px}
+.cam-finish{width:100%;border:1px solid #2fd598;background:#0a5c34;color:#eafff3;border-radius:12px;padding:15px 10px;font-size:16.5px;font-weight:900}
+.cam-finish:disabled{opacity:.38}
+.cam-cancel-session{width:100%;border:1px solid #8a4a52;background:transparent;color:#ffb3ba;border-radius:12px;padding:11px 10px;font-size:14px;font-weight:800}
+.scan-thumbs{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.result-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:16px}
+.result-photos figure{margin:0}
+.result-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.result-photos figcaption{margin-top:4px;text-align:center;font-size:11.5px;font-weight:700;color:var(--dim)}
+
 </style>
 </head>
 <body>
@@ -253,18 +315,18 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
       CAR SCAN — LINK
     </p>
     <h1>スキャナーで<br>車種を当てる</h1>
-    <p class="lede">専用スキャナーを起動して、まず側面、次にケツ（後部）か顔（前面）を画面中央に入れるだけ。車を検出すると緑のホログラム枠で囲んで追従し、中央で安定したら自動で捉えて照合を始めます。エンブレムやライトの形などの特徴も選べます。バッジ文字が読めなくても、「日産の軽」のような大まかな特徴から候補を出します。収録<span class="db-count"></span>車種の中から候補を絞り込んで、スペックを表示します。収録は西麻布〜六本木・麻布十番・広尾周辺で見かけやすい車（高級輸入車・大型SUV／ミニバン・タクシー等）を中心に選んでいます。</p>
+    <p class="lede">スキャナーを起動すると30秒のセッションが始まります。その間に車の周りをゆっくり回って、顔・側面・ケツなど色々な角度を映すほど、集まったフレームで精度が上がります。途中で「スキャン終了して結果を見る」を押してもOK。角度の決まりはありません。アルバム／標準カメラなら1枚から判定でき、別の角度を足すとさらに絞れます。収録<span class="db-count"></span>車種の中から候補とスペックを表示します（西麻布〜六本木・麻布十番・広尾周辺で見かけやすい車を中心に収録）。</p>
     <div class="notice">
-      <b>リンク版の仕組み:</b> 車両検出も判定もすべてこのスマホ／ブラウザの中で行い、写真はどこにも送信されません。検出モデルを読み込めない端末・環境では、自動キャプチャはせず中央ガイド枠＋手動シャッターの手動モードに切り替わります。その分、サーバー版のようなAI画像判定はできず、<b>写真からのバッジ文字の自動読み取り（OCR）＋特徴の選択</b>を照合する方式です。対応は収録済みの<span class="db-count"></span>車種のみで、候補順位には西麻布周辺での見かけやすさも少しだけ反映します（バッジ文字などの強い証拠が優先されます）。根拠が足りないときは断定せず、有力候補と根拠、次に撮ると絞れるポイントを出します。<b>履歴は保存されません</b>（このページを閉じると消えます）。
+      <b>無料AI搭載・課金なし:</b> 写真のAI照合は無料のブラウザ内AIモデル（MobileCLIP、CLIP系）で行い、外部AI API・APIキーは使いません。車両検出・AI照合・バッジOCR・特徴判定はすべてこのスマホ／ブラウザの中で行い、<b>写真はどこにも送信されません</b>。初回だけAIモデル（約66MB）をダウンロードし、ブラウザキャッシュで2回目以降は速くなります。読み込みに失敗・オフライン・低速のときは、従来の特徴判定へ自動で切り替えてその旨を表示します。対応は収録済みの<span class="db-count"></span>車種のみで、候補順位には西麻布周辺での見かけやすさも少しだけ反映します（バッジ文字などの強い証拠が優先されます）。<b>履歴は保存されません</b>（このページを閉じると消えます）。
     </div>
   </header>
 
   <section class="scanner-launch" aria-label="専用スキャナー">
     <span class="sl-kicker">VEHICLE SCANNER</span>
-    <h2>専用スキャナーで車を捉える</h2>
-    <p>STEP1 側面を中央に → STEP2 ケツか顔を中央に。車が中央付近で安定すると緑のホログラム枠がロックして自動キャプチャ、そのままレジストリ照合が始まります。手動シャッター・撮り直しも使えます。</p>
+    <h2>30秒スキャンセッション</h2>
+    <p>起動から30秒間、車を中央付近に映しながら周りをゆっくり回ってください。緑のホログラム枠が車を追従し、良いフレームを自動で集めます。30秒たつか「スキャン終了して結果を見る」を押すと、集まったフレームでAI照合・OCR・特徴判定をまとめて実行します。</p>
     <p class="embed-notice hidden" id="embed-notice" role="note"></p>
-    <button type="button" id="scanner-launch">▶ スキャナー起動</button>
+    <button type="button" id="scanner-launch">▶ スキャナー起動（30秒セッション）</button>
   </section>
 
   <p id="alert" class="alert hidden" role="alert"></p>
@@ -284,97 +346,37 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
   </section>
 
   <div id="scan-area">
-    <!-- STEP 1 -->
-    <section class="card">
+    <!-- PHOTO -->
+    <section class="card" aria-label="写真">
       <div class="pad" style="padding-bottom:0">
-        <span class="step">STEP 1</span>
-        <h2>側面を撮る</h2>
-        <p class="hint">車全体が横向きに入るように、少し離れて真横から。シルエットとドアの枚数が手がかりになります。</p>
+        <span class="step">PHOTO</span>
+        <h2>写真（1枚から判定できます）</h2>
+        <p class="hint">角度は問いません。アルバム／標準カメラの1枚でも判定でき、別の角度を追加するとAI照合の材料が増えて精度が上がります。スキャナーの30秒セッションで集めたフレームもここに入ります。</p>
         <ul class="guide-tips">
-          <li><b>スライドドアかどうか</b>（後ろドアにレールがあるか）と、<b>ナンバーの色</b>（黄色＝軽）も見ておくと一気に絞れます。</li>
-          <li>背の高さ・ボンネットの長さが分かるよう、車の前後が切れない距離で。</li>
+          <li><b>エンブレム・バッジが大きく写る写真</b>が1枚あると強いです。バッジは1.5〜3mくらいまで寄ると読み取りやすくなります。</li>
+          <li>逆光・斜めでも大丈夫です。複数枚あると、AIが角度の違いを吸収して照合します。</li>
         </ul>
+        <div class="photo-grid" id="photo-grid"></div>
+        <p class="ai-status" id="photo-empty">まだ写真がありません。スキャナー、標準カメラ、アルバムのどれかで1枚入れてください（特徴だけでも候補は出せます）。</p>
+        <p class="ai-status" id="ai-status" aria-live="polite"></p>
       </div>
-      <div class="slot" id="slot-side">
-        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-        <div class="guide" id="guide-side">
-          <svg viewBox="0 0 320 130" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 92 L30 66 Q34 58 52 55 L96 50 Q118 26 152 24 L196 24 Q228 26 252 50 L292 58 Q308 62 308 78 L306 92"/>
-            <path d="M14 92 L58 92 M102 92 L218 92 M262 92 L306 92"/>
-            <path d="M112 50 Q130 32 154 31 L156 50 M166 31 L194 31 Q218 33 236 50" stroke-width="2"/>
-            <circle cx="80" cy="92" r="21"/><circle cx="80" cy="92" r="9" stroke-width="2"/>
-            <circle cx="240" cy="92" r="21"/><circle cx="240" cy="92" r="9" stroke-width="2"/>
-          </svg>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-primary" data-cam="side">スキャンする</button>
-        <button type="button" class="btn btn-sub" data-native="side">標準カメラ</button>
-        <button type="button" class="btn btn-sub" data-album="side">アルバム</button>
-      </div>
-    </section>
-
-    <!-- STEP 2 -->
-    <section class="card">
-      <div class="pad" style="padding-bottom:0">
-        <span class="step">STEP 2</span>
-        <h2>前面 or ケツを撮る</h2>
-        <p class="hint">前面でもケツ（後部）でもOK。エンブレム・車名バッジ・グリル・ライトが大きく写ると精度が上がります。バッジ文字は写真から自動で読み取りを試みます。</p>
-        <ul class="guide-tips">
-          <li><b>バッジは1.5〜3mくらい</b>まで寄るか、ズーム2倍で。遠いと文字は読めません。</li>
-          <li><b>エンブレムは画面中央</b>、バッジ（車名文字）はケツの左右下あたり。ガイド枠に合わせてください。</li>
-          <li>逆光・斜めは読み取りが苦手です。影に入らない角度で、まっすぐ向けて撮ると成功率が上がります。</li>
-          <li>読めなくても大丈夫です。特徴だけでも候補と「次に撮ると絞れるポイント」を出します。</li>
-        </ul>
-      </div>
-      <div class="slot" id="slot-face">
-        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-        <div class="guide" id="guide-face">
-          <div class="face-guide">
-            <figure>
-              <svg viewBox="0 0 150 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 104 L26 62 Q28 52 40 50 L48 30 Q50 22 60 22 L90 22 Q100 22 102 30 L110 50 Q122 52 124 62 L128 104"/>
-                <path d="M22 104 L128 104"/><path d="M52 34 L98 34 L104 50 L46 50 Z" stroke-width="2"/>
-                <path d="M30 66 L56 64 L54 74 L32 76 Z" stroke="var(--accent)"/>
-                <path d="M120 66 L94 64 L96 74 L118 76 Z" stroke="var(--accent)"/>
-                <path d="M58 70 L92 70 L90 84 L60 84 Z" stroke-width="2"/>
-                <circle cx="75" cy="77" r="5" stroke="var(--accent)"/>
-                <path d="M34 104 L34 112 M116 104 L116 112"/>
-              </svg>
-              <figcaption>前面</figcaption>
-            </figure>
-            <span class="or">or</span>
-            <figure>
-              <svg viewBox="0 0 150 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 104 L26 62 Q28 52 40 50 L48 30 Q50 22 60 22 L90 22 Q100 22 102 30 L110 50 Q122 52 124 62 L128 104"/>
-                <path d="M22 104 L128 104"/><path d="M52 34 L98 34 L104 50 L46 50 Z" stroke-width="2"/>
-                <path d="M30 68 L58 68 L56 78 L32 78 Z" stroke="var(--tail)"/>
-                <path d="M120 68 L92 68 L94 78 L118 78 Z" stroke="var(--tail)"/>
-                <circle cx="75" cy="72" r="6" stroke="var(--accent)"/>
-                <path d="M58 90 L92 90" stroke-width="2"/>
-                <path d="M34 104 L34 112 M116 104 L116 112"/>
-              </svg>
-              <figcaption>ケツ（後部）</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-primary" data-cam="face">スキャンする</button>
-        <button type="button" class="btn btn-sub" data-native="face">標準カメラ</button>
-        <button type="button" class="btn btn-sub" data-album="face">アルバム</button>
+      <div class="btn-row" style="flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" id="photo-scanner-btn" style="flex:1 1 150px">30秒スキャン</button>
+        <button type="button" class="btn btn-sub" id="photo-native-btn" style="flex:1 1 110px">標準カメラ</button>
+        <button type="button" class="btn btn-sub" id="photo-album-btn" style="flex:1 1 110px">アルバム（複数可）</button>
+        <button type="button" class="btn btn-sub hidden" id="photo-clear-btn" style="flex:1 1 110px">写真を全部消す</button>
       </div>
     </section>
 
     <!-- STEP 3 features -->
     <section class="card">
       <div class="pad">
-        <span class="step">STEP 3</span>
+        <span class="step">FEATURES（任意）</span>
         <h2>特徴を選ぶ</h2>
         <p class="hint">写真を見ながら当てはまるものをタップ。分からない項目は飛ばしてOKです。決め手は<b>エンブレム＋ボディタイプ＋スライドドア／ナンバーの色</b>の3つ。もう一度タップで解除できます。</p>
 
         <div class="q">
-          <h3>2枚目はどっち？</h3>
+          <h3>主に見えている面（任意）</h3>
           <div class="chips" id="chips-angle"></div>
         </div>
 
@@ -446,8 +448,8 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
       </div>
     </section>
 
-    <button type="button" class="big-btn" id="identify-btn">この特徴で車種を特定する</button>
-    <p class="small" style="margin-top:10px;text-align:center">写真がなくても特徴だけで判定できます。写真があるとボディカラーの推定も根拠に加わります。</p>
+    <button type="button" class="big-btn" id="identify-btn">写真・特徴で車種を特定する（AI照合）</button>
+    <p class="small" style="margin-top:10px;text-align:center">写真1枚だけでも、特徴だけでも判定できます。両方あるとAI照合＋バッジOCR＋特徴判定を統合します。</p>
   </div>
 
   <!-- Result -->
@@ -474,12 +476,12 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
   <div id="history"></div>
 
   <footer>
-    <p class="small">スペックは各車種の代表グレードの目安で、年式・グレード・仕様変更で変わります。購入や整備の判断にはメーカー公式情報を確認してください。判定は特徴の照合による推定で、似た車種では外れることがあります。</p>
+    <p class="small">スペックは各車種の代表グレードの目安で、年式・グレード・仕様変更で変わります。購入や整備の判断にはメーカー公式情報を確認してください。判定はブラウザ内AI（MobileCLIP）の類似度＋バッジOCR＋特徴照合による推定で、似た車種では外れることがあります。AIの類似度は確率ではありません。</p>
   </footer>
 
   <div class="sticky-bar" id="sticky-bar">
     <div class="inner">
-      <span class="count" id="feature-count">特徴 0件</span>
+      <span class="count" id="feature-count">写真 0枚・特徴 0件</span>
       <button type="button" id="sticky-identify">候補を見る</button>
     </div>
   </div>
@@ -487,17 +489,11 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
   <div class="cam-modal hidden" id="cam-modal" role="dialog" aria-modal="true" aria-label="専用スキャナー">
     <div class="cam-head">
       <div>
-        <h2 id="cam-title">STEP 1 — 側面を中央に</h2>
-        <p id="cam-guide">車を画面中央付近に入れてください。</p>
+        <h2 id="cam-title">SCANNING — 車の周りをゆっくり回って</h2>
+        <p id="cam-guide">車を中央付近に映しながら、顔・側面・ケツなど色々な角度を見せてください。角度の決まりはありません。良いフレームを自動で集めます。</p>
         <span class="detector-pill" id="detector-pill">車両検出モデルを読み込み中…</span>
-        <div class="step-dots" id="step-dots"><span class="on"></span><span></span></div>
       </div>
       <button type="button" class="cam-close" id="cam-close" aria-label="閉じる">×</button>
-    </div>
-    <div class="angle-toggle hidden" id="angle-toggle">
-      <span class="at-label">捉える角度:</span>
-      <button type="button" data-cam-angle="rear" aria-pressed="true">ケツ（後部）</button>
-      <button type="button" data-cam-angle="front" aria-pressed="false">顔（前面）</button>
     </div>
     <div class="cam-stage" id="cam-stage">
       <video id="cam-video" autoplay playsinline muted></video>
@@ -514,14 +510,8 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
         <canvas class="matrix" id="matrix-canvas" aria-hidden="true"></canvas>
         <div class="scan-inner">
           <p class="scan-title" style="margin:0">SCANNING — レジストリ照合中</p>
-          <div class="scan-thumbs">
-            <figure><img id="scan-thumb-side" alt="捉えた側面"><figcaption>側面 — LOCKED</figcaption></figure>
-            <figure><img id="scan-thumb-face" alt="捉えたケツまたは顔"><figcaption id="scan-face-caption">ケツ（後部） — LOCKED</figcaption></figure>
-          </div>
-          <div class="scan-angle" id="scan-angle">
-            <button type="button" data-scan-angle="rear" aria-pressed="true">角度はケツ（後部）</button>
-            <button type="button" data-scan-angle="front" aria-pressed="false">角度は顔（前面）に訂正</button>
-          </div>
+          <div class="scan-thumbs" id="scan-thumbs"></div>
+          <p class="cam-status" id="scan-frame-count" style="padding:8px 0 0"></p>
           <div class="scan-bar-wrap">
             <div class="scan-bar-row"><span>SCAN</span><span class="pct" id="scan-pct">0%</span></div>
             <div class="scan-bar"><div class="scan-bar-fill" id="scan-bar-fill"></div></div>
@@ -531,10 +521,16 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
         </div>
       </div>
     </div>
+    <div class="session-wrap" id="session-wrap">
+      <div class="session-row"><span>SCAN SESSION</span><span class="remain" id="session-remain">残り 30.0秒</span><span id="session-captured">CAPTURED 0 FRAMES</span></div>
+      <div class="session-bar"><div class="session-fill" id="session-fill"></div></div>
+    </div>
     <div class="lock-wrap" id="lock-wrap">
       <div class="lock-row"><span>TARGET LOCK</span><span id="lock-pct">0%</span></div>
       <div class="lock-bar"><div class="lock-fill" id="lock-fill"></div></div>
     </div>
+    <div class="session-thumbs" id="session-thumbs" aria-label="保持したフレーム"></div>
+    <div class="session-log" id="session-log" aria-live="polite"></div>
     <p class="cam-status" id="cam-status" aria-live="polite"></p>
     <div class="cam-error hidden" id="cam-error" role="alert">
       <b>スキャナーのカメラを起動できませんでした</b>（<span class="err-name" id="cam-error-name"></span>）
@@ -553,23 +549,21 @@ body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom
         <input type="range" id="cam-zoom" min="1" max="1" step="0.1" value="1">
         <button type="button" id="cam-torch" class="hidden" aria-pressed="false">ライト</button>
       </div>
+      <button type="button" class="cam-finish" id="cam-finish" disabled>スキャン終了して結果を見る</button>
+      <p class="cam-status" id="cam-finish-hint" style="padding:0">フレームが集まると押せます。車を中央付近に。</p>
       <div class="cam-actions" id="cam-shoot-actions">
-        <button type="button" class="sub" id="cam-retake-step">撮り直し</button>
-        <button type="button" class="shutter" id="cam-shutter">手動</button>
-        <button type="button" class="sub" id="cam-fallback-album">アルバム</button>
-      </div>
-      <div class="cam-actions hidden" id="cam-confirm-actions">
-        <button type="button" class="sub" id="cam-retake">撮り直す</button>
-        <button type="button" class="sub" id="cam-use" style="background:#0a3d24;border-color:#2fd598;color:#5cffb1;font-weight:900">この角度で確定</button>
+        <button type="button" class="sub" id="cam-shutter">今の映像をフレーム追加（手動）</button>
+        <button type="button" class="sub" id="cam-fallback-album">アルバム（1枚から可）</button>
       </div>
       <div class="cam-actions">
-        <button type="button" class="sub" id="cam-fallback-native">標準カメラで撮る（手動）</button>
+        <button type="button" class="sub" id="cam-fallback-native">標準カメラで撮る（1枚から可）</button>
       </div>
+      <button type="button" class="cam-cancel-session" id="cam-cancel-session">キャンセル（結果を出さずに戻る）</button>
     </div>
   </div>
 
   <input type="file" accept="image/*" capture="environment" id="file-cam" class="hidden" aria-label="カメラで撮る">
-  <input type="file" accept="image/*" id="file-album" class="hidden" aria-label="アルバムから選ぶ">
+  <input type="file" accept="image/*" id="file-album" class="hidden" multiple aria-label="アルバムから選ぶ（複数可）">
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" async></script>
@@ -782,7 +776,207 @@ var CARS=[
  ["シボレー","コルベット","2020年〜（C8）","sports",2,"sharp","sharp","big","sleek",["CORVETTE"],"4,630×1,940×1,234mm","6.2L V8","502PS","MR",2,"約1,300〜1,700万円","ミッドシップスポーツ。"],
  ["いすゞ","D-MAX","2024年〜","pickup",4,"sharp","vertical","big","boxy",["D-MAX","DMAX"],"5,265×1,870×1,790mm","1.9L ディーゼルターボ","150PS","4WD",5,"約420〜540万円","ピックアップトラック。"],
  ["日産","キャラバン","2012年〜（NV350）","van",4,"sharp","vertical","big","boxy",["CARAVAN"],"4,695〜5,230×1,695〜1,880×1,990〜2,285mm","2.0Lガソリン／2.5Lディーゼル","129〜145PS","FR / 4WD",5,"約260〜480万円","ハイエース対抗の箱型バン。スライドドアと縦型テールライト。"],
- ["トヨタ","カローラツーリング","2019年〜","wagon",5,"sharp","sharp","big","sleek",["COROLLA TOURING"],"4,495×1,745×1,460mm","1.8L ハイブリッド","140PS（システム）","FF / E-Four",5,"約220〜340万円","カローラのワゴン版。"]
+ ["トヨタ","カローラツーリング","2019年〜","wagon",5,"sharp","sharp","big","sleek",["COROLLA TOURING"],"4,495×1,745×1,460mm","1.8L ハイブリッド","140PS（システム）","FF / E-Four",5,"約220〜340万円","カローラのワゴン版。"],
+ ["トヨタ","クラウンスポーツ","2023年〜","suv",5,"sharp","sharp","big","sleek",["CROWN SPORT"],"4,710×1,880×1,565mm","2.5L ハイブリッド／PHEV","234〜306PS（システム）","FF / E-Four",5,"約590〜765万円","クラウンのSUV版。クーペ風の流れるルーフ。"],
+ ["トヨタ","GRカローラ","2022年〜","compact",5,"sharp","sharp","small","shortnose",["GR COROLLA"],"非公表","1.6L 3気筒ターボ","304PS","AWD",5,"約525〜700万円","GRヤリス譲りのエンジンのホットハッチ。"],
+ ["トヨタ","ハイラックス","2017年〜","pickup",4,"sharp","vertical","big","boxy",["HILUX"],"5,340×1,855×1,800mm","2.4L ディーゼルターボ","150PS","4WD",5,"約374〜479万円","ダブルキャブのピックアップ。"],
+ ["トヨタ","ランドクルーザー70","2023年〜（再販）","suv",5,"sharp","sharp","big","boxy",["LAND CRUISER 70"],"4,890×1,870×1,920mm","2.8L ディーゼルターボ","204PS","パートタイム4WD",5,"約480万円","角ばった本格クロカンの復刻版。"],
+ ["トヨタ","カローラスポーツ","2018年〜","compact",5,"sharp","sharp","small","shortnose",["COROLLA SPORT"],"非公表","1.2Lターボ／1.8L ハイブリッド","116〜140PS","FF",5,"約214〜310万円","カローラのハッチバック版。"],
+ ["トヨタ","パッソ","2016〜2023年","compact",5,"sharp","sharp","small","shortnose",["PASSO"],"非公表","1.0L 3気筒","69PS","FF",5,"約115〜175万円","ダイハツ・ブーンの兄弟車。"],
+ ["トヨタ","ヴィッツ","2010〜2020年","compact",5,"sharp","sharp","small","shortnose",["VITZ"],"非公表","1.0〜1.5L／ハイブリッド","69〜111PS","FF",5,"約118〜236万円","ヤリスの先代にあたるコンパクト。"],
+ ["トヨタ","マークX","2009〜2019年","sedan",4,"sharp","sharp","big","sleek",["MARK X"],"非公表","2.5L／3.5L V6","203〜318PS","FR",5,"約260〜490万円","FRセダン。縦置きエンジンの伸びやかな鼻先。"],
+ ["トヨタ","エスティマ","2006〜2019年","minivan",5,"sharp","vertical","big","boxy",["ESTIMA"],"非公表","2.4L／3.5L V6／ハイブリッド","160〜280PS","FF / 4WD",7,"約300〜500万円","卵型シルエットのミニバン。"],
+ ["トヨタ","ウィッシュ","2009〜2017年","minivan",5,"sharp","vertical","big","boxy",["WISH"],"非公表","1.8L／2.0L","132〜158PS","FF / 4WD",7,"約180〜260万円","低めの7人乗りミニバン。"],
+ ["トヨタ","bB","2005〜2016年","compact",5,"sharp","sharp","small","shortnose",["BB"],"非公表","1.3L／1.5L","92〜109PS","FF",5,"約130〜200万円","四角い箱型コンパクト。"],
+ ["トヨタ","ポルテ","2012〜2020年","compact",5,"sharp","sharp","small","shortnose",["PORTE"],"非公表","1.3L／1.5L","95〜109PS","FF",5,"約145〜210万円","助手席側スライドドアのコンパクト。"],
+ ["トヨタ","オーリス","2012〜2018年","compact",5,"sharp","sharp","small","shortnose",["AURIS"],"非公表","1.2Lターボ／1.5L／1.8L","109〜152PS","FF",5,"約180〜290万円","カローラスポーツの先代ハッチ。"],
+ ["トヨタ","レジアスエース","2004〜2020年","van",4,"sharp","vertical","bar","boxy",["REGIUSACE"],"非公表","2.0L／3.0Lディーゼル","109〜151PS","FR / 4WD",5,"約240〜420万円","ハイエースの兄弟バン。"],
+ ["トヨタ","グランエース","2019年〜","minivan",5,"sharp","vertical","big","boxy",["GRANACE"],"5,300×1,970×1,990mm","2.8L ディーゼルターボ","177PS","FR",8,"約620〜680万円","ハイエース系の大型高級ミニバン。"],
+ ["トヨタ","ダイナ","2011年〜","van",4,"sharp","vertical","bar","boxy",["DYNA"],"非公表","ディーゼル／ガソリン","非公表","FR",3,"非公表","小型トラック。キャブオーバーの箱型。"],
+ ["ホンダ","シビックタイプR","2022年〜（FL5）","compact",5,"sharp","sharp","small","shortnose",["TYPE R"],"非公表","2.0L ターボ","330PS","FF",5,"約500万円","大型リアウイングのFFスポーツ。"],
+ ["ホンダ","NSX","2016〜2022年","sports",2,"sharp","sharp","big","longnose",["NSX"],"4,490×1,940×1,215mm","3.5L V6ツインターボ＋モーター","581PS（システム）","AWD",2,"約2,420〜2,800万円","ミッドシップのハイブリッドスーパーカー。"],
+ ["ホンダ","S660","2015〜2022年","open",2,"round","sharp","small","longnose",["S660"],"3,395×1,475×1,180mm","660cc ターボ","64PS","MR",2,"約198〜286万円","軽ミッドシップオープン。"],
+ ["ホンダ","インテグラ","2022年〜（北米）／旧型","coupe",5,"sharp","sharp","small","sleek",["INTEGRA"],"非公表","1.5L ターボ等","非公表","FF",4,"非公表","クーペ／リフトバックのスポーツ。"],
+ ["ホンダ","プレリュード","2025年〜","coupe",2,"sharp","sharp","small","sleek",["PRELUDE"],"非公表","2.0L ハイブリッド","非公表","FF",4,"非公表","復活したクーペ。低く長い鼻先。"],
+ ["ホンダ","レジェンド","2015〜2022年","sedan",4,"sharp","sharp","big","sleek",["LEGEND"],"非公表","3.5L V6＋モーター","382PS（システム）","AWD",5,"約700〜1,100万円","ホンダの旗艦セダン。"],
+ ["ホンダ","インサイト","2018〜2022年","sedan",4,"sharp","sharp","big","sleek",["INSIGHT"],"非公表","1.5L ハイブリッド e:HEV","151PS（システム）","FF",5,"約326〜363万円","シビックベースのハイブリッドセダン。"],
+ ["ホンダ","グレイス","2014〜2020年","sedan",4,"sharp","sharp","big","sleek",["GRACE"],"非公表","1.5L ハイブリッド","137PS（システム）","FF",5,"約196〜240万円","フィットベースのセダン。"],
+ ["ホンダ","ジェイド","2015〜2020年","wagon",5,"sharp","sharp","big","sleek",["JADE"],"非公表","1.5Lターボ／ハイブリッド","150〜170PS","FF / AWD",5,"約235〜300万円","低めの6人乗りワゴン。"],
+ ["ホンダ","ストリーム","2006〜2014年","minivan",5,"sharp","vertical","big","boxy",["STREAM"],"非公表","1.8L／2.0L","140〜156PS","FF / 4WD",7,"約180〜260万円","低全高の7人乗り。"],
+ ["ホンダ","エリシオン","2004〜2013年","minivan",5,"sharp","vertical","big","boxy",["ELYSION"],"非公表","2.4L／3.5L V6","160〜300PS","FF / 4WD",7,"約280〜480万円","大型ミニバン。"],
+ ["ホンダ","バモス","1999〜2018年","kei",5,"sharp","vertical","small","boxy",["VAMOS"],"非公表","660cc","46〜64PS","FF / 4WD",4,"約110〜170万円","軽ワンボックス。"],
+ ["日産","キューブ","2008〜2019年","compact",5,"sharp","sharp","small","shortnose",["CUBE"],"非公表","1.5L","111PS","FF",5,"約150〜200万円","四角い箱型コンパクト。"],
+ ["日産","ティアナ","2014〜2020年","sedan",4,"sharp","sharp","big","sleek",["TEANA"],"非公表","2.5L","173PS","FF",5,"約280〜380万円","ゆったりしたFFセダン。"],
+ ["日産","フーガ","2009〜2022年","sedan",4,"sharp","sharp","big","sleek",["FUGA"],"非公表","2.5L／3.7L V6／ハイブリッド","225〜364PS","FR / AWD",5,"約420〜800万円","FRの高級セダン。"],
+ ["日産","シーマ","2012〜2022年","sedan",4,"sharp","sharp","big","sleek",["CIMA"],"非公表","3.5L ハイブリッド","364PS（システム）","FR",5,"約730〜1,100万円","日産の旗艦セダン。"],
+ ["日産","ラティオ","2012〜2016年","sedan",4,"sharp","sharp","big","sleek",["LATIO"],"非公表","1.2L 3気筒","79PS","FF",5,"約140〜180万円","小型セダン。"],
+ ["日産","ティーダ","2004〜2012年","compact",5,"sharp","sharp","small","shortnose",["TIIDA"],"非公表","1.5L／1.8L","109〜128PS","FF",5,"約140〜220万円","背の高いコンパクト。"],
+ ["日産","ウイングロード","2005〜2018年","wagon",5,"sharp","sharp","big","sleek",["WINGROAD"],"非公表","1.5L／1.8L","109〜128PS","FF / AWD",5,"約160〜240万円","小型ワゴン。"],
+ ["日産","ステージア","2001〜2007年","wagon",5,"sharp","sharp","big","sleek",["STAGEA"],"非公表","2.5L／3.5L V6","210〜280PS","FF / AWD",5,"約280〜450万円","スカイライン系ワゴン。"],
+ ["日産","ムラーノ","2010〜2015年","suv",5,"sharp","sharp","big","boxy",["MURANO"],"非公表","2.5L／3.5L V6","170〜260PS","FF / AWD",5,"約350〜500万円","丸みのあるミドルSUV。"],
+ ["日産","シルビア","1999〜2002年（S15）","coupe",2,"sharp","sharp","small","sleek",["SILVIA"],"4,480×1,695×1,290mm","2.0L ターボ","165〜250PS","FR",4,"約190〜290万円","FRクーペ。ドリフトの定番。"],
+ ["日産","NV200バネット","2009年〜","van",4,"sharp","vertical","bar","boxy",["NV200"],"非公表","1.6L","109PS","FF",5,"約190〜280万円","小型商用バン。タクシー仕様も。"],
+ ["日産","クリッパー","2013年〜","kei",5,"sharp","vertical","small","boxy",["CLIPPER"],"非公表","660cc","49〜64PS","FF / 4WD",4,"約110〜180万円","軽バン／軽トラック。"],
+ ["日産","モコ","2011〜2016年","kei",5,"sharp","vertical","small","boxy",["MOCO"],"非公表","660cc","54〜64PS","FF / 4WD",4,"約110〜160万円","丸い顔の軽ハイトワゴン。"],
+ ["マツダ","RX-7","1991〜2002年（FD）","sports",2,"sharp","sharp","big","sleek",["RX-7"],"4,285×1,760×1,230mm","1.3L ロータリーターボ","255〜280PS","FR",2,"約300〜450万円","流線型のロータリースポーツ。"],
+ ["マツダ","RX-8","2003〜2012年","coupe",4,"sharp","sharp","small","sleek",["RX-8"],"非公表","1.3L ロータリー","210〜250PS","FR",4,"約260〜380万円","観音開きドアの4ドアスポーツ。"],
+ ["マツダ","アテンザ","2012〜2019年","sedan",4,"sharp","sharp","big","sleek",["ATENZA"],"非公表","2.0〜2.5L／2.2Lディーゼル","150〜230PS","FF / AWD",5,"約270〜430万円","マツダ6の先代セダン／ワゴン。"],
+ ["マツダ","アクセラ","2013〜2019年","compact",5,"sharp","sharp","small","shortnose",["AXELA"],"非公表","1.5〜2.2L","100〜175PS","FF",5,"約180〜330万円","マツダ3の先代。"],
+ ["マツダ","デミオ","2014〜2019年","compact",5,"sharp","sharp","small","shortnose",["DEMIO"],"非公表","1.3L／1.5Lディーゼル","92〜105PS","FF",5,"約135〜210万円","マツダ2の先代。"],
+ ["マツダ","プレマシー","2010〜2018年","minivan",5,"sharp","vertical","big","boxy",["PREMACY"],"非公表","2.0L","151PS","FF / 4WD",7,"約200〜280万円","スライドドアの7人乗り。"],
+ ["マツダ","ビアンテ","2008〜2018年","minivan",5,"sharp","vertical","big","boxy",["BIANTE"],"非公表","2.0L／2.3L","151〜165PS","FF / 4WD",7,"約220〜330万円","背の高いミニバン。"],
+ ["マツダ","ボンゴ","1999年〜","van",4,"sharp","vertical","bar","boxy",["BONGO"],"非公表","1.8L／ディーゼル","非公表","FR / 4WD",5,"非公表","商用バン／トラック。"],
+ ["マツダ","スクラム","2013年〜","kei",5,"sharp","vertical","small","boxy",["SCRUM"],"非公表","660cc","49〜64PS","FF / 4WD",4,"約110〜180万円","軽バン。"],
+ ["マツダ","キャロル","2015年〜","kei",5,"sharp","vertical","small","boxy",["CAROL"],"非公表","660cc","49〜52PS","FF / 4WD",4,"約90〜140万円","アルトの兄弟の軽セダン。"],
+ ["スバル","レガシィB4","2014〜2020年","sedan",4,"sharp","sharp","big","sleek",["LEGACY B4"],"非公表","2.5L 水平対向4気筒","175PS","AWD",5,"約300〜420万円","AWDセダン。"],
+ ["スバル","エクシーガ","2008〜2018年","minivan",5,"sharp","vertical","big","boxy",["EXIGA"],"非公表","2.0L／2.5L 水平対向","148〜225PS","AWD",7,"約200〜330万円","7人乗りワゴン。"],
+ ["スバル","トレジア","2010〜2016年","compact",5,"sharp","sharp","small","shortnose",["TREZIA"],"非公表","1.3L／1.5L","95〜109PS","FF",5,"約140〜200万円","ラクティスの兄弟コンパクト。"],
+ ["スバル","ジャスティ","2016年〜","compact",5,"sharp","sharp","small","shortnose",["JUSTY"],"非公表","1.0L","69PS","FF",5,"約145〜210万円","トール／ルーミーの兄弟車。"],
+ ["スバル","プレオ","2010〜2018年","kei",5,"sharp","vertical","small","boxy",["PLEO"],"非公表","660cc","52〜64PS","FF / 4WD",4,"約90〜150万円","軽セダン／バン。"],
+ ["スバル","ステラ","2014年〜","kei",5,"sharp","vertical","small","boxy",["STELLA"],"非公表","660cc","52〜64PS","FF / 4WD",4,"約120〜180万円","ムーヴの兄弟の軽ハイト。"],
+ ["スバル","サンバー","2012年〜","kei",5,"sharp","vertical","small","boxy",["SAMBAR"],"非公表","660cc","46〜64PS","FR / 4WD",2,"約90〜160万円","軽トラック／バン。"],
+ ["スバル","WRX STI","2014〜2021年","sedan",4,"sharp","sharp","big","sleek",["WRX STI"],"非公表","2.0L ターボ 水平対向","308PS","AWD",5,"約390〜520万円","大型リアウイングのAWDスポーツセダン。"],
+ ["スズキ","スイフトスポーツ","2017年〜","compact",5,"sharp","sharp","small","shortnose",["SWIFT SPORT"],"非公表","1.4L ターボ","140PS","FF",5,"約218〜260万円","軽いホットハッチ。"],
+ ["スズキ","バレーノ","2016〜2020年","compact",5,"sharp","sharp","small","shortnose",["BALENO"],"非公表","1.0Lターボ／1.2L","91〜111PS","FF",5,"約140〜190万円","広い室内のコンパクト。"],
+ ["スズキ","SX4 S-CROSS","2015〜2022年","suv",5,"sharp","sharp","big","boxy",["S-CROSS"],"非公表","1.4L／1.6L","117〜140PS","FF / AWD",5,"約220〜300万円","クロスオーバーSUV。"],
+ ["スズキ","セルボ","2006〜2009年","kei",5,"sharp","vertical","small","boxy",["CERVO"],"非公表","660cc ターボ","54〜64PS","FF / 4WD",4,"約120〜170万円","流線型の軽。"],
+ ["スズキ","MRワゴン","2011〜2016年","kei",5,"sharp","vertical","small","boxy",["MR WAGON"],"非公表","660cc","54〜64PS","FF / 4WD",4,"約110〜160万円","丸い軽ハイト。"],
+ ["スズキ","アルトワークス","2015〜2021年","kei",5,"sharp","vertical","small","boxy",["ALTO WORKS"],"非公表","660cc ターボ","64PS","FF / 4WD",4,"約150〜180万円","軽スポーツ。"],
+ ["スズキ","キャリイ","2013年〜","kei",5,"sharp","vertical","small","boxy",["CARRY"],"非公表","660cc","50PS","FR / 4WD",2,"約90〜140万円","軽トラック。"],
+ ["スズキ","エブリイワゴン","2015年〜","kei",5,"sharp","vertical","small","boxy",["EVERY WAGON"],"非公表","660cc ターボ","64PS","FF / 4WD",4,"約160〜220万円","軽ワンボックスワゴン。"],
+ ["スズキ","ランディ","2022年〜","minivan",5,"sharp","vertical","big","boxy",["LANDY"],"非公表","1.8L ハイブリッド","140PS（システム）","FF / 4WD",7,"約310〜410万円","ノア／ヴォクシーの兄弟ミニバン。"],
+ ["スズキ","ワゴンRスティングレー","2017年〜","kei",5,"sharp","vertical","small","boxy",["STINGRAY"],"非公表","660cc","52〜64PS","FF / 4WD",4,"約140〜190万円","カスタム顔のワゴンR。"],
+ ["ダイハツ","ミラ","2017年〜（ミライース）","kei",5,"sharp","vertical","small","boxy",["MIRA"],"非公表","660cc","49PS","FF / 4WD",4,"約86〜130万円","軽セダンの定番。"],
+ ["ダイハツ","ミラジーノ","2004〜2009年","kei",5,"sharp","vertical","small","boxy",["MIRA GINO"],"非公表","660cc","58〜64PS","FF / 4WD",4,"約110〜160万円","レトロ顔の軽。"],
+ ["ダイハツ","エッセ","2005〜2011年","kei",5,"sharp","vertical","small","boxy",["ESSE"],"非公表","660cc","58PS","FF / 4WD",4,"約80〜120万円","シンプルな軽セダン。"],
+ ["ダイハツ","ブーン","2016〜2023年","compact",5,"sharp","sharp","small","shortnose",["BOON"],"非公表","1.0L","69PS","FF",5,"約115〜175万円","パッソの兄弟コンパクト。"],
+ ["ダイハツ","キャスト","2015〜2023年","kei",5,"sharp","vertical","small","boxy",["CAST"],"非公表","660cc","52〜64PS","FF / 4WD",4,"約120〜190万円","個性的な顔の軽。"],
+ ["ダイハツ","ウェイク","2014〜2022年","kei",5,"sharp","vertical","small","boxy",["WAKE"],"非公表","660cc","52〜64PS","FF / 4WD",4,"約140〜200万円","背の高い軽スーパーハイト。"],
+ ["ダイハツ","ムーヴコンテ","2008〜2017年","kei",5,"sharp","vertical","small","boxy",["MOVE CONTE"],"非公表","660cc","58〜64PS","FF / 4WD",4,"約110〜170万円","四角い軽ハイト。"],
+ ["ダイハツ","グランマックス","2020年〜","van",4,"sharp","vertical","bar","boxy",["GRAN MAX"],"非公表","1.5L","97PS","FR / 4WD",5,"約170〜240万円","小型商用バン／トラック。"],
+ ["三菱","ランサーエボリューション","2007〜2015年（X）","sedan",4,"sharp","sharp","big","sleek",["LANCER EVOLUTION"],"非公表","2.0L ターボ","300PS","AWD",5,"約350〜520万円","AWDスポーツセダン。"],
+ ["三菱","ランサー","2007〜2017年","sedan",4,"sharp","sharp","big","sleek",["LANCER"],"非公表","1.8L／2.0L","139〜154PS","FF / AWD",5,"約180〜280万円","ギャランフォルティスの海外名含むセダン。"],
+ ["三菱","ギャラン","2003〜2012年","sedan",4,"sharp","sharp","big","sleek",["GALANT"],"非公表","2.4L","165PS","FF",5,"約240〜340万円","ミドルセダン。"],
+ ["三菱","パジェロ","2006〜2019年","suv",5,"sharp","sharp","big","boxy",["PAJERO"],"非公表","3.2L ディーゼルターボ","190PS","4WD",7,"約380〜580万円","本格クロカンSUV。"],
+ ["三菱","パジェロミニ","1994〜2012年","kei",5,"sharp","vertical","small","boxy",["PAJERO MINI"],"非公表","660cc ターボ","64PS","FF / 4WD",4,"約130〜180万円","軽クロカン。"],
+ ["三菱","デリカバン","2011年〜","van",4,"sharp","vertical","bar","boxy",["DELICA VAN"],"非公表","1.6L","109PS","FF",5,"約190〜280万円","NV200ベースの商用バン。"],
+ ["三菱","ミニカ","2007〜2011年","kei",5,"sharp","vertical","small","boxy",["MINICA"],"非公表","660cc","50〜64PS","FF / 4WD",4,"約80〜130万円","軽セダン。"],
+ ["三菱","コルト","2002〜2013年","compact",5,"sharp","sharp","small","shortnose",["COLT"],"非公表","1.3〜1.5L","92〜154PS","FF",5,"約130〜230万円","コンパクトハッチ。"],
+ ["レクサス","GS","2012〜2020年","sedan",4,"sharp","sharp","big","sleek",["GS"],"非公表","2.0Lターボ／2.5〜3.5L／ハイブリッド","241〜477PS","FR / AWD",5,"約560〜1,200万円","FRスポーツセダン。"],
+ ["レクサス","CT","2011〜2022年","compact",5,"sharp","sharp","small","shortnose",["CT"],"非公表","1.8L ハイブリッド","136PS（システム）","FF",5,"約370〜470万円","ハッチバックのハイブリッド。"],
+ ["レクサス","RC","2014年〜","coupe",2,"sharp","sharp","small","sleek",["RC"],"非公表","2.0Lターボ／3.5L V6／ハイブリッド","241〜318PS","FR / AWD",4,"約530〜800万円","FRクーペ。"],
+ ["レクサス","HS","2009〜2018年","sedan",4,"sharp","sharp","big","sleek",["HS"],"非公表","2.4L ハイブリッド","190PS（システム）","FF",5,"約400〜550万円","ハイブリッドセダン。"],
+ ["レクサス","SC","2005〜2010年","open",2,"round","sharp","small","longnose",["SC"],"非公表","4.3L V8","280PS","FR",2,"約680〜750万円","電動ハードトップオープン。"],
+ ["メルセデス・ベンツ","CLS","2018〜2023年","coupe",4,"sharp","sharp","small","sleek",["CLS"],"非公表","2.0Lターボ／3.0L 直6","299〜367PS","FR / AWD",4,"約830〜1,200万円","4ドアクーペ。"],
+ ["メルセデス・ベンツ","AMG GT","2015年〜","sports",2,"sharp","sharp","big","longnose",["AMG GT"],"非公表","4.0L V8ツインターボ","476〜639PS","FR",2,"約1,900〜3,500万円","ロングノーズのスポーツ。"],
+ ["メルセデス・ベンツ","SL","2022年〜","open",2,"round","sharp","small","longnose",["SL"],"非公表","2.0Lターボ／4.0L V8","381〜585PS","AWD",2,"約1,600〜2,800万円","ロードスター。"],
+ ["メルセデス・ベンツ","EQA","2021年〜","suv",5,"sharp","sharp","big","boxy",["EQA"],"非公表","電気自動車","190〜292PS","FF / AWD",5,"約640〜800万円","GLAベースのEV SUV。"],
+ ["メルセデス・ベンツ","EQE","2022年〜","sedan",4,"sharp","sharp","big","sleek",["EQE"],"非公表","電気自動車","292〜625PS","FR / AWD",5,"約950〜1,700万円","EVセダン。弓形シルエット。"],
+ ["メルセデス・ベンツ","EQS","2021年〜","sedan",4,"sharp","sharp","big","sleek",["EQS"],"非公表","電気自動車","333〜761PS","FR / AWD",5,"約1,400〜2,700万円","旗艦EVセダン。"],
+ ["メルセデス・ベンツ","GLS","2019年〜","suv",5,"sharp","sharp","big","boxy",["GLS"],"非公表","3.0L 直6／4.0L V8","367〜612PS","AWD",7,"約1,300〜2,200万円","大型3列SUV。"],
+ ["メルセデス・ベンツ","スプリンター","2019年〜","van",4,"sharp","vertical","bar","boxy",["SPRINTER"],"非公表","2.0L ディーゼル","非公表","FR / AWD",3,"非公表","大型商用バン。"],
+ ["BMW","2シリーズ","2021年〜","coupe",2,"sharp","sharp","small","sleek",["2 SERIES"],"非公表","2.0L ターボ","184〜387PS","FR / AWD",4,"約490〜800万円","FRクーペ／グランクーペ。"],
+ ["BMW","6シリーズ","2017年〜","coupe",5,"sharp","sharp","small","sleek",["6 SERIES"],"非公表","2.0Lターボ／3.0L 直6","258〜387PS","AWD",4,"約800〜1,200万円","グランツーリスモ。"],
+ ["BMW","7シリーズ","2022年〜","sedan",4,"sharp","sharp","big","sleek",["7 SERIES"],"非公表","3.0L 直6／EV","381〜659PS","FR / AWD",5,"約1,400〜2,600万円","旗艦セダン。大きなキドニーグリル。"],
+ ["BMW","8シリーズ","2019年〜","coupe",4,"sharp","sharp","small","sleek",["8 SERIES"],"非公表","3.0L 直6／4.4L V8","340〜625PS","AWD",4,"約1,200〜2,400万円","大型クーペ／グランクーペ。"],
+ ["BMW","X2","2023年〜","suv",5,"sharp","sharp","big","boxy",["X2"],"非公表","1.5〜2.0L ターボ／EV","156〜313PS","FF / AWD",5,"約530〜800万円","クーペ風コンパクトSUV。"],
+ ["BMW","X4","2018〜2025年","suv",5,"sharp","sharp","big","boxy",["X4"],"非公表","2.0Lターボ／3.0L 直6","184〜510PS","AWD",5,"約750〜1,300万円","クーペ風SUV。"],
+ ["BMW","X6","2019年〜","suv",5,"sharp","sharp","big","boxy",["X6"],"非公表","3.0L 直6／4.4L V8","381〜625PS","AWD",5,"約1,200〜2,200万円","大型クーペSUV。"],
+ ["BMW","iX","2021年〜","suv",5,"sharp","sharp","big","boxy",["IX"],"非公表","電気自動車","326〜659PS","AWD",5,"約1,100〜1,900万円","EV SUV。大きな縦型グリル。"],
+ ["アウディ","A1","2019年〜","compact",5,"sharp","sharp","small","shortnose",["A1"],"非公表","1.0Lターボ／1.5Lターボ","95〜150PS","FF",5,"約290〜430万円","小型ハッチバック。"],
+ ["アウディ","A5","2016年〜","coupe",5,"sharp","sharp","small","sleek",["A5"],"非公表","2.0L ターボ","150〜450PS","FF / AWD",4,"約600〜1,100万円","クーペ／スポーツバック。"],
+ ["アウディ","A7","2018年〜","coupe",5,"sharp","sharp","small","sleek",["A7"],"非公表","2.0Lターボ／3.0L V6","245〜600PS","AWD",4,"約900〜1,900万円","大型4ドアクーペ。"],
+ ["アウディ","A8","2018年〜","sedan",4,"sharp","sharp","big","sleek",["A8"],"非公表","3.0L V6／4.0L V8","340〜571PS","AWD",5,"約1,200〜2,300万円","旗艦セダン。"],
+ ["アウディ","Q2","2017年〜","suv",5,"sharp","sharp","big","boxy",["Q2"],"非公表","1.0Lターボ／1.5Lターボ","110〜150PS","FF / AWD",5,"約360〜520万円","コンパクトSUV。"],
+ ["アウディ","Q4 e-tron","2022年〜","suv",5,"sharp","sharp","big","boxy",["Q4 E-TRON"],"非公表","電気自動車","204〜340PS","FR / AWD",5,"約650〜900万円","EV SUV。"],
+ ["アウディ","Q8","2019年〜","suv",5,"sharp","sharp","big","boxy",["Q8"],"非公表","3.0L V6／4.0L V8","340〜600PS","AWD",5,"約1,100〜2,200万円","大型クーペSUV。"],
+ ["アウディ","R8","2016〜2024年","sports",2,"sharp","sharp","big","sleek",["R8"],"非公表","5.2L V10","540〜620PS","AWD",2,"約2,400〜3,400万円","ミッドシップスーパーカー。"],
+ ["フォルクスワーゲン","パサート","2015年〜","wagon",5,"sharp","sharp","big","sleek",["PASSAT"],"非公表","1.5Lターボ／2.0Lターボ","150〜272PS","FF / AWD",5,"約450〜650万円","ワゴン／セダン。"],
+ ["フォルクスワーゲン","トゥーラン","2016年〜","minivan",5,"sharp","vertical","big","boxy",["TOURAN"],"非公表","1.5L ターボ","150PS","FF",7,"約380〜500万円","7人乗りミニバン。"],
+ ["フォルクスワーゲン","シャラン","2011〜2022年","minivan",5,"sharp","vertical","big","boxy",["SHARAN"],"非公表","1.4Lターボ／2.0Lターボ","150〜220PS","FF",7,"約380〜550万円","スライドドアの大型ミニバン。"],
+ ["フォルクスワーゲン","T-Roc","2020年〜","suv",5,"sharp","sharp","big","boxy",["T-ROC"],"非公表","1.5Lターボ／2.0Lターボ","150〜300PS","FF / AWD",5,"約360〜560万円","コンパクトSUV。"],
+ ["フォルクスワーゲン","アルテオン","2017〜2024年","coupe",5,"sharp","sharp","small","sleek",["ARTEON"],"非公表","2.0L ターボ","190〜320PS","FF / AWD",4,"約560〜800万円","4ドアクーペ／シューティングブレーク。"],
+ ["フォルクスワーゲン","ザ・ビートル","2012〜2019年","compact",5,"sharp","sharp","small","shortnose",["BEETLE"],"非公表","1.2Lターボ／2.0Lターボ","105〜211PS","FF",5,"約280〜430万円","丸いシルエットのハッチ。"],
+ ["ポルシェ","718ボクスター","2016年〜","open",2,"round","sharp","small","longnose",["BOXSTER"],"非公表","2.0〜4.0L 水平対向","300〜500PS","MR",2,"約860〜1,700万円","ミッドシップオープン。"],
+ ["ポルシェ","タイカンクロスツーリスモ","2021年〜","wagon",5,"sharp","sharp","big","sleek",["TAYCAN CROSS TURISMO"],"非公表","電気自動車","476〜952PS","AWD",5,"約1,600〜3,000万円","EVワゴン。"],
+ ["ポルシェ","918スパイダー","2013〜2015年","sports",2,"sharp","sharp","big","longnose",["918 SPYDER"],"非公表","4.6L V8＋モーター","887PS（システム）","AWD",2,"非公表","ハイブリッドハイパーカー。"],
+ ["MINI","クラブマン","2015〜2024年","wagon",5,"sharp","sharp","big","sleek",["CLUBMAN"],"非公表","1.5〜2.0L ターボ","136〜306PS","FF / AWD",5,"約380〜620万円","観音開きリアドアのワゴン。"],
+ ["MINI","コンバーチブル","2016年〜","open",2,"round","sharp","small","longnose",["CONVERTIBLE"],"非公表","1.5〜2.0L ターボ","136〜231PS","FF",2,"約420〜620万円","ソフトトップオープン。"],
+ ["MINI","ペースマン","2013〜2016年","suv",5,"sharp","sharp","big","boxy",["PACEMAN"],"非公表","1.6L ターボ","122〜218PS","FF / AWD",5,"約320〜500万円","クーペ風SUV。"],
+ ["ランドローバー","ディスカバリースポーツ","2015年〜","suv",5,"sharp","sharp","big","boxy",["DISCOVERY SPORT"],"非公表","2.0L ターボ／ディーゼル","204〜290PS","AWD",5,"約650〜900万円","ミドルSUV。"],
+ ["ランドローバー","レンジローバースポーツ","2022年〜","suv",5,"sharp","sharp","big","boxy",["RANGE ROVER SPORT"],"4,955×2,047×1,820mm","3.0L 直6／4.4L V8","300〜635PS","AWD",5,"約1,300〜2,400万円","スポーティな大型SUV。"],
+ ["ランドローバー","フリーランダー","2007〜2015年","suv",5,"sharp","sharp","big","boxy",["FREELANDER"],"非公表","2.0Lターボ／3.2L 直6","240〜233PS","AWD",5,"約450〜650万円","ミドルSUV。"],
+ ["ジャガー","XE","2015〜2024年","sedan",4,"sharp","sharp","big","sleek",["XE"],"非公表","2.0L ターボ","200〜300PS","FR / AWD",5,"約500〜750万円","FRスポーツセダン。"],
+ ["ジャガー","XF","2015年〜","sedan",4,"sharp","sharp","big","sleek",["XF"],"非公表","2.0L ターボ／ディーゼル","204〜300PS","FR / AWD",5,"約650〜950万円","ミドルセダン／ワゴン。"],
+ ["ジャガー","XJ","2010〜2019年","sedan",4,"sharp","sharp","big","sleek",["XJ"],"非公表","3.0L V6／5.0L V8","340〜575PS","FR / AWD",5,"約900〜1,800万円","旗艦セダン。"],
+ ["ジャガー","F-PACE","2016年〜","suv",5,"sharp","sharp","big","boxy",["F-PACE"],"非公表","2.0Lターボ／3.0L 直6／5.0L V8","250〜550PS","AWD",5,"約800〜1,600万円","SUV。"],
+ ["ジャガー","F-TYPE","2013〜2024年","sports",2,"sharp","sharp","big","longnose",["F-TYPE"],"非公表","2.0Lターボ／5.0L V8","300〜575PS","FR / AWD",2,"約900〜1,900万円","FRスポーツ。"],
+ ["ベントレー","コンチネンタルGT","2018年〜","coupe",2,"sharp","sharp","small","sleek",["CONTINENTAL GT"],"非公表","4.0L V8／6.0L W12","550〜782PS","AWD",4,"約2,800〜4,500万円","大型クーペ。"],
+ ["ベントレー","フライングスパー","2019年〜","sedan",4,"sharp","sharp","big","sleek",["FLYING SPUR"],"非公表","4.0L V8／6.0L W12","550〜782PS","AWD",5,"約2,800〜4,500万円","大型セダン。"],
+ ["ロールス・ロイス","ファントム","2017年〜","sedan",4,"sharp","sharp","big","sleek",["PHANTOM"],"非公表","6.75L V12ツインターボ","571PS","FR",5,"約5,000万円〜","超大型旗艦セダン。"],
+ ["ロールス・ロイス","ゴースト","2020年〜","sedan",4,"sharp","sharp","big","sleek",["GHOST"],"非公表","6.75L V12ツインターボ","571〜600PS","AWD",5,"約3,800万円〜","大型セダン。"],
+ ["アストンマーティン","DB12","2023年〜","coupe",2,"sharp","sharp","small","sleek",["DB12"],"非公表","4.0L V8ツインターボ","680PS","FR",4,"約3,000万円〜","大型クーペ。"],
+ ["アストンマーティン","ヴァンテージ","2018年〜","sports",2,"sharp","sharp","big","longnose",["VANTAGE"],"非公表","4.0L V8ツインターボ","510〜665PS","FR",2,"約2,200〜3,200万円","FRスポーツ。"],
+ ["アストンマーティン","DBX","2020年〜","suv",5,"sharp","sharp","big","boxy",["DBX"],"非公表","4.0L V8ツインターボ","550〜707PS","AWD",5,"約2,600〜3,600万円","大型SUV。"],
+ ["マクラーレン","720S","2017〜2023年","sports",2,"sharp","sharp","big","longnose",["720S"],"非公表","4.0L V8ツインターボ","720PS","MR",2,"約3,400万円〜","ミッドシップスーパーカー。"],
+ ["マクラーレン","アルトゥーラ","2023年〜","sports",2,"sharp","sharp","big","longnose",["ARTURA"],"非公表","3.0L V6ツインターボ＋モーター","700PS（システム）","MR",2,"約3,200万円〜","ハイブリッドスーパーカー。"],
+ ["ロータス","エリーゼ","1996〜2021年","open",2,"round","sharp","small","longnose",["ELISE"],"非公表","1.6〜1.8L","136〜250PS","MR",2,"約600〜900万円","軽量ミッドシップオープン。"],
+ ["ロータス","エミーラ","2022年〜","sports",2,"sharp","sharp","big","longnose",["EMIRA"],"非公表","2.0Lターボ／3.5L V6","360〜406PS","MR",2,"約1,400〜1,800万円","ミッドシップスポーツ。"],
+ ["プジョー","308","2022年〜","compact",5,"sharp","sharp","small","shortnose",["308"],"非公表","1.2Lターボ／PHEV","130〜225PS","FF",5,"約360〜560万円","ハッチ／ワゴン。牙型ライト。"],
+ ["プジョー","408","2023年〜","coupe",5,"sharp","sharp","small","sleek",["408"],"非公表","1.2Lターボ／PHEV","130〜225PS","FF",4,"約430〜630万円","クーペ風クロスオーバー。"],
+ ["プジョー","508","2019年〜","coupe",5,"sharp","sharp","small","sleek",["508"],"非公表","1.6Lターボ／PHEV","180〜360PS","FF / AWD",4,"約480〜800万円","4ドアクーペ／ワゴン。"],
+ ["プジョー","5008","2017年〜","suv",5,"sharp","sharp","big","boxy",["5008"],"非公表","1.2Lターボ／1.6Lターボ／ディーゼル","130〜180PS","FF",5,"約430〜600万円","3列SUV。"],
+ ["シトロエン","C3","2017年〜","compact",5,"sharp","sharp","small","shortnose",["C3"],"非公表","1.2L ターボ","110PS","FF",5,"約260〜340万円","丸みのあるコンパクト。"],
+ ["シトロエン","C4","2021年〜","compact",5,"sharp","sharp","small","shortnose",["C4"],"非公表","1.2Lターボ／EV","130〜136PS","FF",5,"約340〜480万円","クーペ風ハッチ。"],
+ ["シトロエン","C5エアクロス","2019年〜","suv",5,"sharp","sharp","big","boxy",["C5 AIRCROSS"],"非公表","1.6Lターボ／PHEV","180〜225PS","FF / AWD",5,"約450〜650万円","ミドルSUV。"],
+ ["シトロエン","C3エアクロス","2018年〜","suv",5,"sharp","sharp","big","boxy",["C3 AIRCROSS"],"非公表","1.2L ターボ","110〜130PS","FF",5,"約290〜380万円","コンパクトSUV。"],
+ ["ルノー","メガーヌ","2017年〜","compact",5,"sharp","sharp","small","shortnose",["MEGANE"],"非公表","1.3Lターボ／1.8Lターボ","140〜300PS","FF",5,"約320〜560万円","ハッチ／ワゴン。R.S.はホットハッチ。"],
+ ["ルノー","ルーテシア","2020年〜","compact",5,"sharp","sharp","small","shortnose",["LUTECIA"],"非公表","1.0Lターボ／1.6L ハイブリッド","91〜143PS","FF",5,"約250〜360万円","コンパクトハッチ（クリオ）。"],
+ ["ルノー","トゥインゴ","2016年〜","compact",5,"sharp","sharp","small","shortnose",["TWINGO"],"非公表","0.9Lターボ／1.0L","70〜95PS","RR",5,"約190〜260万円","RRの小型ハッチ。"],
+ ["ルノー","アルカナ","2022年〜","suv",5,"sharp","sharp","big","boxy",["ARKANA"],"非公表","1.3Lターボ／1.6L ハイブリッド","140〜143PS","FF / AWD",5,"約390〜470万円","クーペ風SUV。"],
+ ["DS","DS3","2019年〜","suv",5,"sharp","sharp","big","boxy",["DS 3"],"非公表","1.2Lターボ／EV","130〜156PS","FF",5,"約420〜580万円","プレミアムコンパクトSUV。"],
+ ["DS","DS7","2018年〜","suv",5,"sharp","sharp","big","boxy",["DS 7"],"非公表","1.6Lターボ／PHEV","225〜360PS","FF / AWD",5,"約560〜900万円","プレミアムミドルSUV。"],
+ ["フィアット","500X","2015〜2024年","suv",5,"sharp","sharp","big","boxy",["500X"],"非公表","1.0〜1.4L ターボ","120〜170PS","FF / AWD",5,"約300〜430万円","500顔のSUV。"],
+ ["フィアット","パンダ","2013年〜","compact",5,"sharp","sharp","small","shortnose",["PANDA"],"非公表","0.9Lターボ／1.2L","69〜85PS","FF / 4WD",5,"約220〜300万円","四角い小型ハッチ。"],
+ ["アルファロメオ","ミト","2009〜2018年","compact",5,"sharp","sharp","small","shortnose",["MITO"],"非公表","0.9〜1.4L ターボ","105〜170PS","FF",5,"約280〜380万円","小型ハッチ。"],
+ ["アルファロメオ","ジュリエッタ","2012〜2021年","compact",5,"sharp","sharp","small","shortnose",["GIULIETTA"],"非公表","1.4Lターボ／1.8Lターボ","170〜240PS","FF",5,"約360〜550万円","コンパクトハッチ。"],
+ ["アルファロメオ","トナーレ","2023年〜","suv",5,"sharp","sharp","big","boxy",["TONALE"],"非公表","1.5Lターボ／PHEV","130〜280PS","FF / AWD",5,"約560〜750万円","コンパクトSUV。"],
+ ["マセラティ","ギブリ","2013〜2024年","sedan",4,"sharp","sharp","big","sleek",["GHIBLI"],"非公表","2.0Lターボ＋モーター／3.0L V6","330〜580PS","FR / AWD",5,"約950〜1,800万円","FRスポーツセダン。"],
+ ["マセラティ","レヴァンテ","2016年〜","suv",5,"sharp","sharp","big","boxy",["LEVANTE"],"非公表","3.0L V6／3.8L V8","350〜590PS","AWD",5,"約1,200〜2,200万円","大型SUV。"],
+ ["フェラーリ","488","2015〜2019年","sports",2,"sharp","sharp","big","longnose",["488"],"非公表","3.9L V8ツインターボ","670〜720PS","MR",2,"約3,000万円〜","ミッドシップスーパーカー。"],
+ ["フェラーリ","296","2022年〜","sports",2,"sharp","sharp","big","longnose",["296"],"非公表","3.0L V6ツインターボ＋モーター","830PS（システム）","MR",2,"約3,500万円〜","ハイブリッドスーパーカー。"],
+ ["フェラーリ","ポルトフィーノ","2018年〜","open",2,"round","sharp","small","longnose",["PORTOFINO"],"非公表","3.9L V8ツインターボ","600〜620PS","FR",2,"約2,600万円〜","FRオープン。"],
+ ["ランボルギーニ","ウラカン","2014〜2024年","sports",2,"sharp","sharp","big","longnose",["HURACAN"],"非公表","5.2L V10","580〜640PS","AWD",2,"約2,800万円〜","ミッドシップスーパーカー。"],
+ ["ランボルギーニ","アヴェンタドール","2011〜2022年","sports",2,"sharp","sharp","big","longnose",["AVENTADOR"],"非公表","6.5L V12","700〜780PS","AWD",2,"約4,000万円〜","V12スーパーカー。"],
+ ["アバルト","595","2017年〜","compact",5,"sharp","sharp","small","shortnose",["595"],"非公表","1.4L ターボ","145〜180PS","FF",5,"約340〜460万円","500ベースのホットハッチ。"],
+ ["ボルボ","S60","2019年〜","sedan",4,"sharp","sharp","big","sleek",["S60"],"非公表","2.0Lターボ／PHEV","197〜455PS","FF / AWD",5,"約550〜850万円","ミドルセダン。"],
+ ["ボルボ","S90","2017年〜","sedan",4,"sharp","sharp","big","sleek",["S90"],"非公表","2.0Lターボ／PHEV","250〜455PS","FF / AWD",5,"約700〜1,100万円","大型セダン。"],
+ ["ボルボ","V40","2013〜2019年","compact",5,"sharp","sharp","small","shortnose",["V40"],"非公表","1.5〜2.0L ターボ","152〜245PS","FF / AWD",5,"約320〜500万円","コンパクトハッチ。"],
+ ["ボルボ","V90","2017年〜","wagon",5,"sharp","sharp","big","sleek",["V90"],"非公表","2.0Lターボ／PHEV","250〜455PS","FF / AWD",5,"約700〜1,100万円","大型ワゴン。"],
+ ["ポールスター","Polestar 2","2021年〜","compact",5,"sharp","sharp","small","shortnose",["POLESTAR 2"],"非公表","電気自動車","272〜476PS","FF / AWD",5,"約600〜900万円","EVファストバック。"],
+ ["ジープ","グランドチェロキー","2021年〜","suv",5,"sharp","sharp","big","boxy",["GRAND CHEROKEE"],"非公表","2.0LターボPHEV／3.6L V6","294〜375PS","AWD",5,"約850〜1,300万円","大型SUV。"],
+ ["ジープ","チェロキー","2014〜2023年","suv",5,"sharp","sharp","big","boxy",["CHEROKEE"],"非公表","2.4L／3.2L V6","177〜272PS","FF / AWD",5,"約420〜650万円","ミドルSUV。"],
+ ["ジープ","グラディエーター","2021年〜","pickup",4,"sharp","vertical","big","boxy",["GLADIATOR"],"非公表","3.6L V6","284PS","4WD",5,"約850〜950万円","ラングラーベースのピックアップ。"],
+ ["フォード","フォーカス","2011〜2018年","compact",5,"sharp","sharp","small","shortnose",["FOCUS"],"非公表","1.0〜2.0L ターボ","125〜250PS","FF / AWD",5,"約240〜450万円","コンパクトハッチ／ワゴン。"],
+ ["フォード","フィエスタ","2004〜2017年","compact",5,"sharp","sharp","small","shortnose",["FIESTA"],"非公表","1.0〜1.6L","82〜182PS","FF",5,"約180〜330万円","小型ハッチ。"],
+ ["フォード","エクスプローラー","2011年〜","suv",5,"sharp","sharp","big","boxy",["EXPLORER"],"非公表","2.3Lターボ／3.0L V6","300〜400PS","FR / AWD",5,"約650〜1,000万円","大型3列SUV。"],
+ ["シボレー","カマロ","2016〜2024年","coupe",2,"sharp","sharp","small","sleek",["CAMARO"],"非公表","2.0Lターボ／6.2L V8","275〜453PS","FR",4,"約650〜1,000万円","FRクーペ／オープン。"],
+ ["シボレー","トレイルブレイザー","2020年〜","suv",5,"sharp","sharp","big","boxy",["TRAILBLAZER"],"非公表","1.2〜1.3L ターボ","137〜155PS","FF / AWD",5,"非公表","コンパクトSUV。"],
+ ["シボレー","キャプティバ","2011〜2018年","suv",5,"sharp","sharp","big","boxy",["CAPTIVA"],"非公表","2.4L","167PS","FF / AWD",5,"約320〜450万円","ミドルSUV。"],
+ ["キャデラック","CT5","2020年〜","sedan",4,"sharp","sharp","big","sleek",["CT5"],"非公表","2.0Lターボ／3.0L V6","237〜360PS","FR / AWD",5,"約750〜1,100万円","FRセダン。"],
+ ["キャデラック","XT5","2017年〜","suv",5,"sharp","sharp","big","boxy",["XT5"],"非公表","2.0L ターボ","237PS","FF / AWD",5,"約750〜950万円","ミドルSUV。"],
+ ["キャデラック","エスカレード","2021年〜","suv",5,"sharp","sharp","big","boxy",["ESCALADE"],"非公表","6.2L V8","426PS","FR / AWD",7,"約1,600〜2,200万円","超大型SUV。"],
+ ["ダッジ","チャージャー","2011〜2023年","sedan",4,"sharp","sharp","big","sleek",["CHARGER"],"非公表","3.6L V6／5.7〜6.2L V8","292〜717PS","FR / AWD",5,"非公表","大型FRセダン。"],
+ ["ダッジ","チャレンジャー","2008〜2023年","coupe",2,"sharp","sharp","small","sleek",["CHALLENGER"],"非公表","3.6L V6／5.7〜6.2L V8","305〜807PS","FR",4,"非公表","マッスルクーペ。"],
+ ["テスラ","サイバートラック","2023年〜","pickup",4,"sharp","vertical","none","boxy",["CYBERTRUCK"],"5,682×2,200×1,791mm","電気自動車","600〜845PS","AWD",5,"非公表","ステンレス外板のEVピックアップ。"],
+ ["ヒョンデ","KONA","2023年〜","suv",5,"sharp","sharp","big","boxy",["KONA"],"非公表","1.6Lターボ／EV","146〜218PS","FF / AWD",5,"約330〜550万円","コンパクトSUV。"],
+ ["ヒョンデ","IONIQ 6","2023年〜","sedan",4,"sharp","sharp","big","sleek",["IONIQ 6"],"非公表","電気自動車","228〜325PS","FR / AWD",5,"約560〜750万円","流線型EVセダン。"],
+ ["ヒョンデ","ネッソ","2019年〜","suv",5,"sharp","sharp","big","boxy",["NEXO"],"非公表","燃料電池","163PS","FF",5,"約830万円","燃料電池SUV。"],
+ ["キア","EV6","2022年〜","suv",5,"sharp","sharp","big","boxy",["EV6"],"非公表","電気自動車","229〜585PS","FR / AWD",5,"約520〜800万円","EVクロスオーバー。"],
+ ["キア","EV9","2024年〜","suv",5,"sharp","sharp","big","boxy",["EV9"],"非公表","電気自動車","204〜385PS","FR / AWD",5,"約780〜1,000万円","大型3列EV SUV。"],
+ ["BYD","ドルフィン","2023年〜","compact",5,"sharp","sharp","small","shortnose",["DOLPHIN"],"非公表","電気自動車","95〜204PS","FF",5,"約300〜410万円","EVハッチバック。"],
+ ["BYD","シール","2024年〜","sedan",4,"sharp","sharp","big","sleek",["SEAL"],"非公表","電気自動車","313〜530PS","FR / AWD",5,"約530〜640万円","EVセダン。"],
+ ["いすゞ","エルフ","2006年〜","van",4,"sharp","vertical","bar","boxy",["ELF"],"非公表","ディーゼル","非公表","FR",3,"非公表","小型トラック。"]
 ].map(function(r){
   return {maker:r[0],model:r[1],years:r[2],body:r[3],doors:r[4],lightF:r[5],lightR:r[6],grille:r[7],sil:r[8],badge:r[9],dim:r[10],engine:r[11],power:r[12],drive:r[13],seats:r[14],price:r[15],note:r[16]};
 });
@@ -807,7 +1001,12 @@ var AZABU_PRIOR={
  "メルセデス・ベンツ GLB":2,"メルセデス・ベンツ CLA":2,"BMW X7":2,"アウディ Q7":2,"ポルシェ パナメーラ":2,
  "ランドローバー ディスカバリー":2,"ランドローバー レンジローバー ヴェラール":2,"マセラティ グレカーレ":2,
  "ランボルギーニ ウルス":2,"ロールス・ロイス カリナン":1,"フェラーリ ローマ":1,
- "ジープ ラングラー":2,"ベントレー ベンテイガ":1,"プジョー 208":1,"フィアット 500":1
+ "ジープ ラングラー":2,"ベントレー ベンテイガ":1,"プジョー 208":1,"フィアット 500":1,
+ "トヨタ クラウンスポーツ":2,"メルセデス・ベンツ GLS":2,"メルセデス・ベンツ EQE":2,"メルセデス・ベンツ EQS":2,
+ "BMW X6":2,"BMW 7シリーズ":2,"アウディ Q8":2,"アウディ Q4 e-tron":2,
+ "ランドローバー レンジローバースポーツ":3,"ジャガー F-PACE":2,"ベントレー コンチネンタルGT":2,
+ "ロールス・ロイス ゴースト":2,"アストンマーティン DBX":2,"マセラティ レヴァンテ":2,
+ "キャデラック エスカレード":2,"ジープ グランドチェロキー":2,"ヒョンデ IONIQ 6":1,"BYD シール":1
 };
 CARS.forEach(function(car){
   var k=car.maker+" "+car.model;
@@ -823,7 +1022,10 @@ var MAKERS=[
  ["ランドローバー","楕円に LAND ROVER"],["ボルボ","丸に矢印（♂の記号）"],["プジョー","ライオン"],["ベントレー","翼に B"],
  ["ルノー","ひし形"],["アルファロメオ","丸い紋章"],["マセラティ","三叉の槍"],["ランボルギーニ","盾に猛牛"],
  ["フェラーリ","盾に跳ね馬"],["ロールス・ロイス","RR の文字"],["ヒョンデ","楕円に斜めの H"],["BYD","BYD の文字"],
- ["シトロエン","山形2つ（ダブルシェブロン）"],["フォード","楕円に Ford"],["シボレー","十字（ボウタイ）"],["いすゞ","ISUZU の文字"]
+ ["シトロエン","山形2つ（ダブルシェブロン）"],["フォード","楕円に Ford"],["シボレー","十字（ボウタイ）"],["いすゞ","ISUZU の文字"],
+ ["ジャガー","ジャガーの顔／跳ねるジャガー"],["アストンマーティン","翼のバッジ"],["マクラーレン","McLaren の文字とスウッシュ"],
+ ["ロータス","丸い LOTUS バッジ"],["DS","DS の文字"],["アバルト","盾にサソリ"],["ポールスター","Polestar の星型マーク"],
+ ["キャデラック","盾の紋章"],["ダッジ","DODGE の文字"],["キア","KIA の文字"]
 ];
 var BODY_LABEL={kei:"軽自動車",compact:"コンパクト／ハッチバック",sedan:"セダン",coupe:"クーペ",sports:"スポーツカー",suv:"SUV／クロカン",minivan:"ミニバン",wagon:"ワゴン",open:"オープン",van:"バン／箱型商用",pickup:"ピックアップ"};
 var LIGHT_LABEL={sharp:"横長でシャープ",round:"丸い",vertical:"縦長",bar:"横一文字",cshape:"コの字型",slim:"細長い"};
@@ -831,10 +1033,9 @@ var GRILLE_LABEL={big:"大きい・目立つ",small:"小さい・細い",bar:"�
 var SIL_LABEL={longnose:"ボンネットが長い",shortnose:"ボンネットが短い",boxy:"角ばった箱型",sleek:"流線型",tall:"背が高い"};
 
 /* ================= 状態 ================= */
-var state={side:null,face:null,angle:null,maker:null,body:null,doors:null,light:null,grille:null,sil:null,plate:null,slide:null,size:null,colorSide:null,colorFace:null};
+var state={photos:[],angle:null,maker:null,body:null,doors:null,light:null,grille:null,sil:null,plate:null,slide:null,size:null};
 var sessionHistory=[];
-var pendingSlot=null;
-var ocrPromises={};
+var lastOcrPromise=null;
 
 document.querySelectorAll(".db-count").forEach(function(el){el.textContent=CARS.length;});
 
@@ -886,9 +1087,9 @@ function answeredCount(){
 }
 function updateFeatureCount(){
   var el=$("feature-count");if(!el)return;
-  var n=answeredCount();
-  el.textContent="特徴 "+n+"件";
-  $("sticky-identify").textContent=n?"候補を見る（特徴"+n+"件）":"特徴を選んで候補を見る";
+  var n=answeredCount(),pn=state.photos.length;
+  el.textContent="写真 "+pn+"枚・特徴 "+n+"件";
+  $("sticky-identify").textContent=(pn||n)?"候補を見る（写真"+pn+"枚・特徴"+n+"件）":"写真か特徴を入れて候補を見る";
 }
 
 function updateAngleUI(){
@@ -939,74 +1140,115 @@ function estimateColor(canvas){
   }catch(e){return null;}
 }
 
-function setPhoto(slot,photo){
-  state[slot]=photo;
-  var color=estimateColor(photo.canvas);
-  if(slot==="side")state.colorSide=color;else state.colorFace=color;
-  var box=$("slot-"+slot);
-  var old=box.querySelector("img");if(old)old.remove();
-  var oldBtn=box.querySelector(".clear-btn");if(oldBtn)oldBtn.remove();
-  $("guide-"+slot).classList.add("hidden");
-  var img=document.createElement("img");
-  img.src=photo.preview;img.alt=(slot==="side"?"側面":"前面または後部")+"の写真";
-  box.appendChild(img);
-  var btn=document.createElement("button");
-  btn.type="button";btn.className="clear-btn";btn.textContent="×";
-  btn.setAttribute("aria-label","写真を消す");
-  btn.addEventListener("click",function(){clearPhoto(slot);});
-  box.appendChild(btn);
-  document.querySelector('[data-cam="'+slot+'"]').textContent="スキャンで撮り直す";
+var photoSeq=0;
+function photoLabel(photo,i){
+  var parts=["写真"+(i+1)];
+  if(photo.source==="scan")parts.push("スキャン");
+  if(photo.angleEst)parts.push(photo.angleEst+"と推定");
+  if(photo.color)parts.push(photo.color);
+  return parts.join(" ・ ");
+}
+function renderPhotoGrid(){
+  var grid=$("photo-grid");if(!grid)return;
+  grid.innerHTML="";
+  state.photos.forEach(function(photo,i){
+    var fig=document.createElement("figure");
+    var img=document.createElement("img");
+    img.src=photo.preview;img.alt="車の写真"+(i+1)+(photo.angleEst?"（"+photo.angleEst+"と推定）":"");
+    fig.appendChild(img);
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="clear-btn";btn.textContent="×";
+    btn.setAttribute("aria-label","写真"+(i+1)+"を消す");
+    btn.addEventListener("click",function(){
+      state.photos.splice(i,1);
+      renderPhotoGrid();updateFeatureCount();
+    });
+    fig.appendChild(btn);
+    var cap=document.createElement("figcaption");
+    cap.textContent=photoLabel(photo,i);
+    fig.appendChild(cap);
+    grid.appendChild(fig);
+  });
+  $("photo-empty").classList.toggle("hidden",state.photos.length>0);
+  $("photo-clear-btn").classList.toggle("hidden",state.photos.length===0);
+  if(state.photos.length){
+    $("photo-empty").textContent="";
+  }
+}
+function addPhotos(photos,opts){
+  opts=opts||{};
+  var added=[];
+  (photos||[]).forEach(function(photo){
+    if(!photo||!photo.canvas)return;
+    photo.id=++photoSeq;
+    if(!photo.color)photo.color=estimateColor(photo.canvas);
+    if(typeof photo.quality!=="number")photo.quality=0.55;
+    state.photos.push(photo);
+    added.push(photo);
+  });
+  /* 写真が増えすぎたら古いものから外す（AI照合は最大12枚を使う） */
+  while(state.photos.length>24)state.photos.shift();
+  renderPhotoGrid();updateFeatureCount();
   showAlert("");
-  ocrPromises[slot]=runOCR(photo,slot);
+  if(added.length&&opts.ocr!==false){
+    lastOcrPromise=runOCRMulti(added);
+  }
+  return added;
 }
-function clearPhoto(slot){
-  state[slot]=null;
-  if(slot==="side")state.colorSide=null;else state.colorFace=null;
-  var box=$("slot-"+slot);
-  var img=box.querySelector("img");if(img)img.remove();
-  var btn=box.querySelector(".clear-btn");if(btn)btn.remove();
-  $("guide-"+slot).classList.remove("hidden");
-  document.querySelector('[data-cam="'+slot+'"]').textContent="スキャンする";
+function addPhoto(photo,opts){return addPhotos([photo],opts)[0]||null;}
+function clearPhotos(){
+  state.photos=[];
+  renderPhotoGrid();updateFeatureCount();
 }
-
-document.querySelectorAll("[data-cam]").forEach(function(b){
-  b.addEventListener("click",function(){openLiveCamera(b.getAttribute("data-cam"));});
-});
-document.querySelectorAll("[data-native]").forEach(function(b){
-  b.addEventListener("click",function(){pendingSlot=b.getAttribute("data-native");$("file-cam").click();});
-});
-document.querySelectorAll("[data-album]").forEach(function(b){
-  b.addEventListener("click",function(){pendingSlot=b.getAttribute("data-album");$("file-album").click();});
-});
+$("photo-scanner-btn").addEventListener("click",function(){openScanner();});
+$("photo-native-btn").addEventListener("click",function(){$("file-cam").click();});
+$("photo-album-btn").addEventListener("click",function(){$("file-album").click();});
+$("photo-clear-btn").addEventListener("click",clearPhotos);
 ["file-cam","file-album"].forEach(function(id){
   $(id).addEventListener("change",function(ev){
-    var file=ev.target.files&&ev.target.files[0];
+    var files=Array.prototype.slice.call(ev.target.files||[]);
     ev.target.value="";
-    if(!file||!pendingSlot)return;
-    var slot=pendingSlot;
-    processFile(file).then(function(photo){setPhoto(slot,photo);})
-      .catch(function(e){showAlert(e.message);});
+    if(!files.length)return;
+    Promise.all(files.map(function(file){
+      return processFile(file).then(function(photo){
+        photo.source=id==="file-cam"?"camera":"album";
+        return photo;
+      }).catch(function(){return null;});
+    })).then(function(photos){
+      var ok=photos.filter(Boolean);
+      if(!ok.length){showAlert("写真を読み込めませんでした。JPEGの写真で試してください");return;}
+      addPhotos(ok);
+      $("ai-status").innerHTML="写真を<b>"+ok.length+"枚</b>追加しました。1枚から判定できます。別の角度を足すと精度が上がります。下の「写真・特徴で車種を特定する（AI照合）」で判定してください。";
+    });
   });
 });
+renderPhotoGrid();
 
-
-/* ================= 専用スキャナー（車両検出＋ホログラム＋自動キャプチャ） =================
+/* ================= 専用スキャナー（30秒セッション＋車両検出＋ホログラム） =================
+   起動から30秒間、ライブ映像から良いフレームを定期サンプリングして保持する。
+   途中で「スキャン終了して結果を見る」を押しても、その時点のフレームで判定する。
    検出はブラウザ内（TensorFlow.js COCO-SSD）。モデルが使えない場合は
-   検出できたふりをせず、中央ガイド枠＋手動シャッターの手動モードにする。 */
-var camStream=null,camTrack=null,camSlot=null,camPhoto=null,camTorchOn=false;
-var camQueue=[],camQueueIdx=0;
+   検出できたふりをせず、中央ガイド枠＋手動フレーム追加の手動モードにする。 */
+var camStream=null,camTrack=null,camTorchOn=false;
 var detector=null,detectorState="idle"; /* idle|loading|ready|failed */
-var detectGen=0,detectTimer=null,stableCount=0,lastBbox=null,autoCapturing=false,previewMode=false;
-var lastAspect={},scanGen=0,matrixTimer=null,camGen=0;
+var detectGen=0,detectTimer=null,stableCount=0,lastBbox=null,previewMode=false;
+var scanGen=0,matrixTimer=null,camGen=0;
 var LOCK_FRAMES=9;
+var SCAN_SESSION_MS=30000;
+var SESSION_MAX_FRAMES=18;
+var scanSession=null; /* {gen,startedAt,duration,frames,timer,sampleTimer,lastBest,lastBestAt,lastSampleAt,guideIdx,finished} */
+function newScanSession(){
+  return {gen:scanGen,startedAt:0,duration:SCAN_SESSION_MS,frames:[],timer:null,sampleTimer:null,
+    lastBest:null,lastBestAt:0,lastSampleAt:0,guideIdx:-1,finished:false,logCount:0};
+}
 
 function sleep(ms){return new Promise(function(res){setTimeout(res,ms);});}
 function setDetectorPill(){
   var pill=$("detector-pill");
-  if(detectorState==="ready"){pill.textContent="車両検出 ON — 中央で安定すると自動キャプチャ";pill.classList.remove("manual");}
-  else if(detectorState==="failed"){pill.textContent="手動モード — 検出モデルを使えないため自動キャプチャしません";pill.classList.add("manual");}
-  else if(detectorState==="loading"){pill.textContent="車両検出モデルを読み込み中…（その間は手動シャッター可）";pill.classList.remove("manual");}
-  else{pill.textContent="車両検出は映像起動後に読み込みます（先に手動シャッター可）";pill.classList.remove("manual");}
+  if(detectorState==="ready"){pill.textContent="車両検出 ON — 良いフレームを自動で集めます";pill.classList.remove("manual");}
+  else if(detectorState==="failed"){pill.textContent="手動モード — 検出モデルを使えないため中央枠＋手動追加で集めます";pill.classList.add("manual");}
+  else if(detectorState==="loading"){pill.textContent="車両検出モデルを読み込み中…（その間もフレームは集めます）";pill.classList.remove("manual");}
+  else{pill.textContent="車両検出は映像起動後に読み込みます";pill.classList.remove("manual");}
 }
 function loadScriptOnce(src){
   return new Promise(function(resolve,reject){
@@ -1032,14 +1274,14 @@ function loadDetector(){
   }).then(function(model){
     detector=model;detectorState="ready";setDetectorPill();
     if(!$("cam-modal").classList.contains("hidden")&&camStream){
-      $("cam-status").textContent="> 車両検出を開始。車を中央付近に入れてください。";
+      sessionLog("車両検出を開始 — 車を中央付近に入れてください");
       startDetectLoop();
     }
   }).catch(function(){
     detector=null;detectorState="failed";setDetectorPill();
     if(!$("cam-modal").classList.contains("hidden")){
-      $("search-label").textContent="手動モード — 車を中央枠に入れて手動シャッター";
-      $("cam-status").textContent="> 検出モデルを読み込めませんでした。自動キャプチャはせず、中央枠＋手動シャッターで進めます。";
+      $("search-label").textContent="手動モード — 車を中央枠に入れてください";
+      sessionLog("検出モデルを使えないため手動モード — 中央枠に車を入れてください");
     }
   });
 }
@@ -1052,13 +1294,21 @@ function stopCamera(){
   var v=$("cam-video");if(v)v.srcObject=null;
   stopMatrix();
 }
+function stopSessionTimers(){
+  if(scanSession){
+    if(scanSession.timer)clearInterval(scanSession.timer);
+    if(scanSession.sampleTimer)clearInterval(scanSession.sampleTimer);
+    scanSession.timer=null;scanSession.sampleTimer=null;
+  }
+}
 function closeCamera(){
   scanGen++;camGen++;
+  stopSessionTimers();
   stopCamera();
   $("cam-modal").classList.add("hidden");
   $("scan-overlay").classList.add("hidden");
   $("cam-error").classList.add("hidden");
-  camPhoto=null;autoCapturing=false;previewMode=false;
+  previewMode=false;
 }
 function inIframe(){
   try{return window.self!==window.top;}catch(e){return true;}
@@ -1168,24 +1418,21 @@ function camFallback(err){
   showCamError(name,camErrorGuidance(name)+" 写真は端末内だけで処理し、外部に送信しません。",true);
   $("cam-status").textContent="> カメラ起動エラー: "+name+(inIframe()?"（埋め込み表示）":"");
   $("cam-shutter").disabled=true;
+  updateSessionUI();
   $("cam-tools").classList.add("hidden");
   $("search-label").textContent="ライブカメラ不可 — 対処手順か標準カメラ／アルバムへ";
 }
-function openLiveCamera(slot){openScanner(slot,false);}
-function openScanner(slot,full){
-  if(full)camQueue=["side","face"];
-  else{
-    camQueue=[slot];
-    var other=slot==="side"?"face":"side";
-    if(!state[other])camQueue.push(other);
-  }
-  camQueueIdx=0;camPhoto=null;autoCapturing=false;previewMode=false;scanGen++;
+function openLiveCamera(){openScanner();}
+function openScanner(){
+  previewMode=false;scanGen++;
+  stopSessionTimers();
+  scanSession=newScanSession();
   stopCamera(); /* 前回のストリームが残っていれば先に解放 */
   $("cam-modal").classList.remove("hidden");
   $("scan-overlay").classList.add("hidden");
   $("cam-error").classList.add("hidden");
   setDetectorPill();
-  setupStep();
+  setupSession();
   /* タップの文脈のまま、モデル読み込みより先にカメラを即起動する。
      検出モデルは映像が出てから並行読み込みする（startCameraStream内）。 */
   startCameraStream();
@@ -1248,11 +1495,9 @@ function onCameraStream(stream,gen){
     started=true;
     $("cam-error").classList.add("hidden");
     $("cam-shutter").disabled=false;
-    $("cam-status").textContent=detectorState==="ready"
-      ?"> 車両検出中。車を中央付近に入れてください。"
-      :"> ライブ映像ON。中央ガイド＋手動シャッターが使えます。検出モデルは並行読み込み中…";
     setupCamTools();
     startDetectLoop();
+    startScanSession(); /* 映像が来てから30秒セッション開始 */
     /* 映像が安定してから重い検出モデルを読み込む（カメラ起動をブロックしない） */
     setTimeout(function(){
       if(gen===camGen&&!$("cam-modal").classList.contains("hidden"))loadDetector();
@@ -1287,54 +1532,245 @@ function onCameraStream(stream,gen){
     $("cam-status").textContent="> 映像が届いていません。再試行できます。";
   },6000);
 }
-function setupStep(){
-  camSlot=camQueue[camQueueIdx];
-  stableCount=0;lastBbox=null;previewMode=false;camPhoto=null;autoCapturing=false;
-  var isSide=camSlot==="side";
-  $("cam-title").textContent="STEP "+(camQueueIdx+1)+" / "+camQueue.length+" — "+(isSide?"側面を中央に":"ケツか顔を中央に");
-  $("cam-guide").textContent=isSide
-    ?"車全体が中央付近に入るよう真横から。緑のホログラム枠が車を囲んでロックしたら自動で捉えます。"
-    :"エンブレム・バッジが大きく写る距離で、ケツ（後部）か顔（前面）を中央に。角度は下のボタンで訂正できます。";
-  var dots=$("step-dots").children;
-  for(var i=0;i<dots.length;i++)dots[i].className=i<=camQueueIdx?"on":"";
-  $("angle-toggle").classList.toggle("hidden",isSide);
-  if(!isSide&&!state.angle)state.angle="rear";
-  syncAngleButtons();
+function setupSession(){
+  stableCount=0;lastBbox=null;previewMode=false;
+  $("cam-title").textContent="SCANNING — 車の周りをゆっくり回って";
+  $("cam-guide").textContent="車を中央付近に映しながら、顔・側面・ケツなど色々な角度を見せてください。角度の決まりはありません。良いフレームを自動で集めます。";
   $("cam-video").classList.remove("hidden");
   $("cam-preview").classList.add("hidden");
   $("cam-shoot-actions").classList.remove("hidden");
-  $("cam-confirm-actions").classList.add("hidden");
   $("holo-box").classList.add("hidden");
   $("holo-box").classList.remove("locked");
   $("search-frame").classList.remove("hidden");
   $("search-label").textContent=detectorState==="failed"
-    ?"手動モード — 車を中央枠に入れて手動シャッター"
+    ?"手動モード — 車を中央枠に入れてください"
     :"車両を探索中 — 中央に車を入れて";
   $("cam-shutter").disabled=!($("cam-video").videoWidth&&camStream);
+  $("session-log").innerHTML="";
+  $("session-thumbs").innerHTML="";
   updateLockUI(0,"");
+  updateSessionUI();
+  sessionLog("スキャンセッション準備中 — カメラ映像が来たら"+Math.round(SCAN_SESSION_MS/1000)+"秒開始");
 }
-function syncAngleButtons(){
-  document.querySelectorAll("[data-cam-angle]").forEach(function(b){
-    b.setAttribute("aria-pressed",String(state.angle===b.getAttribute("data-cam-angle")));
-  });
-  document.querySelectorAll("[data-scan-angle]").forEach(function(b){
-    b.setAttribute("aria-pressed",String(state.angle===b.getAttribute("data-scan-angle")));
-  });
-  var cap=$("scan-face-caption");
-  if(cap)cap.textContent=(state.angle==="front"?"顔（前面）":"ケツ（後部）")+" — LOCKED";
+function sessionLog(line){
+  var box=$("session-log");if(!box)return;
+  var div=document.createElement("div");
+  div.textContent="> "+line;
+  box.appendChild(div);
+  while(box.children.length>4)box.removeChild(box.firstChild);
+  $("cam-status").textContent="> "+line;
 }
-document.querySelectorAll("[data-cam-angle]").forEach(function(b){
-  b.addEventListener("click",function(){
-    state.angle=b.getAttribute("data-cam-angle");
-    syncAngleButtons();syncChips();
+function sessionElapsed(){
+  if(!scanSession||!scanSession.startedAt)return 0;
+  return Math.min(scanSession.duration,Date.now()-scanSession.startedAt);
+}
+function updateSessionUI(){
+  var remainEl=$("session-remain"),capEl=$("session-captured"),fill=$("session-fill");
+  if(!remainEl)return;
+  var duration=scanSession?scanSession.duration:SCAN_SESSION_MS;
+  var elapsed=sessionElapsed();
+  var remain=Math.max(0,duration-elapsed);
+  remainEl.textContent="残り "+(remain/1000).toFixed(1)+"秒";
+  var n=scanSession?scanSession.frames.length:0;
+  capEl.textContent="CAPTURED "+n+" FRAMES";
+  fill.style.width=(duration?Math.round(elapsed/duration*100):0)+"%";
+  var finish=$("cam-finish");
+  finish.disabled=n===0;
+  finish.textContent=n?("スキャン終了して結果を見る（"+n+"フレーム）"):"スキャン終了して結果を見る";
+  $("cam-finish-hint").textContent=n
+    ?"今押すと保持した"+n+"フレームで判定します。続けるほど角度が増えて精度が上がります。"
+    :"フレームが集まると押せます。車を中央付近に。";
+}
+var SESSION_GUIDES=[
+  "フレーム取得中 — 車の周りをゆっくり回ってください",
+  "角度を変えてください — 顔・側面・ケツを映すと精度が上がります",
+  "エンブレム探索中 — 一度エンブレムやバッジに寄ってみてください",
+  "レジストリ照合準備中 — 似た角度ばかりにならないよう回り込んでください",
+  "フレーム取得中 — ライトやグリルが写る角度も有効です"
+];
+function startScanSession(){
+  if(!scanSession||scanSession.finished)return;
+  if(scanSession.startedAt)return; /* 二重開始防止（再試行時は既存セッション継続） */
+  scanSession.startedAt=Date.now();
+  sessionLog("スキャン開始 — "+Math.round(scanSession.duration/1000)+"秒間フレームを集めます");
+  sessionLog(SESSION_GUIDES[0]);
+  scanSession.guideIdx=0;
+  var gen=scanSession.gen;
+  scanSession.timer=setInterval(function(){
+    if(!scanSession||scanSession.gen!==gen||scanSession.finished)return;
+    updateSessionUI();
+    var elapsed=sessionElapsed();
+    var guideIdx=Math.min(SESSION_GUIDES.length-1,Math.floor(elapsed/6000));
+    var lost=detectorState==="ready"&&scanSession.lastBestAt&&Date.now()-scanSession.lastBestAt>3500;
+    if(lost&&elapsed>4000){
+      if(scanSession.guideIdx!==-99){
+        scanSession.guideIdx=-99;
+        sessionLog("車を見失いました — 車を画面中央付近に戻してください");
+      }
+    }else if(guideIdx!==scanSession.guideIdx){
+      scanSession.guideIdx=guideIdx;
+      sessionLog(SESSION_GUIDES[guideIdx]);
+    }
+    if(elapsed>=scanSession.duration){
+      finishScanSession(false);
+    }
+  },200);
+  scanSession.sampleTimer=setInterval(function(){
+    if(!scanSession||scanSession.gen!==gen||scanSession.finished)return;
+    maybeSampleFrame(false);
+  },450);
+  updateSessionUI();
+}
+function frameSignature(canvas){
+  try{
+    var w=12,h=9;
+    var c=document.createElement("canvas");c.width=w;c.height=h;
+    var ctx=c.getContext("2d");
+    ctx.drawImage(canvas,0,0,w,h);
+    var d=ctx.getImageData(0,0,w,h).data;
+    var sig=[],sum=0,i,g;
+    for(i=0;i<d.length;i+=4){
+      g=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+      sig.push(g);sum+=g;
+    }
+    var mean=sum/sig.length;
+    return sig.map(function(x){return x-mean;});
+  }catch(e){return null;}
+}
+function signatureDistance(a,b){
+  if(!a||!b||a.length!==b.length)return 1;
+  var sum=0;
+  for(var i=0;i<a.length;i++)sum+=Math.abs(a[i]-b[i]);
+  return sum/a.length;
+}
+function frameSharpness(canvas){
+  try{
+    var w=160,h=Math.max(1,Math.round(160*canvas.height/canvas.width));
+    var c=document.createElement("canvas");c.width=w;c.height=h;
+    var ctx=c.getContext("2d");
+    ctx.drawImage(canvas,0,0,w,h);
+    var d=ctx.getImageData(0,0,w,h).data;
+    var gray=new Float32Array(w*h),i,x,y;
+    for(i=0;i<w*h;i++)gray[i]=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];
+    var sum=0,count=0;
+    for(y=0;y<h;y++)for(x=1;x<w;x++){sum+=Math.abs(gray[y*w+x]-gray[y*w+x-1]);count++;}
+    return count?sum/count:0; /* 大きいほどシャープ */
+  }catch(e){return 8;}
+}
+function captureVideoCanvas(maxW){
+  var v=$("cam-video");
+  if(!camStream||!v.videoWidth)return null;
+  var scale=Math.min(1,(maxW||1280)/Math.max(v.videoWidth,v.videoHeight));
+  var canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(v.videoWidth*scale));
+  canvas.height=Math.max(1,Math.round(v.videoHeight*scale));
+  canvas.getContext("2d").drawImage(v,0,0,canvas.width,canvas.height);
+  return canvas;
+}
+/* ライブ映像からフレームをサンプリングし、中央・大きさ・ブレ・多様性で選別して保持する */
+function maybeSampleFrame(force){
+  if(!scanSession||scanSession.finished||!scanSession.startedAt)return false;
+  if($("cam-modal").classList.contains("hidden"))return false;
+  if(!$("scan-overlay").classList.contains("hidden"))return false;
+  var now=Date.now();
+  if(!force&&now-scanSession.lastSampleAt<800)return false;
+  var v=$("cam-video");
+  if(!camStream||!v.videoWidth)return false;
+  var best=scanSession.lastBest;
+  var bestFresh=best&&(now-scanSession.lastBestAt<1500);
+  var quality,bbox=null;
+  if(detectorState==="ready"){
+    if(!bestFresh){
+      if(force)sessionLog("車両が中央にありません — 車を中央付近に入れてください");
+      return false;
+    }
+    var dist=Math.sqrt(Math.pow(best.cx-0.5,2)+Math.pow(best.cy-0.5,2));
+    if(!force&&(dist>0.30||best.wR<0.26||best.hR<0.16))return false;
+    var sizeScore=1-Math.min(1,Math.abs(best.wR-0.72)/0.55);
+    var centerScore=1-Math.min(1,dist/0.42);
+    quality=0.34*best.pr.score+0.26*centerScore+0.24*sizeScore+0.16*Math.min(1,stableCount/LOCK_FRAMES);
+    bbox={x:Math.max(0,best.cx-best.wR/2),y:Math.max(0,best.cy-best.hR/2),w:Math.min(1,best.wR),h:Math.min(1,best.hR)};
+  }else{
+    quality=force?0.62:0.52; /* 検出なし: 中央枠前提の手動モード */
+  }
+  var canvas=captureVideoCanvas(1280);
+  if(!canvas)return false;
+  var sharp=frameSharpness(canvas);
+  if(!force&&sharp<3.2)return false; /* ブレ・真っ暗なフレームは捨てる */
+  quality=quality*0.82+Math.min(1,sharp/16)*0.18;
+  var sig=frameSignature(canvas);
+  var minDist=1;
+  scanSession.frames.forEach(function(f){
+    var d=signatureDistance(sig,f.signature);
+    if(f.bbox&&bbox)d+=Math.abs((f.bbox.w/Math.max(0.01,f.bbox.h))-(bbox.w/Math.max(0.01,bbox.h)))*0.03;
+    if(d<minDist)minDist=d;
   });
-});
-document.querySelectorAll("[data-scan-angle]").forEach(function(b){
-  b.addEventListener("click",function(){
-    state.angle=b.getAttribute("data-scan-angle");
-    syncAngleButtons();syncChips();
+  if(!force&&scanSession.frames.length>=3&&minDist<0.032){
+    return false; /* 似たフレームばかりにならないよう見送る */
+  }
+  var photo={
+    preview:canvas.toDataURL("image/jpeg",0.82),
+    canvas:canvas,source:"scan",quality:Math.max(0.05,Math.min(1,quality)),
+    bbox:bbox,signature:sig,capturedAt:now
+  };
+  if(scanSession.frames.length>=SESSION_MAX_FRAMES){
+    var worstIdx=0;
+    scanSession.frames.forEach(function(f,i){if(f.quality<scanSession.frames[worstIdx].quality)worstIdx=i;});
+    if(photo.quality<=scanSession.frames[worstIdx].quality+0.06&&!force)return false;
+    scanSession.frames.splice(worstIdx,1);
+  }
+  scanSession.frames.push(photo);
+  scanSession.lastSampleAt=now;
+  renderSessionThumbs();
+  updateSessionUI();
+  if(scanSession.frames.length===1||scanSession.frames.length%4===0){
+    sessionLog("CAPTURED "+scanSession.frames.length+" FRAMES — 角度を変えると精度が上がります");
+  }
+  return true;
+}
+function renderSessionThumbs(){
+  var box=$("session-thumbs");if(!box||!scanSession)return;
+  box.innerHTML="";
+  scanSession.frames.slice(-8).forEach(function(f){
+    var img=document.createElement("img");
+    img.src=f.preview;img.alt="保持したフレーム";
+    box.appendChild(img);
   });
-});
+}
+function finishScanSession(manual){
+  if(!scanSession||scanSession.finished)return;
+  var frames=scanSession.frames.slice();
+  if(!frames.length){
+    if(manual){
+      sessionLog("まだフレームがありません — 車を画面中央付近に入れてください");
+      updateSessionUI();
+      return;
+    }
+    /* 30秒たっても0枚: 結果は出さず、対処を案内して戻る */
+    scanSession.finished=true;
+    stopSessionTimers();
+    closeCamera();
+    showAlert("30秒のスキャンで車のフレームを保持できませんでした。車を画面中央付近に大きく映して再試行するか、標準カメラ／アルバムで1枚入れて判定してください。");
+    $("scan-area").classList.remove("hidden");
+    $("sticky-bar").classList.remove("hidden");
+    return;
+  }
+  scanSession.finished=true;
+  stopSessionTimers();
+  sessionLog((manual?"スキャン終了":"30秒満了")+" — "+frames.length+"フレームで照合を開始します");
+  if(navigator.vibrate)try{navigator.vibrate(40);}catch(e){}
+  addPhotos(frames,{ocr:false});
+  startScanAnalysis(frames.length);
+}
+function cancelScanSession(){
+  if(scanSession){
+    scanSession.finished=true;
+    scanSession.frames=[];
+  }
+  stopSessionTimers();
+  closeCamera();
+  showAlert("スキャンをキャンセルしました。保持していたフレームは破棄し、結果は表示していません。");
+}
 function updateLockUI(ratio,msg){
   var pct=Math.round(Math.max(0,Math.min(1,ratio))*100);
   $("lock-fill").style.width=pct+"%";
@@ -1349,7 +1785,7 @@ function startDetectLoop(){
   function tick(){
     if(gen!==detectGen)return;
     var v=$("cam-video");
-    var canDetect=detectorState==="ready"&&detector&&camStream&&v.videoWidth&&!previewMode&&!autoCapturing&&$("scan-overlay").classList.contains("hidden");
+    var canDetect=detectorState==="ready"&&detector&&camStream&&v.videoWidth&&!previewMode&&$("scan-overlay").classList.contains("hidden");
     if(!canDetect){detectTimer=setTimeout(tick,220);return;}
     detector.detect(v,12,0.45).then(function(preds){
       if(gen!==detectGen)return;
@@ -1360,8 +1796,9 @@ function startDetectLoop(){
       detectorState="failed";detector=null;setDetectorPill();
       $("holo-box").classList.add("hidden");
       $("search-frame").classList.remove("hidden");
-      $("search-label").textContent="手動モード — 車を中央枠に入れて手動シャッター";
-      updateLockUI(0,"検出でエラーが出たため手動モードに切り替えました。中央枠＋手動シャッターで進めてください。");
+      $("search-label").textContent="手動モード — 車を中央枠に入れてください";
+      sessionLog("検出でエラーが出たため手動モードに切り替えました。中央枠に車を入れてください");
+      updateLockUI(0,"");
     });
   }
   tick();
@@ -1382,11 +1819,13 @@ function handlePredictions(preds){
   });
   if(!best){
     stableCount=0;lastBbox=null;
+    if(scanSession)scanSession.lastBest=null;
     $("holo-box").classList.add("hidden");
     $("search-frame").classList.remove("hidden");
     updateLockUI(0,"車両を探索中… 車を画面中央付近に入れてください。");
     return;
   }
+  if(scanSession){scanSession.lastBest=best;scanSession.lastBestAt=Date.now();}
   var b=best.pr.bbox;
   var scale=Math.max(sw/v.videoWidth,sh/v.videoHeight);
   var ox=(sw-v.videoWidth*scale)/2,oy=(sh-v.videoHeight*scale)/2;
@@ -1399,76 +1838,30 @@ function handlePredictions(preds){
   var clsJa=best.pr.class==="truck"?"TRUCK":best.pr.class==="bus"?"BUS":"VEHICLE";
   $("holo-label").textContent=clsJa+" "+Math.round(best.pr.score*100)+"%"+(stableCount>0?" — LOCKING":"");
 
-  var minW=camSlot==="side"?0.42:0.30;
-  var centered=Math.abs(best.cx-0.5)<0.17&&Math.abs(best.cy-0.5)<0.20;
-  var bigEnough=best.wR>=minW&&best.wR<=0.995&&best.hR>=0.20;
+  var centered=Math.abs(best.cx-0.5)<0.20&&Math.abs(best.cy-0.5)<0.22;
+  var bigEnough=best.wR>=0.30&&best.wR<=0.995&&best.hR>=0.18;
   var moved=lastBbox?Math.sqrt(Math.pow(best.cx-lastBbox.cx,2)+Math.pow(best.cy-lastBbox.cy,2)):0;
   var sizeChange=lastBbox?Math.abs(best.wR-lastBbox.wR):0;
-  var stable=!lastBbox||(moved<0.05&&sizeChange<0.09);
+  var stable=!lastBbox||(moved<0.06&&sizeChange<0.10);
   lastBbox=best;
   if(centered&&bigEnough&&stable){
     stableCount++;
     if(stableCount>=LOCK_FRAMES){
       box.classList.add("locked");
       $("holo-label").textContent=clsJa+" "+Math.round(best.pr.score*100)+"% — LOCKED";
-      updateLockUI(1,"ロック完了 — "+(camSlot==="side"?"側面":(state.angle==="front"?"顔（前面）":"ケツ（後部）"))+"を捉えました。");
-      autoCapture(best.wR/Math.max(0.01,best.hR));
+      updateLockUI(1,"TARGET LOCK — 良いフレームを保持します。角度を変えて続けてください。");
+      maybeSampleFrame(false);
+      stableCount=Math.floor(LOCK_FRAMES/2); /* ロック表示を保ちつつ次の角度へ */
       return;
     }
-    updateLockUI(stableCount/LOCK_FRAMES,"車両を捉えています。そのまま静止してください…");
+    box.classList.remove("locked");
+    updateLockUI(stableCount/LOCK_FRAMES,"車両を捉えています。ゆっくり回りながら中央付近に保ってください…");
   }else{
+    box.classList.remove("locked");
     stableCount=Math.max(0,stableCount-2);
     if(!centered)updateLockUI(stableCount/LOCK_FRAMES,"車両を検出。画面の中央付近へ寄せてください。");
     else if(!bigEnough)updateLockUI(stableCount/LOCK_FRAMES,"車両を検出。もう少し寄るかズームして大きく映してください。");
     else updateLockUI(stableCount/LOCK_FRAMES,"動きが大きいためロックを待っています。ゆっくり構えてください。");
-  }
-}
-function captureFrame(aspect){
-  var v=$("cam-video");
-  if(!camStream||!v.videoWidth)return null;
-  var scale=Math.min(1,1920/Math.max(v.videoWidth,v.videoHeight));
-  var canvas=document.createElement("canvas");
-  canvas.width=Math.max(1,Math.round(v.videoWidth*scale));
-  canvas.height=Math.max(1,Math.round(v.videoHeight*scale));
-  canvas.getContext("2d").drawImage(v,0,0,canvas.width,canvas.height);
-  if(aspect)lastAspect[camSlot]=aspect;
-  else if(lastBbox)lastAspect[camSlot]=lastBbox.wR/Math.max(0.01,lastBbox.hR);
-  var flash=$("cam-flash");
-  flash.style.transition="none";flash.style.opacity="0.55";
-  requestAnimationFrame(function(){flash.style.transition="opacity .45s ease";flash.style.opacity="0";});
-  if(navigator.vibrate)try{navigator.vibrate(35);}catch(e){}
-  return {preview:canvas.toDataURL("image/jpeg",0.85),canvas:canvas};
-}
-function autoCapture(aspect){
-  if(autoCapturing)return;
-  var photo=captureFrame(aspect);
-  if(!photo)return;
-  autoCapturing=true;previewMode=true;
-  var img=$("cam-preview");img.src=photo.preview;img.classList.remove("hidden");
-  $("cam-video").classList.add("hidden");
-  $("cam-shoot-actions").classList.add("hidden");
-  $("cam-confirm-actions").classList.add("hidden");
-  setTimeout(function(){
-    if($("cam-modal").classList.contains("hidden"))return;
-    advance(photo);
-  },750);
-}
-function advance(photo){
-  var slot=camSlot;
-  setPhoto(slot,photo);
-  /* 側面の縦横比からシルエットを推定（未選択のときだけ・チップで訂正可） */
-  if(slot==="side"&&!state.sil&&lastAspect.side){
-    var a=lastAspect.side;
-    state.sil=a<2.0?"boxy":a<2.45?"tall":"sleek";
-    syncChips();
-  }
-  if(camQueueIdx<camQueue.length-1){
-    camQueueIdx++;
-    setupStep();
-    $("cam-status").textContent="> "+(slot==="side"?"側面":"ケツ／顔")+"を捉えました。次は"+(camSlot==="side"?"側面":"ケツか顔")+"を中央に入れてください。";
-    startDetectLoop();
-  }else{
-    startScanAnalysis();
   }
 }
 
@@ -1507,61 +1900,97 @@ function setScanProgress(pct){
   $("scan-bar-fill").style.width=pct+"%";
   $("scan-pct").textContent=pct+"%";
 }
-function startScanAnalysis(){
+function startScanAnalysis(sessionFrameCount){
   var gen=++scanGen;
   detectGen++;
+  stopSessionTimers();
   $("scan-overlay").classList.remove("hidden");
   $("scan-log").innerHTML="";
   setScanProgress(0);
-  if(state.side)$("scan-thumb-side").src=state.side.preview;
-  if(state.face)$("scan-thumb-face").src=state.face.preview;
-  syncAngleButtons();
+  var thumbs=$("scan-thumbs");
+  thumbs.innerHTML="";
+  state.photos.slice(-6).forEach(function(photo,i){
+    var fig=document.createElement("figure");
+    var img=document.createElement("img");
+    img.src=photo.preview;img.alt="照合に使うフレーム"+(i+1);
+    fig.appendChild(img);
+    var cap=document.createElement("figcaption");
+    cap.textContent="FRAME — LOCKED";
+    fig.appendChild(cap);
+    thumbs.appendChild(fig);
+  });
+  $("scan-frame-count").textContent="使用フレーム: 写真"+state.photos.length+"枚"+(sessionFrameCount?"（今回のセッションで"+sessionFrameCount+"フレーム保持）":"");
   startMatrix();
-  var progress=0,target=64;
+  var progress=0,target=30;
   var ticker=setInterval(function(){
     if(gen!==scanGen){clearInterval(ticker);return;}
-    if(progress<target)progress=Math.min(target,progress+1.6);
+    if(progress<target)progress=Math.min(target,progress+1.2);
     setScanProgress(progress);
   },90);
   function alive(){return gen===scanGen&&!$("cam-modal").classList.contains("hidden");}
-  scanLog("側面シルエットを解析中…"+(state.sil?"（推定: "+SIL_LABEL[state.sil]+"／訂正可）":""));
-  sleep(650).then(function(){
+  var aiResult=null,aiError=null;
+  scanLog("保持フレーム"+state.photos.length+"枚を統合中…");
+  sleep(450).then(function(){
     if(!alive())return;
-    scanLog(state.maker?"エンブレム形状を照合中…（"+state.maker+"）":"エンブレム形状を照合中…");
-    return sleep(650);
+    scanLog(state.maker?"エンブレム形状を照合中…（"+state.maker+"）":"エンブレム探索中…");
+    target=42;
+    return sleep(500);
   }).then(function(){
     if(!alive())return;
     scanLog("バッジ文字を読み取り中…（端末内OCR）");
-    var ocr=ocrPromises.face||ocrPromises.side||Promise.resolve(false);
-    return Promise.race([ocr,sleep(25000).then(function(){return "timeout";})]);
+    var ocr=runOCRMulti(state.photos.slice());
+    lastOcrPromise=ocr;
+    return Promise.race([ocr,sleep(30000).then(function(){return "timeout";})]);
   }).then(function(ocrResult){
     if(!alive())return;
-    if(ocrResult==="timeout")scanLog("バッジ読み取りが長いため、特徴照合を先に進めます");
+    if(ocrResult==="timeout")scanLog("バッジ読み取りが長いため、AI照合を先に進めます");
     else if($("badge-input").value.trim())scanLog("バッジ文字「"+$("badge-input").value.trim()+"」を検出");
-    else scanLog("バッジ文字は確定できず — 特徴で照合します");
-    target=88;
+    else scanLog("バッジ文字は確定できず — AIと特徴で照合します");
+    target=58;
+    scanLog("AIモデル準備中…（無料・ブラウザ内／写真は送信しません）");
+    var aiPromise=runAIIdentification(state.photos.slice(),function(line){
+      if(alive())scanLog(line);
+    });
+    return Promise.race([
+      aiPromise.then(function(r){return {ok:true,result:r};},function(e){return {ok:false,error:e};}),
+      sleep(180000).then(function(){return {ok:false,timeout:true};})
+    ]);
+  }).then(function(aiOutcome){
+    if(!alive())return;
+    if(aiOutcome&&aiOutcome.ok){
+      aiResult=aiOutcome.result;
+      var topAi=aiResult.top[0];
+      scanLog("AI照合完了 — 最有力は "+topAi.car.maker+" "+topAi.car.model+"（類似度 "+topAi.sim.toFixed(3)+"）");
+    }else{
+      aiError=aiOutcome&&aiOutcome.timeout
+        ?"AIモデルの読み込み・照合に時間がかかりすぎたため、特徴判定へ切り替えました（読み込みは裏で続くので、次回は速くなることがあります）。"
+        :"AIモデルを読み込めなかったため、特徴判定へ切り替えました（オフライン・通信制限・端末メモリ不足などが原因のことがあります）。";
+      scanLog("AI照合は使えませんでした — 特徴判定へフォールバックします");
+    }
+    target=90;
     scanLog("レジストリ内を検索中…（収録"+CARS.length+"車種）");
-    return sleep(800);
+    return sleep(650);
   }).then(function(){
     if(!alive())return;
     scanLog("結果を照合中…");
     target=100;
-    return sleep(700);
+    return sleep(550);
   }).then(function(){
     if(!alive())return;
     clearInterval(ticker);
     setScanProgress(100);
     scanLog("照合完了");
-    return sleep(450);
+    return sleep(420);
   }).then(function(){
     if(!alive())return;
     closeCamera();
-    if(answeredCount()>0){
-      identify();
+    if(aiResult||answeredCount()>0){
+      identify({aiResult:aiResult,aiError:aiError,sessionFrameCount:sessionFrameCount||0});
     }else{
-      showAlert("スキャンは完了しましたが、バッジ文字が読めず特徴も未選択のため候補を出せません。STEP 3でエンブレム・ボディタイプ・ナンバーの色などを2〜3個選ぶと照合できます。");
+      showAlert("スキャンは完了しましたが、"+(aiError?aiError+" ":"")+"バッジ文字も読めず特徴も未選択のため候補を出せません。写真は保持しているので、エンブレム・ボディタイプ・ナンバーの色などを2〜3個選ぶか、通信できる場所でAI照合を再試行してください。");
       $("scan-area").classList.remove("hidden");
       $("sticky-bar").classList.remove("hidden");
+      renderPhotoGrid();
       $("chips-maker").scrollIntoView({behavior:"smooth",block:"center"});
     }
   });
@@ -1570,9 +1999,10 @@ $("scan-cancel").addEventListener("click",function(){
   closeCamera();
   $("scan-area").classList.remove("hidden");
   $("sticky-bar").classList.remove("hidden");
+  showAlert("照合をやめました。保持した写真は残っているので、特徴を選んで判定できます。");
   $("chips-maker").scrollIntoView({behavior:"smooth",block:"center"});
 });
-$("scanner-launch").addEventListener("click",function(){openScanner("side",true);});
+$("scanner-launch").addEventListener("click",function(){openScanner();});
 
 /* ---- 手動操作・フォールバック ---- */
 function setupCamTools(){
@@ -1614,34 +2044,20 @@ $("cam-torch").addEventListener("click",function(){
   });
 });
 $("cam-shutter").addEventListener("click",function(){
-  var photo=captureFrame(null);
-  if(!photo){$("cam-status").textContent="> カメラ映像がまだ来ていません。少し待つか、標準カメラを使ってください。";return;}
-  camPhoto=photo;previewMode=true;
-  var img=$("cam-preview");img.src=photo.preview;img.classList.remove("hidden");
-  $("cam-video").classList.add("hidden");
-  $("holo-box").classList.add("hidden");
-  $("search-frame").classList.add("hidden");
-  $("cam-shoot-actions").classList.add("hidden");
-  $("cam-confirm-actions").classList.remove("hidden");
-  $("cam-status").textContent="> "+(camSlot==="side"?"側面":(state.angle==="front"?"顔（前面）":"ケツ（後部）"))+"として捉えます。角度が違えば撮り直すか、前の画面で訂正してください。";
+  if(!scanSession||scanSession.finished){sessionLog("セッションが始まっていません — カメラ映像を待ってください");return;}
+  if(!scanSession.startedAt)startScanSession();
+  if(maybeSampleFrame(true)){
+    sessionLog("手動でフレームを追加しました — CAPTURED "+scanSession.frames.length+" FRAMES");
+  }else{
+    sessionLog("フレームを追加できませんでした — 車を中央付近に大きく映してください");
+  }
 });
-$("cam-retake").addEventListener("click",function(){
-  setupStep();
-  $("cam-status").textContent="> もう一度、車を中央に入れてください。";
-  startDetectLoop();
+$("cam-finish").addEventListener("click",function(){finishScanSession(true);});
+$("cam-cancel-session").addEventListener("click",cancelScanSession);
+$("cam-close").addEventListener("click",function(){
+  if(scanSession&&!scanSession.finished&&$("scan-overlay").classList.contains("hidden"))cancelScanSession();
+  else closeCamera();
 });
-$("cam-retake-step").addEventListener("click",function(){
-  if(camQueueIdx>0)camQueueIdx--;
-  setupStep();
-  $("cam-status").textContent="> 撮り直し: "+(camSlot==="side"?"側面":"ケツか顔")+"を中央に入れてください。";
-  startDetectLoop();
-});
-$("cam-use").addEventListener("click",function(){
-  if(!camPhoto)return;
-  var photo=camPhoto;camPhoto=null;
-  advance(photo);
-});
-$("cam-close").addEventListener("click",closeCamera);
 $("cam-retry").addEventListener("click",function(){
   var v=$("cam-video");
   if(camStream&&v.srcObject&&v.paused){
@@ -1651,6 +2067,8 @@ $("cam-retry").addEventListener("click",function(){
     if(pr&&pr.catch)pr.catch(function(){stopCamera();startCameraStream();});
   }else{
     stopCamera();
+    if(scanSession&&scanSession.finished)scanSession=newScanSession();
+    setupSession();
     startCameraStream();
   }
 });
@@ -1659,18 +2077,280 @@ $("cam-video").addEventListener("click",function(){
   if(camStream&&v.paused){var pr;try{pr=v.play();}catch(e){}if(pr&&pr.catch)pr.catch(function(){});}
 });
 $("cam-fallback-native").addEventListener("click",function(){
-  var slot=camSlot;closeCamera();pendingSlot=slot;$("file-cam").click();
+  stopSessionTimers();closeCamera();$("file-cam").click();
 });
 $("cam-error-native").addEventListener("click",function(){
-  var slot=camSlot;closeCamera();pendingSlot=slot;$("file-cam").click();
+  stopSessionTimers();closeCamera();$("file-cam").click();
 });
 $("cam-error-album").addEventListener("click",function(){
-  var slot=camSlot;closeCamera();pendingSlot=slot;$("file-album").click();
+  stopSessionTimers();closeCamera();$("file-album").click();
 });
 $("cam-fallback-album").addEventListener("click",function(){
-  var slot=camSlot;closeCamera();pendingSlot=slot;$("file-album").click();
+  stopSessionTimers();closeCamera();$("file-album").click();
 });
 window.addEventListener("pagehide",stopCamera);
+
+/* ================= 無料ブラウザ内AI（MobileCLIP / CLIP系ゼロショット照合） =================
+   外部AI API・APIキー・課金は使わない。Transformers.js（CDN）で
+   Xenova/mobileclip_s0（vision fp16 + text q8、初回約66MB）を遅延読み込みし、
+   写真と収録400車種の英語ラベルを端末内で照合する。写真は外部送信しない。
+   モデルはブラウザキャッシュ（Transformers.js標準）で2回目以降速くなる。 */
+var AI_MODEL_ID="Xenova/mobileclip_s0";
+var AI_LIB_URL="https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2/dist/transformers.min.js";
+var AI_MAX_PHOTOS=12;
+var aiState={status:"idle",promise:null,lib:null,tokenizer:null,processor:null,
+  textModel:null,visionModel:null,textEmbeds:null,textDim:0,labels:null,lastProgressPct:-1};
+var MAKER_EN={
+  "トヨタ":"Toyota","ホンダ":"Honda","日産":"Nissan","マツダ":"Mazda","スバル":"Subaru",
+  "スズキ":"Suzuki","ダイハツ":"Daihatsu","三菱":"Mitsubishi","レクサス":"Lexus","テスラ":"Tesla",
+  "フォルクスワーゲン":"Volkswagen","BMW":"BMW","メルセデス・ベンツ":"Mercedes-Benz",
+  "アウディ":"Audi","MINI":"MINI","フィアット":"Fiat","ジープ":"Jeep","ポルシェ":"Porsche",
+  "ランドローバー":"Land Rover","ボルボ":"Volvo","プジョー":"Peugeot","ベントレー":"Bentley",
+  "ルノー":"Renault","アルファロメオ":"Alfa Romeo","マセラティ":"Maserati",
+  "ランボルギーニ":"Lamborghini","フェラーリ":"Ferrari","ロールス・ロイス":"Rolls-Royce",
+  "ヒョンデ":"Hyundai","BYD":"BYD","シトロエン":"Citroen","フォード":"Ford",
+  "シボレー":"Chevrolet","いすゞ":"Isuzu","ジャガー":"Jaguar","アストンマーティン":"Aston Martin",
+  "マクラーレン":"McLaren","ロータス":"Lotus","DS":"DS Automobiles","アバルト":"Abarth",
+  "ポールスター":"Polestar","キャデラック":"Cadillac","ダッジ":"Dodge","キア":"Kia"
+};
+var MODEL_EN_OVERRIDE={
+  "トヨタ ランドクルーザー250":"Land Cruiser 250","トヨタ ランドクルーザー300":"Land Cruiser 300",
+  "トヨタ ランドクルーザープラド":"Land Cruiser Prado","トヨタ JPNタクシー":"JPN Taxi",
+  "トヨタ GRヤリス":"GR Yaris","ホンダ ステップワゴン":"Step WGN",
+  "日産 フェアレディZ":"Fairlady Z","マツダ マツダ3":"Mazda3","マツダ マツダ2":"Mazda2",
+  "スバル レガシィ アウトバック":"Legacy Outback","スズキ ワゴンR":"Wagon R",
+  "スズキ ワゴンR スマイル":"Wagon R Smile","ダイハツ ムーヴ キャンバス":"Move Canbus",
+  "ダイハツ ミライース":"Mira e:S","ダイハツ ハイゼット カーゴ":"Hijet Cargo",
+  "三菱 デリカD:5":"Delica D:5","三菱 eKワゴン":"eK Wagon","マツダ フレアワゴン":"Flair Wagon",
+  "スバル WRX S4":"WRX S4","BMW 3シリーズ":"3 Series","BMW 5シリーズ":"5 Series",
+  "BMW 1シリーズ":"1 Series","BMW 4シリーズ":"4 Series",
+  "メルセデス・ベンツ Cクラス":"C-Class","メルセデス・ベンツ Eクラス":"E-Class",
+  "メルセデス・ベンツ Sクラス":"S-Class","メルセデス・ベンツ Aクラス":"A-Class",
+  "メルセデス・ベンツ Gクラス":"G-Class","メルセデス・ベンツ Vクラス":"V-Class",
+  "ランドローバー レンジローバー イヴォーク":"Range Rover Evoque",
+  "ランドローバー レンジローバー ヴェラール":"Range Rover Velar",
+  "ポルシェ 718ケイマン":"718 Cayman","MINI クーパー":"Cooper",
+  "テスラ モデル3":"Model 3","テスラ モデルY":"Model Y","テスラ モデルX":"Model X","テスラ モデルS":"Model S",
+  "BMW 2シリーズ":"2 Series","BMW 6シリーズ":"6 Series","BMW 7シリーズ":"7 Series","BMW 8シリーズ":"8 Series",
+  "トヨタ bB":"bB","日産 NV200バネット":"NV200 Vanette","スズキ SX4 S-CROSS":"SX4 S-Cross",
+  "ヒョンデ KONA":"Kona","ヒョンデ IONIQ 6":"Ioniq 6","BYD ATTO 3":"Atto 3"
+};
+var BODY_EN={
+  kei:"Japanese kei car",compact:"compact hatchback",sedan:"sedan",coupe:"coupe",
+  sports:"sports car",suv:"SUV",minivan:"minivan",wagon:"station wagon",
+  open:"convertible roadster",van:"boxy van",pickup:"pickup truck"
+};
+function prettyBadgeName(badge){
+  return String(badge||"").split(/\s+/).map(function(word){
+    if(!word)return word;
+    if(/[0-9]/.test(word)||word.length<=3)return word.toUpperCase();
+    if(word.indexOf("-")!==-1){
+      return word.split("-").map(function(part){
+        return part.length<=2?part.toUpperCase():part.charAt(0).toUpperCase()+part.slice(1).toLowerCase();
+      }).join("-");
+    }
+    return word.charAt(0).toUpperCase()+word.slice(1).toLowerCase();
+  }).join(" ");
+}
+function carEnglishName(car){
+  var key=car.maker+" "+car.model;
+  var maker=MAKER_EN[car.maker]||car.maker;
+  var model=MODEL_EN_OVERRIDE[key]||prettyBadgeName(car.badge&&car.badge[0]);
+  return maker+" "+model;
+}
+function carAiLabel(car){
+  return "a photo of a "+carEnglishName(car)+", a "+(BODY_EN[car.body]||"car");
+}
+var AI_ANGLE_PROMPTS=[
+  {label:"側面",prompt:"a side profile view of a car"},
+  {label:"前面",prompt:"a front view of a car showing the grille and headlights"},
+  {label:"後部",prompt:"a rear view of a car showing the taillights"},
+  {label:"斜め",prompt:"a three-quarter diagonal view of a car"}
+];
+function aiAllLabels(){
+  return CARS.map(carAiLabel).concat(AI_ANGLE_PROMPTS.map(function(a){return a.prompt;}));
+}
+function normalizeVectorInPlace(arr,offset,dim){
+  var sum=0,i;
+  for(i=0;i<dim;i++)sum+=arr[offset+i]*arr[offset+i];
+  var norm=Math.sqrt(sum)||1;
+  for(i=0;i<dim;i++)arr[offset+i]/=norm;
+}
+function loadAI(onLog){
+  if(aiState.status==="ready")return Promise.resolve(aiState);
+  if(aiState.promise)return aiState.promise;
+  aiState.status="loading";
+  aiState.lastProgressPct=-1;
+  var progressFiles={};
+  function progressCallback(info){
+    if(!info||!onLog)return;
+    if(info.status==="progress"&&info.file){
+      progressFiles[info.file]={loaded:info.loaded||0,total:info.total||0};
+      var loaded=0,total=0;
+      Object.keys(progressFiles).forEach(function(k){
+        loaded+=progressFiles[k].loaded;total+=progressFiles[k].total;
+      });
+      if(total>0){
+        var pct=Math.floor(loaded/total*100);
+        if(pct>=aiState.lastProgressPct+10||pct>=100){
+          aiState.lastProgressPct=pct;
+          onLog("AIモデル読み込み中… "+pct+"%（初回のみ・次回はキャッシュ）");
+        }
+      }
+    }
+  }
+  aiState.promise=(async function(){
+    if(onLog)onLog("AIライブラリ読み込み中…（Transformers.js）");
+    var lib=await import(AI_LIB_URL);
+    aiState.lib=lib;
+    if(lib.env){
+      lib.env.allowLocalModels=false;
+      if(lib.env.backends&&lib.env.backends.onnx&&lib.env.backends.onnx.wasm){
+        try{
+          lib.env.backends.onnx.wasm.numThreads=window.crossOriginIsolated
+            ?Math.min(4,navigator.hardwareConcurrency||2):1;
+        }catch(e){}
+      }
+    }
+    if(onLog)onLog("AIモデル読み込み中…（MobileCLIP・初回約66MB）");
+    var parts=await Promise.all([
+      lib.AutoTokenizer.from_pretrained(AI_MODEL_ID,{progress_callback:progressCallback}),
+      lib.AutoProcessor.from_pretrained(AI_MODEL_ID,{progress_callback:progressCallback}),
+      lib.CLIPTextModelWithProjection.from_pretrained(AI_MODEL_ID,{dtype:"q8",progress_callback:progressCallback}),
+      lib.CLIPVisionModelWithProjection.from_pretrained(AI_MODEL_ID,{dtype:"fp16",progress_callback:progressCallback})
+    ]);
+    aiState.tokenizer=parts[0];aiState.processor=parts[1];
+    aiState.textModel=parts[2];aiState.visionModel=parts[3];
+    if(onLog)onLog("収録"+CARS.length+"車種のラベルをAIに登録中…");
+    var labels=aiAllLabels();
+    aiState.labels=labels;
+    /* テキスト埋め込みはラベル内容のハッシュをキーにブラウザキャッシュへ保存し、
+       2回目以降は400ラベル分の計算を省く（写真・個人データは保存しない） */
+    var labelHash=0,labelText=labels.join("\n");
+    for(var hi=0;hi<labelText.length;hi++)labelHash=((labelHash*31)+labelText.charCodeAt(hi))>>>0;
+    var embedCacheKey="https://car-scan.local/ai-embeddings/"+AI_MODEL_ID+"/"+labels.length+"-"+labelHash.toString(16)+".bin";
+    var dim=512,embeds=null;
+    try{
+      if(window.caches){
+        var cache=await caches.open("car-scan-ai-embeddings-v1");
+        var cached=await cache.match(embedCacheKey);
+        if(cached){
+          var buf=await cached.arrayBuffer();
+          if(buf.byteLength===labels.length*dim*4){
+            embeds=new Float32Array(buf);
+            if(onLog)onLog("AIラベル埋め込みをキャッシュから読み込みました（"+labels.length+"件）");
+          }
+        }
+      }
+    }catch(e){embeds=null;}
+    if(!embeds){
+      embeds=new Float32Array(labels.length*dim);
+      for(var start=0;start<labels.length;start+=25){
+        var chunk=labels.slice(start,start+25);
+        var inputs=aiState.tokenizer(chunk,{padding:"max_length",truncation:true});
+        var out=await aiState.textModel(inputs);
+        var tensor=out.text_embeds;
+        dim=tensor.dims[1];
+        if(embeds.length!==labels.length*dim)embeds=new Float32Array(labels.length*dim);
+        embeds.set(tensor.data,start*dim);
+        for(var r=0;r<chunk.length;r++)normalizeVectorInPlace(embeds,(start+r)*dim,dim);
+        if(onLog&&(start%100===0))onLog("AIラベル登録中… "+Math.min(labels.length,start+25)+" / "+labels.length);
+      }
+      try{
+        if(window.caches){
+          var cache2=await caches.open("car-scan-ai-embeddings-v1");
+          await cache2.put(embedCacheKey,new Response(new Blob([embeds.buffer],{type:"application/octet-stream"})));
+        }
+      }catch(e){/* キャッシュできなくても照合は続ける */}
+    }
+    aiState.textEmbeds=embeds;
+    aiState.textDim=dim;
+    aiState.status="ready";
+    if(onLog)onLog("AIモデル準備完了 — 照合を開始します");
+    return aiState;
+  })().catch(function(err){
+    aiState.status="failed";
+    aiState.promise=null; /* 次回再試行できるようにする */
+    throw err;
+  });
+  return aiState.promise;
+}
+function aiCropCanvas(photo){
+  var src=photo.canvas;
+  if(!photo.bbox)return src;
+  var b=photo.bbox;
+  var mx=b.w*0.10,my=b.h*0.14;
+  var x0=Math.max(0,Math.floor((b.x-mx)*src.width));
+  var y0=Math.max(0,Math.floor((b.y-my)*src.height));
+  var x1=Math.min(src.width,Math.ceil((b.x+b.w+mx)*src.width));
+  var y1=Math.min(src.height,Math.ceil((b.y+b.h+my)*src.height));
+  if(x1-x0<40||y1-y0<40)return src;
+  var canvas=document.createElement("canvas");
+  canvas.width=x1-x0;canvas.height=y1-y0;
+  canvas.getContext("2d").drawImage(src,x0,y0,canvas.width,canvas.height,0,0,canvas.width,canvas.height);
+  return canvas;
+}
+function selectAiPhotos(photos){
+  if(photos.length<=AI_MAX_PHOTOS)return photos.slice();
+  var byQuality=photos.slice().sort(function(a,b){return (b.quality||0)-(a.quality||0);}).slice(0,16);
+  byQuality.sort(function(a,b){return photos.indexOf(a)-photos.indexOf(b);});
+  var picked=[];
+  for(var i=0;i<AI_MAX_PHOTOS;i++){
+    picked.push(byQuality[Math.floor(i*byQuality.length/AI_MAX_PHOTOS)]);
+  }
+  return picked;
+}
+/* 写真（複数可）を400車種ラベルと照合し、車種ごとの平均類似度を返す */
+async function runAIIdentification(photos,onLog){
+  if(!photos||!photos.length)throw new Error("no photos");
+  await loadAI(onLog);
+  var used=selectAiPhotos(photos);
+  var dim=aiState.textDim;
+  var simSum=new Float64Array(CARS.length);
+  var weightSum=0;
+  for(var p=0;p<used.length;p++){
+    var photo=used[p];
+    if(onLog)onLog("AI照合中… フレーム "+(p+1)+" / "+used.length);
+    var image=aiState.lib.RawImage.fromCanvas(aiCropCanvas(photo));
+    var inputs=await aiState.processor(image);
+    var out=await aiState.visionModel(inputs);
+    var vec=Float32Array.from(out.image_embeds.data);
+    normalizeVectorInPlace(vec,0,dim);
+    var weight=0.65+0.7*Math.max(0,Math.min(1,photo.quality||0.55));
+    weightSum+=weight;
+    for(var c=0;c<CARS.length;c++){
+      var dot=0,base=c*dim;
+      for(var d=0;d<dim;d++)dot+=vec[d]*aiState.textEmbeds[base+d];
+      simSum[c]+=dot*weight;
+    }
+    /* 角度推定（必須条件にはしない・表示用） */
+    var angleSims=AI_ANGLE_PROMPTS.map(function(a,ai){
+      var dot2=0,base2=(CARS.length+ai)*dim;
+      for(var d2=0;d2<dim;d2++)dot2+=vec[d2]*aiState.textEmbeds[base2+d2];
+      return {label:a.label,sim:dot2};
+    }).sort(function(x,y){return y.sim-x.sim;});
+    if(angleSims[0].sim-angleSims[1].sim>0.008)photo.angleEst=angleSims[0].label;
+  }
+  var sims=Array.prototype.map.call(simSum,function(v){return v/Math.max(0.0001,weightSum);});
+  var order=sims.map(function(sim,i){return {idx:i,sim:sim};})
+    .sort(function(a,b){return b.sim-a.sim;});
+  var rankByIdx={},sortedSims=order.map(function(o){return o.sim;});
+  order.forEach(function(o,i){rankByIdx[o.idx]=i+1;});
+  var median=sortedSims[Math.floor(sortedSims.length/2)];
+  var points=sims.map(function(sim){
+    return Math.max(-8,Math.min(34,(sim-median)*260));
+  });
+  renderPhotoGrid();
+  return {
+    model:"MobileCLIP（CLIP系・ブラウザ内）",
+    framesUsed:used.length,
+    photosTotal:photos.length,
+    sims:sims,points:points,rankByIdx:rankByIdx,median:median,
+    top:order.slice(0,5).map(function(o){
+      return {car:CARS[o.idx],idx:o.idx,sim:o.sim,rank:rankByIdx[o.idx],points:points[o.idx]};
+    })
+  };
+}
 
 /* ================= OCR（バッジ文字の自動読み取り） ================= */
 var ocrRunId=0,ocrWorkerPromise=null;
@@ -1803,11 +2483,35 @@ function showOcrSuggestions(matches,rawTokens){
   });
   return items.length;
 }
-function runOCR(photo,slot){
+function finishOcr(allText,status,resolveOcr){
+  var matches=matchBadgeTokens(allText);
+  var rawTokens=(allText.toUpperCase().match(/[A-Z0-9][A-Z0-9\-]{2,}/g)||[])
+    .filter(function(t,i,a){return a.indexOf(t)===i;});
+  if(matches.length){
+    var top=matches[0];
+    showOcrSuggestions(matches,rawTokens);
+    if(top.score>=88&&!$("badge-input").value.trim()){
+      $("badge-input").value=top.badge;
+      updateFeatureCount();
+    }
+    status.innerHTML="写真から「<b>"+esc(top.badge)+"</b>」らしい文字を読み取りました（"+esc(top.car.maker)+" "+esc(top.car.model)+"のバッジ候補）。違っていたら入力欄で修正するか、下の候補から選び直してください。";
+    $("ocr-recovery").classList.add("hidden");
+  }else{
+    var shown=showOcrSuggestions([],rawTokens);
+    status.textContent=shown
+      ?"車名らしい文字は確定できませんでした。読み取れた文字を下に出したので、近いものがあればタップ、無ければ手入力か特徴だけで候補を見てください。"
+      :"バッジ文字は自動で読み取れませんでした（小さい・斜め・逆光だと苦手です）。失敗で終わりではありません。下の方法で候補まで進めます。";
+    $("ocr-recovery").classList.remove("hidden");
+  }
+  resolveOcr(true);
+}
+/* 複数フレーム／写真からバッジを読む。1枚なら6方式、複数なら品質の良い最大4枚×2方式 */
+function runOCRMulti(photos){
   var status=$("ocr-status");
   var runId=++ocrRunId;
   var resolveOcr=null;
   var ocrDone=new Promise(function(res){resolveOcr=res;});
+  if(!photos||!photos.length){resolveOcr(false);return ocrDone;}
   $("ocr-recovery").classList.add("hidden");
   if(typeof Tesseract==="undefined"){
     status.textContent="自動読み取りの準備がまだできていないか、読み込めませんでした。バッジ文字は手入力するか、特徴だけで候補を見てください。";
@@ -1815,62 +2519,44 @@ function runOCR(photo,slot){
     resolveOcr(false);
     return ocrDone;
   }
-  /* バッジはケツの下半分・左右にあることが多いので、領域を変えて複数回読む */
-  var variants=[
-    [0.05,0.35,0.95,1.0,"contrast"],
-    [0.10,0.45,0.90,0.98,"threshold"],
-    [0.10,0.45,0.90,0.98,"invert"],
-    [0,0.15,1,0.90,"contrast"],
-    [0,0,1,1,"threshold"],
-    [0.15,0.30,0.85,0.85,"contrast"]
-  ];
-  var allText="",idx=0;
-  status.textContent="写真からバッジ文字を読み取っています…（拡大・コントラスト調整など複数方式で端末内処理します）";
-  function step(){
-    if(runId!==ocrRunId)return;
-    if(idx>=variants.length){finish();return;}
-    var v=variants[idx++];
-    status.textContent="バッジ文字を読み取り中…（"+idx+" / "+variants.length+"方式目）";
-    var canvas;
-    try{canvas=makeOcrVariant(photo.canvas,v[0],v[1],v[2],v[3],v[4]);}
-    catch(e){step();return;}
-    ocrRecognize(canvas).then(function(res){
-      if(runId!==ocrRunId)return;
-      allText+=" "+((res&&res.data&&res.data.text)||"");
-      var matches=matchBadgeTokens(allText);
-      if(matches.length&&matches[0].score>=100){finish();return;}
-      step();
-    }).catch(function(){
-      if(runId!==ocrRunId)return;
-      step();
+  var targets=photos.slice().sort(function(a,b){return (b.quality||0)-(a.quality||0);}).slice(0,4);
+  var jobs=[];
+  if(photos.length===1){
+    [[0.05,0.35,0.95,1.0,"contrast"],[0.10,0.45,0.90,0.98,"threshold"],
+     [0.10,0.45,0.90,0.98,"invert"],[0,0.15,1,0.90,"contrast"],
+     [0,0,1,1,"threshold"],[0.15,0.30,0.85,0.85,"contrast"]]
+     .forEach(function(v){jobs.push({photo:photos[0],variant:v});});
+  }else{
+    targets.forEach(function(photo){
+      jobs.push({photo:photo,variant:[0.05,0.35,0.95,1.0,"contrast"]});
+      jobs.push({photo:photo,variant:[0.10,0.45,0.90,0.98,"threshold"]});
     });
   }
-  function finish(){
+  var allText="",idx=0;
+  status.textContent="写真"+photos.length+"枚からバッジ文字を読み取っています…（端末内OCR）";
+  function step(){
     if(runId!==ocrRunId){resolveOcr(false);return;}
-    var matches=matchBadgeTokens(allText);
-    var rawTokens=(allText.toUpperCase().match(/[A-Z0-9][A-Z0-9\-]{2,}/g)||[])
-      .filter(function(t,i,a){return a.indexOf(t)===i;});
-    if(matches.length){
-      var top=matches[0];
-      showOcrSuggestions(matches,rawTokens);
-      if(top.score>=88&&!$("badge-input").value.trim()){
-        $("badge-input").value=top.badge;
-        updateFeatureCount();
-      }
-      status.innerHTML="写真から「<b>"+esc(top.badge)+"</b>」らしい文字を読み取りました（"+esc(top.car.maker)+" "+esc(top.car.model)+"のバッジ候補）。違っていたら入力欄で修正するか、下の候補から選び直してください。";
-      $("ocr-recovery").classList.add("hidden");
-    }else{
-      var shown=showOcrSuggestions([],rawTokens);
-      status.textContent=shown
-        ?"車名らしい文字は確定できませんでした。読み取れた文字を下に出したので、近いものがあればタップ、無ければ手入力か特徴だけで候補を見てください。"
-        :"バッジ文字は自動で読み取れませんでした（小さい・斜め・逆光だと苦手です）。失敗で終わりではありません。下の方法で候補まで進めます。";
-      $("ocr-recovery").classList.remove("hidden");
-    }
-    resolveOcr(true);
+    if(idx>=jobs.length){finishOcr(allText,status,resolveOcr);return;}
+    var job=jobs[idx++];
+    status.textContent="バッジ文字を読み取り中…（"+idx+" / "+jobs.length+"方式目）";
+    var canvas;
+    try{canvas=makeOcrVariant(job.photo.canvas,job.variant[0],job.variant[1],job.variant[2],job.variant[3],job.variant[4]);}
+    catch(e){step();return;}
+    ocrRecognize(canvas).then(function(res){
+      if(runId!==ocrRunId){resolveOcr(false);return;}
+      allText+=" "+((res&&res.data&&res.data.text)||"");
+      var matches=matchBadgeTokens(allText);
+      if(matches.length&&matches[0].score>=100){finishOcr(allText,status,resolveOcr);return;}
+      step();
+    }).catch(function(){
+      if(runId!==ocrRunId){resolveOcr(false);return;}
+      step();
+    });
   }
   step();
   return ocrDone;
 }
+function runOCR(photo){return runOCRMulti([photo]);}
 
 /* ================= 照合 ================= */
 /* 特徴の補助判定: スライドドア／ナンバー色／大きさ／表記ゆれ */
@@ -1880,7 +2566,10 @@ var SLIDE_MODELS={"トヨタ アルファード":1,"トヨタ ヴェルファイ
 "スズキ スペーシア":1,"スズキ ソリオ":1,"スズキ エブリイ":1,"スズキ ワゴンR スマイル":1,
 "ダイハツ タント":1,"ダイハツ ムーヴ キャンバス":1,"ダイハツ ムーヴ":1,"ダイハツ トール":1,"ダイハツ アトレー":1,"ダイハツ ハイゼット カーゴ":1,
 "三菱 デリカD:5":1,"三菱 デリカミニ":1,"スバル シフォン":1,"マツダ フレアワゴン":1,
-"レクサス LM":1,"メルセデス・ベンツ Vクラス":1,"ルノー カングー":1,"シトロエン ベルランゴ":1};
+"レクサス LM":1,"メルセデス・ベンツ Vクラス":1,"ルノー カングー":1,"シトロエン ベルランゴ":1,
+"トヨタ エスティマ":1,"トヨタ ポルテ":1,"トヨタ レジアスエース":1,"トヨタ グランエース":1,
+"ホンダ エリシオン":1,"ホンダ バモス":1,"日産 NV200バネット":1,"マツダ プレマシー":1,"マツダ ビアンテ":1,
+"スズキ エブリイワゴン":1,"スズキ ランディ":1,"三菱 デリカバン":1,"フォルクスワーゲン シャラン":1};
 var BODY_ALT={"トヨタ ハイエース":["van","minivan"],"トヨタ タウンエース":["van","minivan"],"日産 キャラバン":["van","minivan"],
 "ルノー カングー":["van","minivan"],"シトロエン ベルランゴ":["van","minivan"],
 "ホンダ N-VAN":["kei","van"],"スズキ エブリイ":["kei","van"],"ダイハツ アトレー":["kei","van"],"ダイハツ ハイゼット カーゴ":["kei","van"],
@@ -1893,7 +2582,12 @@ function carSlide(car){return !!SLIDE_MODELS[carKey(car)];}
 function carSize(car){
   if(carKey(car)==="トヨタ ハイエース"||carKey(car)==="日産 キャラバン")return "large";
   var m=String(car.dim).replace(/,/g,"").match(/(\d{4})/);
-  var len=m?Number(m[1]):4500;
+  if(!m){
+    if(car.body==="kei"||car.body==="compact")return "small";
+    if(car.body==="minivan"||car.body==="van"||car.body==="pickup")return "large";
+    return "medium";
+  }
+  var len=Number(m[1]);
   return len<=4250?"small":len>=4800?"large":"medium";
 }
 var SIZE_LABEL={small:"軽・小型",medium:"中型",large:"大型"};
@@ -1946,10 +2640,13 @@ function scoreCar(car,badgeText){
 }
 
 function confidenceOf(entry,second){
-  if(entry.maxScore===0)return 0;
-  var ratio=entry.score/entry.maxScore;
-  var evidence=Math.min(1,entry.maxScore/90); /* 根拠の量が少ないと上限を下げる */
-  var margin=second?Math.max(0,Math.min(1,(entry.score-second.score)/25)):1;
+  var score=(typeof entry.combinedScore==="number")?entry.combinedScore:entry.score;
+  var maxScore=(typeof entry.combinedMax==="number")?entry.combinedMax:entry.maxScore;
+  var secondScore=second?((typeof second.combinedScore==="number")?second.combinedScore:second.score):0;
+  if(maxScore===0)return 0;
+  var ratio=Math.max(0,Math.min(1,score/maxScore));
+  var evidence=Math.min(1,maxScore/90); /* 根拠の量が少ないと上限を下げる */
+  var margin=second?Math.max(0,Math.min(1,(score-secondScore)/25)):1;
   var conf=Math.round(95*ratio*(0.35+0.65*evidence)*(0.55+0.45*margin));
   return Math.max(0,Math.min(95,conf));
 }
@@ -1973,27 +2670,93 @@ function specHTML(car){
 }
 
 var lastResult=null;
-function identify(){
+var identifyBusy=false;
+async function identify(opts){
+  opts=opts||{};
+  if(identifyBusy)return;
   var badgeText=$("badge-input").value.trim();
-  if(answeredCount()===0){
-    showAlert("特徴を最低1つ選ぶか、バッジ文字を入れてください。上の「駐車場クイック判定」なら1タップで候補が出ます。写真だけではリンク版は判定できません。");
+  var hasFeatures=answeredCount()>0;
+  var hasPhotos=state.photos.length>0;
+  if(!hasFeatures&&!hasPhotos&&!opts.aiResult){
+    showAlert("写真を1枚入れるか、特徴を最低1つ選ぶか、バッジ文字を入れてください。上の「駐車場クイック判定」なら1タップで候補が出ます。");
     window.scrollTo({top:0,behavior:"smooth"});
     return;
   }
   showAlert("");
-  var ranked=CARS.map(function(car){return scoreCar(car,badgeText);})
-    .sort(function(a,b){return (b.sortScore-a.sortScore)||(b.score-a.score);});
+  var aiResult=opts.aiResult||null;
+  var aiError=opts.aiError||null;
+  var useAI=hasPhotos&&opts.useAI!==false&&!aiResult&&!aiError;
+  if(useAI){
+    identifyBusy=true;
+    var btn=$("identify-btn"),sticky=$("sticky-identify");
+    var oldBtn=btn.textContent;
+    btn.disabled=true;sticky.disabled=true;
+    btn.textContent="AI照合中…（初回はモデル読み込み）";
+    $("ai-status").textContent="AI照合を開始します。初回はモデル（約66MB）の読み込みに時間がかかります。写真は送信されません。";
+    try{
+      var aiPromise=runAIIdentification(state.photos.slice(),function(line){
+        $("ai-status").textContent=line;
+      });
+      var outcome=await Promise.race([
+        aiPromise.then(function(r){return {ok:true,result:r};},function(e){return {ok:false,error:e};}),
+        sleep(180000).then(function(){return {ok:false,timeout:true};})
+      ]);
+      if(outcome.ok){
+        aiResult=outcome.result;
+        $("ai-status").innerHTML="AI照合完了（<b>"+aiResult.framesUsed+"フレーム</b>使用）。最有力は "+esc(aiResult.top[0].car.maker+" "+aiResult.top[0].car.model)+" です。";
+      }else{
+        aiError=outcome.timeout
+          ?"AIモデルの読み込み・照合に時間がかかりすぎたため、特徴判定へ切り替えました（読み込みは裏で続くので、次回は速くなることがあります）。"
+          :"AIモデルを読み込めなかったため、特徴判定へ切り替えました（オフライン・通信制限・端末メモリ不足などが原因のことがあります）。";
+        $("ai-status").textContent=aiError;
+      }
+    }finally{
+      identifyBusy=false;
+      btn.disabled=false;sticky.disabled=false;
+      btn.textContent=oldBtn;
+    }
+    if(!aiResult&&!hasFeatures){
+      showAlert(aiError+" 特徴を2〜3個選ぶと候補を出せます。写真は保持しています。");
+      $("chips-maker").scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+  }
+  var ranked=CARS.map(function(car,idx){
+    var entry=scoreCar(car,badgeText);
+    entry.idx=idx;
+    if(aiResult){
+      entry.aiSim=aiResult.sims[idx];
+      entry.aiRank=aiResult.rankByIdx[idx];
+      entry.aiPoints=aiResult.points[idx];
+      entry.combinedScore=entry.score+entry.aiPoints;
+      entry.combinedMax=entry.maxScore+34;
+      entry.sortScore=entry.sortScore+entry.aiPoints;
+    }else{
+      entry.aiSim=null;entry.aiRank=null;entry.aiPoints=0;
+      entry.combinedScore=entry.score;
+      entry.combinedMax=entry.maxScore;
+    }
+    return entry;
+  }).sort(function(a,b){return (b.sortScore-a.sortScore)||(b.combinedScore-a.combinedScore);});
   var top=ranked[0],second=ranked[1];
   var conf=confidenceOf(top,second);
-  var identified=top.score>=30&&conf>=45&&(top.score-second.score)>=6;
-  lastResult={ranked:ranked.slice(0,5),conf:conf,identified:identified,selected:0,badgeText:badgeText};
+  var identified=top.combinedScore>=30&&conf>=45&&(top.combinedScore-second.combinedScore)>=6;
+  lastResult={ranked:ranked.slice(0,5),conf:conf,identified:identified,selected:0,badgeText:badgeText,
+    aiResult:aiResult,aiError:aiError,photoCount:state.photos.length,
+    sessionFrameCount:opts.sessionFrameCount||0};
   renderResult();
+  var firstPhoto=state.photos[0];
   sessionHistory.unshift({
     title:identified?top.car.maker+" "+top.car.model:"特定できず（候補: "+top.car.maker+" "+top.car.model+"）",
-    sub:(state.colorSide||state.colorFace||"")+" ・ 確信度 "+conf+"%",
-    thumb:state.side?state.side.preview:(state.face?state.face.preview:null),
-    result:JSON.parse(JSON.stringify({conf:conf,identified:identified,badgeText:badgeText})),
-    rankedIdx:ranked.slice(0,5).map(function(e){return {idx:CARS.indexOf(e.car),score:e.score,maxScore:e.maxScore,reasons:e.reasons,misses:e.misses};})
+    sub:((firstPhoto&&firstPhoto.color)||"")+" ・ 写真"+state.photos.length+"枚 ・ 判定の目安 "+conf+"%"+(aiResult?" ・ AI照合あり":""),
+    thumb:firstPhoto?firstPhoto.preview:null,
+    result:JSON.parse(JSON.stringify({conf:conf,identified:identified,badgeText:badgeText,
+      aiError:aiError,photoCount:state.photos.length,sessionFrameCount:opts.sessionFrameCount||0,
+      aiTop:aiResult?aiResult.top.map(function(t){return {idx:t.idx,sim:t.sim,rank:t.rank,points:t.points};}):null,
+      aiFramesUsed:aiResult?aiResult.framesUsed:0})),
+    rankedIdx:ranked.slice(0,5).map(function(e){return {idx:e.idx,score:e.score,maxScore:e.maxScore,
+      reasons:e.reasons,misses:e.misses,aiSim:e.aiSim,aiRank:e.aiRank,aiPoints:e.aiPoints,
+      combinedScore:e.combinedScore,combinedMax:e.combinedMax,sortScore:e.sortScore};})
   });
   renderHistory();
   $("result-area").scrollIntoView({behavior:"smooth",block:"start"});
@@ -2024,37 +2787,68 @@ function nextChecks(ranked){
   if(state.angle!=="rear"&&!state.grille&&differs(function(c){return c.grille;}))checks.push("前面グリルの大きさ・形を選ぶ（前面写真があると有効）");
   if(!state.size&&differs(carSize))checks.push("車体の大きさ（全長の感じ）を選ぶ");
   if(!state.body)checks.push("ボディタイプを選ぶ（軽／ミニバン／SUV／バンなど）");
-  if(!checks.length)checks.push("前面とケツの両方を撮ると、ライトとグリルでさらに確かめられます");
+  if(!checks.length)checks.push("別の角度を追加（30秒スキャン／写真追加）すると、AI照合の材料が増えて確かめられます");
   return checks.slice(0,4);
+}
+function fmtPoints(x){
+  var v=Math.round(x*10)/10;
+  return (v>0?"+":"")+v;
+}
+function aiPanelHTML(r){
+  if(r.aiResult){
+    var items=r.aiResult.top.map(function(t){
+      return "<li><b>"+esc(t.car.maker+" "+t.car.model)+"</b> — 類似度 <span class=\"sim\">"+t.sim.toFixed(3)+"</span>（AI内"+t.rank+"位・寄与 "+fmtPoints(t.points)+"点）</li>";
+    }).join("");
+    return '<section class="card ai-panel"><div class="pad">'+
+      '<span class="step">AI照合（無料・ブラウザ内）</span>'+
+      '<p class="summary">'+esc(r.aiResult.model)+'で、写真'+r.photoCount+'枚のうち<b>'+r.aiResult.framesUsed+'フレーム</b>を収録'+CARS.length+'車種の英語ラベルと照合しました。フレームが多い・角度が多様なほど材料が増えます。類似度はコサイン類似度で、確率ではありません。</p>'+
+      '<ol class="ai-top">'+items+"</ol>"+
+      "</div></section>";
+  }
+  if(r.aiError){
+    return '<section class="card"><div class="pad">'+
+      '<span class="step">AI照合</span>'+
+      '<p class="summary">'+esc(r.aiError)+'下の候補はバッジOCR・特徴判定・西麻布の事前確率によるものです。通信できる場所で再判定するとAI照合を再試行します。</p>'+
+      "</div></section>";
+  }
+  if(r.photoCount>0){
+    return '<section class="card"><div class="pad">'+
+      '<span class="step">AI照合</span>'+
+      '<p class="summary">今回はAI照合を使わず、バッジOCR・特徴判定で候補を出しています。「写真・特徴で車種を特定する（AI照合）」で再判定するとAIも使います。</p>'+
+      "</div></section>";
+  }
+  return "";
 }
 function renderResult(){
   var r=lastResult;if(!r)return;
   var top=r.ranked[r.selected];
   var car=top.car;
   var photos="";
-  if(state.side||state.face){
-    photos='<div class="photos">'+
-      (state.side?'<figure><img src="'+state.side.preview+'" alt="側面の写真"><figcaption>側面'+(state.colorSide?" ・ "+esc(state.colorSide)+"と推定":"")+"</figcaption></figure>":"")+
-      (state.face?'<figure><img src="'+state.face.preview+'" alt="前面または後部の写真"><figcaption>'+(state.angle==="rear"?"ケツ（後部）":state.angle==="front"?"前面":"前面 or ケツ")+(state.colorFace?" ・ "+esc(state.colorFace)+"と推定":"")+"</figcaption></figure>":"")+
-      "</div>";
+  if(state.photos.length){
+    photos='<div class="result-photos">'+state.photos.slice(0,8).map(function(photo,i){
+      return '<figure><img src="'+photo.preview+'" alt="車の写真'+(i+1)+'"><figcaption>'+esc(photoLabel(photo,i))+"</figcaption></figure>";
+    }).join("")+"</div>"+
+    (state.photos.length>8?'<p class="small" style="margin-top:6px">ほか'+(state.photos.length-8)+'枚（合計'+state.photos.length+'枚を保持）</p>':"")+
+    (r.sessionFrameCount?'<p class="small" style="margin-top:6px">今回の30秒セッションで保持したフレーム: '+r.sessionFrameCount+'枚</p>':"");
   }
+  var frameNote=r.photoCount?("写真"+r.photoCount+"枚"+(r.aiResult?"（AI使用"+r.aiResult.framesUsed+"フレーム）":"")+"を材料に、"):"";
   var head;
   if(r.identified&&r.selected===0){
     head='<section class="card"><div class="pad">'+
       '<span class="step">判定結果</span>'+
       '<h2 class="result-name">'+esc(car.maker)+" "+esc(car.model)+"</h2>"+
       '<p class="result-sub">'+esc(car.years)+" ・ "+esc(BODY_LABEL[car.body])+"</p>"+
-      '<div class="conf-row"><span class="lbl">確信度</span><div class="conf-bar"><div class="conf-fill" style="width:'+r.conf+"%;background:"+confColor(r.conf)+'"></div></div><span class="conf-num" style="color:'+confColor(r.conf)+'">'+r.conf+"%</span></div>"+
-      '<p class="summary">選んだ特徴のうち <b>'+top.reasons.length+"件</b> が一致しました。リンク版は特徴照合による推定なので、似た車種・年式違いでは外れることがあります。</p>"+
+      '<div class="conf-row"><span class="lbl">総合判定の目安</span><div class="conf-bar"><div class="conf-fill" style="width:'+r.conf+"%;background:"+confColor(r.conf)+'"></div></div><span class="conf-num" style="color:'+confColor(r.conf)+'">'+r.conf+"%</span></div>"+
+      '<p class="summary">'+frameNote+'特徴の一致 <b>'+top.reasons.length+"件</b>"+(r.aiResult?"とAI照合":"")+"を統合した推定です。似た車種・年式違いでは外れることがあります。</p>"+
       '<p class="summary"><b>もっと確かめるなら</b></p><ul class="next-checks">'+nextChecks(r.ranked).slice(0,2).map(function(c){return "<li>"+esc(c)+"</li>";}).join("")+"</ul>"+
       "</div></section>";
   }else if(r.selected===0){
     head='<section class="card"><div class="pad">'+
       '<span class="step">判定結果</span>'+
       '<h2 class="result-name">'+esc(groupSummary()||"候補を絞りました")+'</h2>'+
-      '<p class="summary">断定まではできませんが、最有力は <b>'+esc(car.maker)+" "+esc(car.model)+'</b> です。下の候補は特徴が近い順で、根拠と不足している情報も出しています。追加で1〜2個特徴が分かると絞り込めます。</p>'+
+      '<p class="summary">断定まではできませんが、最有力は <b>'+esc(car.maker)+" "+esc(car.model)+'</b> です。'+frameNote+'下の候補はAI照合・特徴が近い順で、根拠も出しています。別の角度を追加するか、特徴を1〜2個足すと絞り込めます。</p>'+
       '<p class="summary"><b>次に撮る／見ると絞れるポイント</b></p><ul class="next-checks">'+nextChecks(r.ranked).map(function(c){return "<li>"+esc(c)+"</li>";}).join("")+"</ul>"+
-      '<div class="conf-row"><span class="lbl">最有力候補の確信度</span><div class="conf-bar"><div class="conf-fill" style="width:'+r.conf+"%;background:"+confColor(r.conf)+'"></div></div><span class="conf-num" style="color:'+confColor(r.conf)+'">'+r.conf+"%</span></div>"+
+      '<div class="conf-row"><span class="lbl">最有力候補の目安</span><div class="conf-bar"><div class="conf-fill" style="width:'+r.conf+"%;background:"+confColor(r.conf)+'"></div></div><span class="conf-num" style="color:'+confColor(r.conf)+'">'+r.conf+"%</span></div>"+
       "</div></section>";
   }else{
     head='<section class="card"><div class="pad">'+
@@ -2064,26 +2858,34 @@ function renderResult(){
       "</div></section>";
   }
 
-  var evidenceRows=top.reasons.map(function(x){return "<div><dt>"+esc(x)+'</dt><dd><span class="match">一致</span></dd></div>';}).join("")+
+  var aiEvidence="";
+  if(r.aiResult&&typeof top.aiSim==="number"){
+    aiEvidence="<div><dt>AI照合（"+r.aiResult.framesUsed+"フレーム平均・類似度 "+top.aiSim.toFixed(3)+"・AI内"+top.aiRank+"位）</dt><dd><span class=\"match\">寄与 "+fmtPoints(top.aiPoints)+"点</span></dd></div>";
+  }
+  var evidenceRows=aiEvidence+top.reasons.map(function(x){return "<div><dt>"+esc(x)+'</dt><dd><span class="match">一致</span></dd></div>';}).join("")+
     top.misses.map(function(x){return "<div><dt>"+esc(x)+'</dt><dd><span class="miss">不一致</span></dd></div>';}).join("");
   var evidence=evidenceRows?'<section class="card"><div class="pad"><span class="step">根拠（この候補との照合）</span><dl class="rows">'+evidenceRows+"</dl></div></section>":"";
 
   var cands='<h2 class="section-title" style="margin-top:22px">候補（タップで詳細切替）</h2>'+
     r.ranked.map(function(e,i){
+      var combined=(typeof e.combinedScore==="number")?e.combinedScore:e.score;
+      var combinedMax=(typeof e.combinedMax==="number")?e.combinedMax:e.maxScore;
       return '<button type="button" class="cand" data-cand="'+i+'" aria-pressed="'+(i===r.selected)+'">'+
         '<span class="top"><span class="name">'+esc(e.car.maker)+" "+esc(e.car.model)+'<span class="years">'+esc(e.car.years)+'</span></span>'+
-        '<span class="score">'+e.score+" / "+e.maxScore+"点</span></span>"+
+        '<span class="score">総合 '+Math.round(combined)+" / "+combinedMax+"点</span></span>"+
         '<span class="meta">'+esc(BODY_LABEL[e.car.body])+" ・ "+(carPlate(e.car)==="yellow"?"黄色ナンバー":"白ナンバー")+" ・ "+(carSlide(e.car)?"スライドドア":"通常ドア")+" ・ "+SIZE_LABEL[carSize(e.car)]+" ・ バッジ: "+esc(e.car.badge[0])+"</span>"+
+        (r.aiResult&&typeof e.aiSim==="number"?'<span class="reasons">AI照合: 類似度 '+e.aiSim.toFixed(3)+"（AI内"+e.aiRank+"位・寄与 "+fmtPoints(e.aiPoints)+"点）／ 特徴 "+e.score+" / "+e.maxScore+"点</span>":"")+
         (e.reasons.length?'<span class="reasons">一致: '+esc(e.reasons.slice(0,3).join(" / "))+(e.reasons.length>3?" ほか"+(e.reasons.length-3)+"件":"")+"</span>":"")+
         (e.misses.length?'<span class="reasons">不一致: '+esc(e.misses.slice(0,2).join(" / "))+(e.misses.length>2?" ほか"+(e.misses.length-2)+"件":"")+"</span>":"")+
         (e.car.prior>=3?'<span class="reasons">西麻布周辺で見かけやすい車種です</span>':"")+
         "</button>";
     }).join("");
 
-  $("result-area").innerHTML=photos+head+cands+evidence+specHTML(car)+
+  $("result-area").innerHTML=photos+head+aiPanelHTML(r)+cands+evidence+specHTML(car)+
     '<div class="btn-row" style="padding:16px 0 0;flex-wrap:wrap">'+
-    '<button type="button" class="btn btn-sub" id="back-features-btn" style="flex:1 1 150px">特徴を追加して絞る</button>'+
-    '<button type="button" class="btn btn-sub" id="badge-closeup-btn" style="flex:1 1 150px">バッジを近くで撮る</button></div>'+
+    '<button type="button" class="btn btn-primary" id="add-angle-btn" style="flex:1 1 170px">別の角度を追加（30秒スキャン）</button>'+
+    '<button type="button" class="btn btn-sub" id="add-photo-btn" style="flex:1 1 140px">写真を追加</button>'+
+    '<button type="button" class="btn btn-sub" id="back-features-btn" style="flex:1 1 140px">特徴を追加して絞る</button></div>'+
     '<button type="button" class="big-btn" id="again-btn">もう一台スキャンする</button>';
   $("result-area").classList.remove("hidden");
   $("scan-area").classList.add("hidden");
@@ -2096,17 +2898,22 @@ function renderResult(){
     });
   });
   $("again-btn").addEventListener("click",resetAll);
-  $("back-features-btn").addEventListener("click",function(){
+  function backToScan(){
     $("result-area").classList.add("hidden");
     $("scan-area").classList.remove("hidden");
     $("sticky-bar").classList.remove("hidden");
+  }
+  $("back-features-btn").addEventListener("click",function(){
+    backToScan();
     $("chips-maker").scrollIntoView({behavior:"smooth",block:"center"});
   });
-  $("badge-closeup-btn").addEventListener("click",function(){
-    $("result-area").classList.add("hidden");
-    $("scan-area").classList.remove("hidden");
-    $("sticky-bar").classList.remove("hidden");
-    openLiveCamera("face");
+  $("add-angle-btn").addEventListener("click",function(){
+    backToScan();
+    openScanner();
+  });
+  $("add-photo-btn").addEventListener("click",function(){
+    backToScan();
+    $("photo-grid").scrollIntoView({behavior:"smooth",block:"center"});
   });
 }
 
@@ -2115,7 +2922,7 @@ function resetAll(){
   ["angle","maker","body","doors","light","grille","sil","plate","slide","size"].forEach(function(k){state[k]=null;});
   document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});
   $("badge-input").value="";$("ocr-status").textContent="";$("ocr-suggest").innerHTML="";$("ocr-recovery").classList.add("hidden");ocrRunId++;
-  clearPhoto("side");clearPhoto("face");
+  clearPhotos();$("ai-status").textContent="";
   updateAngleUI();showAlert("");
   $("result-area").classList.add("hidden");$("result-area").innerHTML="";
   $("scan-area").classList.remove("hidden");
@@ -2123,7 +2930,7 @@ function resetAll(){
   updateFeatureCount();
   window.scrollTo({top:0,behavior:"smooth"});
 }
-$("identify-btn").addEventListener("click",identify);
+$("identify-btn").addEventListener("click",function(){identify();});
 
 /* ================= クイック判定・リカバリー ================= */
 var PRESETS={
@@ -2138,23 +2945,23 @@ function applyPreset(name){
   var preset=PRESETS[name]||{};
   Object.keys(preset).forEach(function(k){state[k]=preset[k];});
   syncChips();
-  identify();
+  identify({useAI:false});
 }
 document.querySelectorAll("[data-preset]").forEach(function(b){
   b.addEventListener("click",function(){applyPreset(b.getAttribute("data-preset"));});
 });
-$("sticky-identify").addEventListener("click",identify);
+$("sticky-identify").addEventListener("click",function(){identify();});
 $("badge-input").addEventListener("input",updateFeatureCount);
 $("rec-manual").addEventListener("click",function(){
   $("badge-input").scrollIntoView({behavior:"smooth",block:"center"});
   setTimeout(function(){$("badge-input").focus();},350);
 });
 $("rec-features").addEventListener("click",function(){
-  if(answeredCount()>0)identify();
+  if(answeredCount()>0)identify({useAI:false});
   else $("chips-maker").scrollIntoView({behavior:"smooth",block:"center"});
 });
 $("rec-nissan-kei").addEventListener("click",function(){applyPreset("nissan-kei");});
-$("rec-retake").addEventListener("click",function(){openLiveCamera("face");});
+$("rec-retake").addEventListener("click",function(){openScanner();});
 updateFeatureCount();
 
 /* ================= 車名検索 ================= */
@@ -2204,8 +3011,16 @@ function renderHistory(){
     b.addEventListener("click",function(){
       var h=sessionHistory[Number(b.getAttribute("data-hist"))];
       lastResult={
-        ranked:h.rankedIdx.map(function(e){return{car:CARS[e.idx],score:e.score,maxScore:e.maxScore,reasons:e.reasons,misses:e.misses,sortScore:e.score};}),
-        conf:h.result.conf,identified:h.result.identified,selected:0,badgeText:h.result.badgeText
+        ranked:h.rankedIdx.map(function(e){return{car:CARS[e.idx],idx:e.idx,score:e.score,maxScore:e.maxScore,reasons:e.reasons,misses:e.misses,
+          aiSim:(typeof e.aiSim==="number"?e.aiSim:null),aiRank:e.aiRank||null,aiPoints:e.aiPoints||0,
+          combinedScore:(typeof e.combinedScore==="number"?e.combinedScore:e.score),
+          combinedMax:(typeof e.combinedMax==="number"?e.combinedMax:e.maxScore),
+          sortScore:(typeof e.sortScore==="number"?e.sortScore:e.score)};}),
+        conf:h.result.conf,identified:h.result.identified,selected:0,badgeText:h.result.badgeText,
+        aiError:h.result.aiError||null,photoCount:h.result.photoCount||0,
+        sessionFrameCount:h.result.sessionFrameCount||0,
+        aiResult:h.result.aiTop?{model:"MobileCLIP（CLIP系・ブラウザ内）",framesUsed:h.result.aiFramesUsed||0,
+          top:h.result.aiTop.map(function(t){return {car:CARS[t.idx],idx:t.idx,sim:t.sim,rank:t.rank,points:t.points};})}:null
       };
       renderResult();
       $("result-area").scrollIntoView({behavior:"smooth",block:"start"});
@@ -2219,10 +3034,31 @@ updateAngleUI();
   var pf=detectPlatform();
   var browserName=pf.isIOS?"Safari":"Chrome";
   var notice=$("embed-notice");
-  notice.innerHTML="<b>埋め込み表示を検出しました。</b>この表示ではカメラ許可ダイアログが出ず、NotAllowedErrorで拒否されることがあります。スキャナーが起動しない場合は、共有リンクを"+browserName+"で直接開き直してから試してください。直接開けない間は、各STEPの「標準カメラ」「アルバム」でも判定できます。";
+  notice.innerHTML="<b>埋め込み表示を検出しました。</b>この表示ではカメラ許可ダイアログが出ず、NotAllowedErrorで拒否されることがあります。スキャナーが起動しない場合は、共有リンクを"+browserName+"で直接開き直してから試してください。直接開けない間は、「標準カメラ」「アルバム」の1枚からでも判定できます。";
   notice.classList.remove("hidden");
 })();
-window.__carScan={CARS:CARS,state:state,scoreCar:scoreCar,confidenceOf:confidenceOf,carSlide:carSlide,carPlate:carPlate,carSize:carSize,matchBadgeTokens:matchBadgeTokens};
+window.__carScan={CARS:CARS,state:state,scoreCar:scoreCar,confidenceOf:confidenceOf,carSlide:carSlide,carPlate:carPlate,carSize:carSize,matchBadgeTokens:matchBadgeTokens,
+  identify:identify,addPhotos:addPhotos,clearPhotos:clearPhotos,openScanner:openScanner,
+  aiLabels:function(){return CARS.map(carAiLabel);},carEnglishName:carEnglishName,
+  getScanSession:function(){return scanSession;},
+  setScanSessionMs:function(ms){SCAN_SESSION_MS=Math.max(500,Number(ms)||30000);if(scanSession&&!scanSession.startedAt)scanSession.duration=SCAN_SESSION_MS;updateSessionUI();return SCAN_SESSION_MS;},
+  finishScanSession:finishScanSession,cancelScanSession:cancelScanSession,maybeSampleFrame:maybeSampleFrame,
+  debugAddSessionFrame:function(photo){
+    if(!scanSession||scanSession.finished)scanSession=newScanSession();
+    if(!scanSession.startedAt)scanSession.startedAt=Date.now();
+    photo=photo||{};
+    if(!photo.canvas){
+      var c=document.createElement("canvas");c.width=640;c.height=480;
+      var ctx=c.getContext("2d");ctx.fillStyle="#335";ctx.fillRect(0,0,640,480);
+      ctx.fillStyle="#dde";ctx.fillRect(120,180,400,140);
+      photo.canvas=c;photo.preview=c.toDataURL("image/jpeg",0.85);
+    }
+    photo.source="scan";photo.quality=photo.quality||0.8;
+    photo.signature=frameSignature(photo.canvas);
+    scanSession.frames.push(photo);
+    renderSessionThumbs();updateSessionUI();
+    return scanSession.frames.length;
+  }};
 </script>
 </body>
 </html>
